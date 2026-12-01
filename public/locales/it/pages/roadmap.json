@@ -1,68 +1,67 @@
 {
-  "_comment": "/src/pages/Roadmap.jsx",
+  "_comment": "/src/pages/Roadmap.jsx · inProgress = v2.x per destinatario; voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
 
   "header": {
     "title": "Roadmap di HelpLab – direzione, stato e prossimi passi",
     "version": "Versione attuale: {{version}}",
-    "openSource": "Il progetto è open source. Segui o contribuisci su GitHub."
+    "openSource": "Il codice del sito è open source:",
+    "github": "seguilo o contribuisci su GitHub"
   },
 
-  "workInProgress": {
-    "features": {
-      "title": "🧩 Funzionalità previste",
-      "items": [
-        "Gestione sponsor più evoluta",
-        "Profili pubblici utenti e organizzazioni",
-        "Challenge multi-fase",
-        "Badge, reputazione e progressione utenti",
-        "Sponsorizzazione automatica delle challenge",
-        "Gamification avanzata",
-        "Mappe georeferenziate",
-        "Report ESG e metriche di impatto",
-        "Pagina Hall of Fame",
-        "Corsi di formazione integrati"
-      ]
-    },
-    "improvements": {
-      "title": "🛠 Miglioramenti",
-      "items": [
-        "UX area giudici",
-        "Strumenti di moderazione avanzati",
-        "Esperienza mobile e accessibilità",
-        "Performance e stabilità dashboard",
-        "Filtri e campi di ricerca dove mancanti",
-        "Classifiche ambientali e sociali più dettagliate"
-      ]
-    },
-    "bugfixes": {
-      "title": "🐞 Bugfix & consolidamento",
-      "items": [
-        "Pulizia codice legacy",
-        "Correzione comportamento menu mobile",
-        "Allineamento colori contenuti e CTA",
-        "Allineamento traduzioni",
-        "Gestione edge case su submissions e review",
-        "Stabilità build e deploy"
-      ]
-    }
+  "inProgress": {
+    "title": "In costruzione: la versione 2, gli enti sulla piattaforma",
+    "subtitle": "In prova, non ancora in produzione.",
+    "groups": [
+      {
+        "title": "🏛️ Per chi organizza",
+        "items": [
+          "L'ente con referenti e membri",
+          "Eventi e sfide dell'ente",
+          "Report e contatti consentiti, scaricabili dall'ente",
+          "Sfide a porte chiuse e ruolo dell'operatore",
+          "Modulo per le cooperative sociali: presenze, chi torna, report per il bilancio sociale e per le banche"
+        ]
+      },
+      {
+        "title": "🙋 Per chi partecipa",
+        "items": [
+          "Consenso chiaro all'iscrizione, revocabile",
+          "Recupero della password",
+          "Treno e autobus nel calcolo della mobilità",
+          "Esperienza sul telefono e accessibilità"
+        ]
+      },
+      {
+        "title": "🤝 Per chi sostiene",
+        "items": [
+          "Sponsor dell'intero evento, con il consenso dell'ente",
+          "Report e attestato con l'intestazione dell'ente",
+          "Avvisi e promemoria via email"
+        ]
+      }
+    ]
   },
 
   "roadmap": [
     {
-      "title": "v4.x – Sistema di riscatto punti",
-      "text": "Introduzione di meccanismi di conversione dei punti in buoni, incentivi o sats."
+      "title": "v5.x – Dati e riscatto",
+      "text": "Riscatto dei punti in buoni e incentivi; gamification avanzata con badge, reputazione e Hall of Fame; Machine Learning per le analisi predittive e il calcolo automatico delle metriche."
     },
     {
-      "title": "v3.x – Integrazione Machine Learning",
-      "text": "Supporto al calcolo automatico delle metriche ambientali tramite modelli ML."
+      "title": "v4.x – Le imprese",
+      "text": "Modulo per le imprese, con l'impatto sociale pesato da chi usa i servizi; report mappati sugli standard ESRS e VSME; SROI completo; riconoscimento per i dipendenti che partecipano; white label e API."
     },
     {
-      "title": "v2.x – White Label & API per imprese",
-      "text": "Versione white-label della piattaforma e API dedicate per integrazioni aziendali."
+      "title": "v3.x – Il territorio",
+      "text": "Mappa e analisi dei dati per la pubblica amministrazione: azioni, impatti e bisogni per area. Pagina pubblica dell'ente, con il report dell'evento se l'ente sceglie di pubblicarlo. Alberi adottati sulla mappa."
     },
     {
-      "title": "⚒️v1.x – Stable",
-      "text": "Reportistica avanzata per sponsor, export dati, badge, scoring evoluto e gestione completa challenge, caricamento corsi esterni."
+      "title": "⚒️ v2.x – Gli enti sulla piattaforma",
+      "text": "In costruzione: il dettaglio è nelle schede qui sopra."
+    },
+    {
+      "title": "✅ v1.x – Impatto misurato e verificato",
+      "text": "Quattro calcoli d'impatto (mobilità, rifiuti raccolti, riuso, valore sociale delle ore di volontariato); motore dei punti; giudici multipli con rotazione e controllo a campione; sponsor di sfida con report e attestato d'impatto; classifiche di evento; CO₂ emessa e alberi necessari per assorbirla."
     },
     {
       "title": "✅ v0.9.x – Dashboard Admin evoluta",
@@ -86,7 +85,7 @@
     },
     {
       "title": "✅ v0.4.x – Sfide e giudici",
-      "text": "Introduzione del modello di challenge e del ruolo giudice."
+      "text": "Introduzione del modello delle sfide e del ruolo del giudice."
     },
     {
       "title": "✅ v0.3.x – Architettura base",
@@ -95,10 +94,9 @@
   ],
 
   "cta": {
-    "title": "Vuoi contribuire o proporre una challenge?",
+    "title": "Vuoi contribuire o proporre una sfida?",
     "subtitle": "HelpLab cresce grazie alla community: sviluppatori, enti, organizzazioni e cittadini.",
     "contact": "Contattaci",
-    "explore": "Esplora le challenge"
+    "explore": "Esplora le sfide"
   }
 }
-

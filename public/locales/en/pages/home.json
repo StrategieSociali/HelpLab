@@ -27,9 +27,9 @@
       },
       {
         "title": "For Public Administration",
-        "highlight": "Objective data",
+        "highlight": "Verified data",
         "tagline": "Evidence-based governance",
-        "text": "Activate new private resources and channel civic energy into a dynamic map of local needs. Govern your territory with objective data."
+        "text": "Activate new private resources and give civic energy a documented shape. Govern your area with verified data."
       }
     ]
   },
@@ -70,9 +70,9 @@
     },
     "doesnt": {
       "title": "What it does not do",
-      "text": "It does not bring the people. Participation comes from the relational work of whoever organizes. Three field events told us the same thing: where the organization asks people to take part the tool works, where it is merely made available to an audience that came for something else, announcing it is not enough."
+      "text": "It does not bring the people. Participation comes from the relational work of whoever organizes. Our experience in the field has taught us one thing: where the organization asks people to take part the tool works, where it is merely made available to an audience that came for something else, announcing it is not enough."
     },
-    "note": "We say it upfront: participation is built by whoever organizes. HelpLab makes it provable."
+    "note": "Participation is built by whoever organizes. HelpLab makes it provable."
   },
   "testimonials": {
     "title": "An ecosystem where value generates value.",
@@ -83,7 +83,7 @@
       },
       {
         "title": "No wasted effort",
-        "quote": "Every challenge is designed to be sustainable over time, ensuring that citizens’ energy always finds technical and financial support."
+        "quote": "Every challenge is designed to last over time: we work so that citizens' energy can more easily find technical and financial support."
       },
       {
         "title": "Verifiable impact",
@@ -94,7 +94,7 @@
   "citizens": {
     "hero": {
       "title": "Your time is valuable. Give it shape!",
-      "subtitle": "You don’t need to be a full-time activist to improve your neighborhood. With HelpLab, every small action becomes part of a collective challenge supported by businesses and recognized by institutions.",
+      "subtitle": "You don’t need to be a full-time activist to improve your neighborhood. With HelpLab, every small action becomes part of a collective challenge, which businesses and institutions can support.",
       "cta": {
         "join": "Discover challenges near you",
         "register": "Sign up now"
@@ -103,7 +103,7 @@
   },
   "finalCta": {
     "title": "From occasional participation to provable impact",
-    "subtitle": "Reporting is now mandatory for few companies, but the question arrives all the same: from your bank, your clients, whoever picks you as a supplier. HelpLab gives structure, data and resources to civic engagement in your territory, and leaves you the proof.",
+    "subtitle": "Environmental and social reporting is a widespread demand, and it comes from your bank, your clients, whoever picks you as a supplier. HelpLab gives structure, data and resources to civic engagement in your territory, and leaves you the proof.",
     "contact": {
       "label": "Get started",
       "email": "info@helplab.space",
@@ -147,11 +147,11 @@
         ]
       },
       {
-        "label": "Ethical expense reimbursement",
+        "label": "Organisation space: members, reports and contacts",
         "values": [
-          "✔︎",
-          "By agreement",
-          "By agreement"
+          "—",
+          "Coming soon",
+          "Coming soon"
         ]
       },
       {
@@ -171,9 +171,9 @@
         ]
       },
       {
-        "label": "Territorial dashboard",
+        "label": "Public impact dashboard",
         "values": [
-          "Public data",
+          "✔︎",
           "✔︎",
           "✔︎"
         ]

@@ -1,68 +1,67 @@
 {
-  "_comment": "/src/pages/Roadmap.jsx",
+  "_comment": "/src/pages/Roadmap.jsx · inProgress = v2.x per destinatario; voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
 
   "header": {
     "title": "HelpLab Roadmap – direction, status and next steps",
     "version": "Current version: {{version}}",
-    "openSource": "This project is open source. Follow or contribute on GitHub."
+    "openSource": "The website code is open source:",
+    "github": "follow or contribute on GitHub"
   },
 
-  "workInProgress": {
-    "features": {
-      "title": "🧩 Planned features",
-      "items": [
-        "Advanced sponsor management",
-        "Public profiles for users and organizations",
-        "Multi-phase challenges",
-        "Badges, reputation and user progression",
-        "Automatic challenge sponsorship",
-        "Advanced gamification",
-        "Georeferenced maps",
-        "ESG reports and impact metrics",
-        "Hall of Fame page",
-        "Integrated learning courses"
-      ]
-    },
-    "improvements": {
-      "title": "🛠 Improvements",
-      "items": [
-        "Judge area UX",
-        "Advanced moderation tools",
-        "Mobile experience and accessibility",
-        "Dashboard performance and stability",
-        "Missing filters and search fields",
-        "More detailed environmental and social leaderboards"
-      ]
-    },
-    "bugfixes": {
-      "title": "🐞 Bugfixes & consolidation",
-      "items": [
-        "Legacy code cleanup",
-        "Mobile menu behavior fixes",
-        "Content and CTA color alignment",
-        "Translation alignment",
-        "Edge case handling for submissions and reviews",
-        "Build and deploy stability"
-      ]
-    }
+  "inProgress": {
+    "title": "Under construction: version 2, organisations on the platform",
+    "subtitle": "In testing, not yet live.",
+    "groups": [
+      {
+        "title": "🏛️ For organisers",
+        "items": [
+          "The organisation, with leads and members",
+          "The organisation's events and challenges",
+          "Reports and consented contacts, downloadable by the organisation",
+          "Closed-door challenges and the operator role",
+          "Module for social cooperatives: attendance, who comes back, reports for the social report and for banks"
+        ]
+      },
+      {
+        "title": "🙋 For participants",
+        "items": [
+          "Clear consent when joining, which can be withdrawn",
+          "Password recovery",
+          "Train and bus in the mobility calculation",
+          "Mobile experience and accessibility"
+        ]
+      },
+      {
+        "title": "🤝 For supporters",
+        "items": [
+          "Sponsors of a whole event, with the organisation's consent",
+          "Report and certificate of impact on the organisation's letterhead",
+          "Email notices and reminders"
+        ]
+      }
+    ]
   },
 
   "roadmap": [
     {
-      "title": "v4.x – Point redemption system",
-      "text": "Introduction of mechanisms to convert points into vouchers, incentives or sats."
+      "title": "v5.x – Data and redemption",
+      "text": "Redeeming points for vouchers and incentives; advanced gamification with badges, reputation and a Hall of Fame; Machine Learning for predictive analysis and automatic calculation of metrics."
     },
     {
-      "title": "v3.x – Machine Learning integration",
-      "text": "Automatic environmental metric calculation through ML models."
+      "title": "v4.x – Companies",
+      "text": "A module for companies, with social impact weighted by the people who use the services; reports mapped to the ESRS and VSME standards; full SROI; recognition for employees who take part; white label and APIs."
     },
     {
-      "title": "v2.x – White label & enterprise APIs",
-      "text": "White-label platform version and dedicated APIs for enterprise integrations."
+      "title": "v3.x – The local area",
+      "text": "Map and data analysis for public administrations: actions, impacts and needs by area. A public page for each organisation, with the event report if the organisation chooses to publish it. Adopted trees on the map."
     },
     {
-      "title": "⚒️ v1.x – Stable",
-      "text": "Advanced reporting, data export, badges, scoring and full challenge management, external course loading."
+      "title": "⚒️ v2.x – Organisations on the platform",
+      "text": "Under construction: details in the cards above."
+    },
+    {
+      "title": "✅ v1.x – Measured and verified impact",
+      "text": "Four impact calculations (mobility, waste collected, reuse, social value of volunteer hours); points engine; multiple judges with rotation and spot checks; challenge sponsors with impact report and certificate; event leaderboards; CO₂ emitted and the trees needed to absorb it."
     },
     {
       "title": "✅ v0.9.x – Advanced admin dashboard",
@@ -101,4 +100,3 @@
     "explore": "Explore challenges"
   }
 }
-

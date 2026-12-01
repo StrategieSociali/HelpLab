@@ -3,7 +3,7 @@
  * Scopo: mantenere un'informazione aggiornata per gli sviluppatori e aggregare una community
  *
  * Attualmente supporta:
- * - Attività in cantiere
+ * - Versione in costruzione, per destinatario (inProgress)
  * - Roadmap storica
  * - CTA
  * - Tasto login/registrati/logout
@@ -20,6 +20,11 @@ export default function Roadmap() {
   const { t } = useTranslation("pages/roadmap", {
     useSuspense: false,
   });
+
+  const list = (key) => {
+    const v = t(key, { returnObjects: true, defaultValue: [] });
+    return Array.isArray(v) ? v : [];
+  };
 
   const mailtoHref = `mailto:info@helplab.space?subject=${encodeURIComponent(
     "Vorrei maggiori informazioni sulle proposte di HelpLab"
@@ -39,68 +44,42 @@ export default function Roadmap() {
             {t("header.version", { version: APP_VERSION })}
           </p>
           <p className="roadmap-subtitle">
-            {t("header.openSource")}
+            {t("header.openSource")}{" "}
+            <a
+              href="https://github.com/StrategieSociali/HelpLab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("header.github")}
+            </a>
           </p>
         </header>
 
         {/* =========================
-            IN CANTIERE (SEZIONE VIVA) - Community Requests
+            IN COSTRUZIONE: la versione in corso, divisa per destinatario
+            (1/12/2026: sostituisce le tre liste "in cantiere" di giugno)
             ========================= */}
+        <h2 className="roadmap-section-title">{t("inProgress.title")}</h2>
+        <p className="roadmap-section-subtitle">{t("inProgress.subtitle")}</p>
         <div className="roadmap-grid roadmap-grid--featured">
-          <div className="roadmap-card roadmap-card--featured">
-            <h3 className="roadmap-card__title">
-              {t("workInProgress.features.title")}
-            </h3>
-            <hr className="roadmap-card__divider" />
-            <div className="roadmap-card__content">
-              {t("workInProgress.features.items", {
-                returnObjects: true,
-                defaultValue: [],
-              }).map((item, i) => (
-                <p className="roadmap-card__item" key={i}>{item}</p>
-              ))}
+          {list("inProgress.groups").map((group, i) => (
+            <div className="roadmap-card roadmap-card--featured" key={i}>
+              <h3 className="roadmap-card__title">{group.title}</h3>
+              <hr className="roadmap-card__divider" />
+              <div className="roadmap-card__content">
+                {(Array.isArray(group.items) ? group.items : []).map((item, j) => (
+                  <p className="roadmap-card__item" key={j}>{item}</p>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div className="roadmap-card roadmap-card--featured">
-            <h3 className="roadmap-card__title">
-              {t("workInProgress.improvements.title")}
-            </h3>
-            <hr className="roadmap-card__divider" />
-            <div className="roadmap-card__content">
-              {t("workInProgress.improvements.items", {
-                returnObjects: true,
-                defaultValue: [],
-              }).map((item, i) => (
-                <p className="roadmap-card__item" key={i}>{item}</p>
-              ))}
-            </div>
-          </div>
-
-          <div className="roadmap-card roadmap-card--featured">
-            <h3 className="roadmap-card__title">
-              {t("workInProgress.bugfixes.title")}
-            </h3>
-            <hr className="roadmap-card__divider" />
-            <div className="roadmap-card__content">
-              {t("workInProgress.bugfixes.items", {
-                returnObjects: true,
-                defaultValue: [],
-              }).map((item, i) => (
-                <p className="roadmap-card__item" key={i}>{item}</p>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* =========================
             ROADMAP (FUTURO → PASSATO) - Piano consolidato
             ========================= */}
         <div className="roadmap-grid roadmap-grid--timeline">
-          {t("roadmap", {
-            returnObjects: true,
-            defaultValue: [],
-          }).map((item, i) => (
+          {list("roadmap").map((item, i) => (
             <div className="roadmap-card" key={i}>
               <h3 className="roadmap-card__title">{item.title}</h3>
               <p className="roadmap-card__description">{item.text}</p>

@@ -8,40 +8,42 @@
 
   "sections": {
     "path": {
-            "icon": "🚀",
-            "title": " Your journey on HelpLab",
-            "subtitle": "Grow with us",
-            "text": "On HelpLab there is no single way to participate. You can start as a citizen, become a judge through experience, contribute to the community, involve sponsors and support challenges economically."
-            },
+      "icon": "🚀",
+      "title": " Your journey on HelpLab",
+      "subtitle": "Grow with us",
+      "text": "On HelpLab there is no single way to participate. You can start as a citizen, apply to become a judge, contribute to the community, involve sponsors and support challenges economically."
+    },
     "challenges": {
-            "icon": "🎯",
-            "title": " Join a Challenge",
-            "subtitle": "Take action now",
-             "text": "Challenges are concrete actions with environmental and social impact, rooted in local territories. Join a local or thematic challenge and turn your commitment into measurable results."
+      "icon": "🎯",
+      "title": " Join a Challenge",
+      "subtitle": "Take action now",
+      "text": "Challenges are concrete actions with environmental and social impact, rooted in local territories. Join a local or thematic challenge and turn your commitment into measurable results."
     },
-      "judge": {
-             "icon": "🧑‍⚖️",
-             "title": " Become a Judge",
-             "subtitle": "Give value to your impact",
-             "text": "Judges ensure that every action is verifiable, transparent and properly evaluated. You analyze evidence, assign points and help make results credible."
+    "judge": {
+      "icon": "🧑‍⚖️",
+      "title": " Become a Judge",
+      "subtitle": "Give value to your impact",
+      "text": "Judges validate actions: they check, transparently, that each one is documented and verifiable. You review evidence, approve or reject contributions and help make results credible. We choose judges among those who take part and know the challenges."
     },
-      "sponsor": {
-             "icon": "🏭",
-             "title": " Involve a Sponsor",
-             "subtitle": "Enable impact",
-             "text": "Challenges can be supported by companies, institutions and foundations. Sponsors gain visibility, social value and impact reports for ESG goals."
+    "sponsor": {
+      "icon": "🏭",
+      "title": " Involve a Sponsor",
+      "subtitle": "Enable impact",
+      "text": "Challenges can be supported by companies, institutions and foundations. Sponsors gain visibility, social value and impact reports for ESG goals."
     },
-     "learning": {
-             "icon": "📚",
-             "title": " Follow Learning Paths",
-             "subtitle": "Learn with the community",
-             "text": "HelpLab will offer free learning paths on sustainability, social innovation and active citizenship to boost your skills and impact."
+    "learning": {
+      "icon": "📚",
+      "title": " Follow Learning Paths",
+      "subtitle": "Learn with the community",
+      "text": "HelpLab brings together learning paths, free and premium, on sustainability, social innovation and active citizenship to boost your skills and impact."
     },
-      "community": {
-             "icon": "💬",
-             "title": " Contribute to the Community",
-             "subtitle": "Build relationships",
-             "text": "HelpLab is a community that grows through the exchange of ideas, feedback and skills. Join and help build a collaborative ecosystem."
+    "community": {
+      "icon": "💬",
+      "title": " Contribute to the Community",
+      "subtitle": "Build relationships",
+      "text": "HelpLab grows with the suggestions of the people who use it. Follow the Telegram channel for news and send us ideas and bugs you find: the website code is open, and developers can contribute on GitHub.",
+      "linkUrl": "https://t.me/+h_Rh9IpYpgZjZjc0",
+      "linkLabel": "Go to the Telegram channel"
     }
   },
 
@@ -53,4 +55,3 @@
     "challenges": "Explore challenges"
   }
 }
-
