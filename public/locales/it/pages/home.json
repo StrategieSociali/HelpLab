@@ -27,9 +27,9 @@
       },
       {
         "title": "Per la Pubblica Amministrazione",
-        "highlight": "Dati oggettivi",
+        "highlight": "Dati verificati",
         "tagline": "Governance basata su evidenze",
-        "text": "Attiva nuove risorse private e canalizza l'energia civile in una cartografia dinamica dei bisogni. Governa il territorio con dati oggettivi."
+        "text": "Attiva nuove risorse private e dai all'energia civile una forma documentata. Governa il territorio con dati verificati."
       }
     ]
   },
@@ -70,9 +70,9 @@
     },
     "doesnt": {
       "title": "Quello che non fa",
-      "text": "Non porta le persone. La partecipazione nasce dal lavoro di relazione di chi organizza. In tre eventi sul campo abbiamo visto la stessa cosa: dove l'organizzazione chiede alle persone di partecipare lo strumento funziona, dove resta a disposizione di un pubblico venuto per altro non basta annunciarlo."
+      "text": "Non porta le persone. La partecipazione nasce dal lavoro di relazione di chi organizza. La nostra esperienza sul campo ci ha insegnato una cosa: dove l'organizzazione chiede alle persone di partecipare lo strumento funziona, dove resta a disposizione di un pubblico venuto per altro non basta annunciarlo."
     },
-    "note": "Preferiamo dirlo subito: la partecipazione la costruisce chi organizza. HelpLab la rende dimostrabile."
+    "note": "La partecipazione la costruisce chi organizza. HelpLab la rende dimostrabile."
   },
   "testimonials": {
     "title": "Un ecosistema dove il valore genera valore.",
@@ -83,7 +83,7 @@
       },
       {
         "title": "Nessun impegno disperso",
-        "quote": "Ogni sfida è progettata per essere sostenibile nel tempo, garantendo che l’energia dei cittadini trovi sempre supporto tecnico e finanziario."
+        "quote": "Ogni sfida è progettata per durare nel tempo: lavoriamo perché l'energia dei cittadini possa trovare più facilmente un supporto tecnico e finanziario."
       },
       {
         "title": "Impatto verificabile",
@@ -94,7 +94,7 @@
   "citizens": {
     "hero": {
       "title": "Il tuo tempo è prezioso. Dagli una forma!",
-      "subtitle": "Non serve essere un attivista a tempo pieno per cambiare il tuo quartiere. Con HelpLab, ogni piccolo gesto diventa parte di una sfida collettiva sostenuta dalle imprese e riconosciuta dalle istituzioni.",
+      "subtitle": "Non serve essere un attivista a tempo pieno per cambiare il tuo quartiere. Con HelpLab, ogni piccolo gesto diventa parte di una sfida collettiva, che può essere sostenuta da imprese e istituzioni.",
       "cta": {
         "join": "Scopri le sfide vicino a te",
         "register": "Iscriviti ora"
@@ -103,7 +103,7 @@
   },
   "finalCta": {
     "title": "Dalla partecipazione occasionale all'impatto dimostrabile",
-    "subtitle": "L'obbligo di rendicontare vale ormai per poche imprese, ma la domanda arriva lo stesso: dalla banca, dai clienti, da chi ti sceglie come fornitore. HelpLab dà forma, dati e risorse al civismo del tuo territorio, e lascia a te la prova.",
+    "subtitle": "La rendicontazione ambientale e sociale è una domanda diffusa e arriva dalla banca, dai clienti, da chi ti sceglie come fornitore. HelpLab dà forma, dati e risorse al civismo del tuo territorio, e lascia a te la prova.",
     "contact": {
       "label": "Inizia ora",
       "email": "info@helplab.space",
@@ -147,11 +147,11 @@
         ]
       },
       {
-        "label": "Rimborso spese etico",
+        "label": "Spazio dell'organizzazione: membri, report e contatti",
         "values": [
-          "✔︎",
-          "Su accordo",
-          "Su accordo"
+          "—",
+          "In arrivo",
+          "In arrivo"
         ]
       },
       {
@@ -171,9 +171,9 @@
         ]
       },
       {
-        "label": "Dashboard territoriale",
+        "label": "Dashboard pubblica dell'impatto",
         "values": [
-          "Dati pubblici",
+          "✔︎",
           "✔︎",
           "✔︎"
         ]

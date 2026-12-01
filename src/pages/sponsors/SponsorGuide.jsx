@@ -51,7 +51,7 @@ const PROCESS_STEPS = [
     title: "Scegli una sfida",
     body:
       "Esplora le sfide attive che cercano sponsor. Ogni sfida ha un obiettivo " +
-      "misurabile e un giudice indipendente che ne certifica i risultati.",
+      "misurabile e un giudice indipendente che ne convalida i risultati.",
   },
   {
     number: "02",
@@ -64,8 +64,8 @@ const PROCESS_STEPS = [
     number: "03",
     title: "Genera impatto verificabile",
     body:
-      "I tuoi dati di sponsorizzazione sono pubblici, auditabili e mappati su " +
-      "standard ESG/ESRS. Ricevi un report di impatto al termine della sfida.",
+      "I dati delle tue sponsorizzazioni sono pubblici e verificabili. " +
+      "Ricevi un report di impatto al termine della sfida.",
   },
 ];
 
@@ -512,8 +512,8 @@ export default function SponsorGuide() {
           <h1 className="page-title">Sponsorizza una sfida</h1>
           <p className="page-subtitle" style={{ maxWidth: 680 }}>
             Trasforma il tuo investimento in impatto misurabile. Ogni sfida che
-            sostieni genera dati verificabili, mappati su standard ESG/ESRS e
-            rendicontabili nel tuo bilancio di sostenibilità.
+            sostieni genera dati verificabili, che puoi usare nel tuo bilancio
+            di sostenibilità.
           </p>
         </header>
 

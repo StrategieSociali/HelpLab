@@ -7,12 +7,43 @@
  * - Orientato al valore per l'azienda
  * - CTA soft e istituzionale
  * - Stili dedicati e namespaced (.business-*)
+ * - Testi in public/locales/<lingua>/pages/businessPackages.json (1/12/2026:
+ *   prima erano scritti qui, solo in italiano)
+ * - Ciò che non è ancora prodotto sta in 'next', sotto l'etichetta "In roadmap"
  */
 
 import React from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "./../styles/businesspackages.css";
+
+/* Una scheda: 'items' = oggi in produzione, 'next' = in roadmap.
+   Le voci in roadmap si mostrano a parte, con la loro etichetta,
+   perché nessuno le scambi per servizi già attivi. */
+function PackageCard({ card, featured, nextLabel }) {
+  const items = Array.isArray(card.items) ? card.items : [];
+  const next = Array.isArray(card.next) ? card.next : [];
+  return (
+    <div className={`business-card${featured ? " business-card--featured" : ""}`}>
+      <div className="business-card__icon">{card.icon}</div>
+      <h3 className="business-card__title">{card.title}</h3>
+      {featured && <hr className="business-card__divider" />}
+      <div className="business-card__content">
+        {items.map((item, i) => (
+          <p className="business-card__item" key={i}>{item}</p>
+        ))}
+        {next.length > 0 && (
+          <div className="business-card__next">
+            <p className="business-card__next-label">{nextLabel}</p>
+            {next.map((item, i) => (
+              <p className="business-card__item business-card__item--next" key={i}>{item}</p>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function BusinessPackages() {
   const navigate = useNavigate();
@@ -21,122 +52,54 @@ export default function BusinessPackages() {
     useSuspense: false,
   });
 
+  const list = (key) => {
+    const v = t(key, { returnObjects: true, defaultValue: [] });
+    return Array.isArray(v) ? v : [];
+  };
+
   const mailtoHref = `mailto:info@helplab.space?subject=${encodeURIComponent(
-    "Richiesta consulenza HelpLab per la nostra azienda"
-  )}&body=${encodeURIComponent(
-    "Salve, siamo interessati a esplorare come HelpLab può supportare la strategia ESG della nostra azienda.\n\nNome azienda:\nSettore:\nNumero dipendenti:\n\nGrazie"
-  )}`;
+    t("mailto.subject")
+  )}&body=${encodeURIComponent(t("mailto.body"))}`;
 
   return (
     <section className="page-section page-bg page-text">
       <div className="container">
         {/* ================= HERO ================= */}
         <header className="business-header">
-          <h1 className="business-title">Collabora con HelpLab</h1>
-          <p className="business-subtitle">
-            Trasforma l'impegno sociale della tua azienda in impatto misurabile e rendicontabile
-          </p>
+          <h1 className="business-title">{t("hero.title")}</h1>
+          <p className="business-subtitle">{t("hero.subtitle")}</p>
         </header>
 
         {/* ================= SERVIZI PRINCIPALI (Featured) ================= */}
         <div className="business-grid business-grid--featured">
-          {/* Card 1: Accesso Libero */}
-          <div className="business-card business-card--featured">
-            <div className="business-card__icon">🆓</div>
-            <h3 className="business-card__title">Accesso Libero</h3>
-            <hr className="business-card__divider" />
-            <div className="business-card__content">
-              <p className="business-card__item">Piattaforma open source</p>
-              <p className="business-card__item">Nessun costo di licenza</p>
-              <p className="business-card__item">Ideale per testare la piattaforma</p>
-              <p className="business-card__item">Accesso completo alle funzionalità base</p>
-            </div>
-          </div>
-
-          {/* Card 2: Sponsorizzazione Sfide */}
-          <div className="business-card business-card--featured">
-            <div className="business-card__icon">🎯</div>
-            <h3 className="business-card__title">Sponsorizzazione Sfide</h3>
-            <hr className="business-card__divider" />
-            <div className="business-card__content">
-              <p className="business-card__item">Scegli le sfide da finanziare</p>
-              <p className="business-card__item">Visibilità del brand su challenge specifiche</p>
-              <p className="business-card__item">Report di impatto base incluso</p>
-              <p className="business-card__item">Detraibilità fiscale delle donazioni</p>
-            </div>
-          </div>
-
-          {/* Card 3: Reportistica ESG */}
-          <div className="business-card business-card--featured">
-            <div className="business-card__icon">📊</div>
-            <h3 className="business-card__title">Reportistica Socioambientale</h3>
-            <hr className="business-card__divider" />
-            <div className="business-card__content">
-              <p className="business-card__item">Report conformi CSRD/ESRS</p>
-              <p className="business-card__item">Calcolo SROI (Social Return on Investment)</p>
-              <p className="business-card__item">Analisi predittive con Machine Learning</p>
-              <p className="business-card__item">Supporto per bilanci di sostenibilità</p>
-            </div>
-          </div>
+          {list("featured").map((card, i) => (
+            <PackageCard key={i} card={card} featured nextLabel={t("nextLabel")} />
+          ))}
         </div>
 
         {/* ================= ALTRI SERVIZI (Standard) ================= */}
         <div className="business-grid business-grid--services">
-          {/* Card 4: White Label */}
-          <div className="business-card">
-            <div className="business-card__icon">🏢</div>
-            <h3 className="business-card__title">White Label & API</h3>
-            <div className="business-card__content">
-              <p className="business-card__item">Piattaforma brandizzata con i tuoi colori</p>
-              <p className="business-card__item">API dedicate per integrazione ERP</p>
-              <p className="business-card__item">Dashboard personalizzata</p>
-              <p className="business-card__item">Supporto tecnico prioritario</p>
-            </div>
-          </div>
-
-          {/* Card 5: Formazione */}
-          <div className="business-card">
-            <div className="business-card__icon">🎓</div>
-            <h3 className="business-card__title">Formazione & Onboarding</h3>
-            <div className="business-card__content">
-              <p className="business-card__item">Corsi dedicati per i tuoi team</p>
-              <p className="business-card__item">Volontariato aziendale strutturato</p>
-              <p className="business-card__item">Certificazioni per i dipendenti</p>
-              <p className="business-card__item">Webinar e workshop su misura</p>
-            </div>
-          </div>
-
-          {/* Card 6: Consulenza */}
-          <div className="business-card">
-            <div className="business-card__icon">🤝</div>
-            <h3 className="business-card__title">Consulenza Strategica</h3>
-            <div className="business-card__content">
-              <p className="business-card__item">Piano ESG personalizzato</p>
-              <p className="business-card__item">Supporto conformità normativa</p>
-              <p className="business-card__item">Strategia di comunicazione impatto</p>
-              <p className="business-card__item">Networking con altre aziende partner</p>
-            </div>
-          </div>
+          {list("services").map((card, i) => (
+            <PackageCard key={i} card={card} nextLabel={t("nextLabel")} />
+          ))}
         </div>
 
         {/* ================= CTA ================= */}
         <div className="business-cta">
-          <h2 className="business-cta__title">Pronto a fare la differenza?</h2>
-          <p className="business-cta__subtitle">
-            Parliamo di come HelpLab può supportare la strategia ESG della tua azienda
-          </p>
+          <h2 className="business-cta__title">{t("cta.title")}</h2>
+          <p className="business-cta__subtitle">{t("cta.subtitle")}</p>
           <div className="business-cta__actions">
             <a className="btn btn-primary" href={mailtoHref}>
-              Richiedi una consulenza
+              {t("actions.requestDiscussion")}
             </a>
             <Link to="/sponsors" className="btn btn-outline">
-              Esplora gli sponsor attivi
+              {t("actions.viewSponsors")}
             </Link>
             <button
               className="btn btn-outline"
               onClick={() => navigate("/challenges")}
             >
-              Scopri le sfide
+              {t("actions.exploreChallenges")}
             </button>
           </div>
         </div>

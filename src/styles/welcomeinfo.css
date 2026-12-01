@@ -229,3 +229,11 @@
     max-width: 300px;
   }
 }
+
+/* Link facoltativo di una scheda (1/12/2026) */
+.welcome-card__link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #6ee7b7;
+  font-weight: 600;
+}

@@ -7,13 +7,20 @@
  * - Form integrazione Mautic (community mailing list)
  * - Gestione interessi utente
  * - Stili dedicati e namespaced (.join-*)
+ * - 1/12/2026: al posto del testo ripetuto, "cosa puoi fare" (una scheda per
+ *   ogni casella del modulo) e "cosa ricevi"; sotto il modulo, registrazione
+ *   e contatto per chi organizza
  */
 
 import React, { useEffect, useState } from "react";
 import FormNotice from "@/components/common/FormNotice.jsx";
 import communityHero from "@/assets/community-hero.jpg";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { routes } from "@/routes";
 import "../styles/joinhelplab.css";
+
+const asList = (v) => (Array.isArray(v) ? v : []);
 
 export default function JoinHelpLab() {
   const { t } = useTranslation("pages/join", {
@@ -73,7 +80,7 @@ export default function JoinHelpLab() {
     setSuccess(false);
 
     if (!form.name || !form.email) {
-      setError("Compila nome ed email.");
+      setError("required");
       return;
     }
 
@@ -101,7 +108,7 @@ export default function JoinHelpLab() {
       setForm({ name: "", email: "", interests: [], newsletter: false });
     } catch (err) {
       console.error(err);
-      setError("Invio non riuscito. Riprova più tardi.");
+      setError("network");
     } finally {
       setSubmitting(false);
     }
@@ -123,11 +130,26 @@ export default function JoinHelpLab() {
         </div>
       </section>
 
-      {/* INTRO SECTION */}
+      {/* COSA PUOI FARE: una scheda per ogni casella "Aree di interesse" */}
       <section className="join-intro">
         <div className="container">
-          <h2 className="join-intro__title">{t("hero.title")}</h2>
-          <p className="join-intro__text">{t("hero.text")}</p>
+          <h2 className="join-intro__title">{t("roles.title")}</h2>
+          <div className="join-roles">
+            {asList(t("roles.items", { returnObjects: true, defaultValue: [] })).map((r, i) => (
+              <div className={`join-role${r.featured ? " join-role--featured" : ""}`} key={i}>
+                <div className="join-role__icon" aria-hidden="true">{r.icon}</div>
+                <h3 className="join-role__title">{r.title}</h3>
+                <p className="join-role__text">{r.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="join-intro__title join-intro__title--second">{t("cta.title")}</h2>
+          <ul className="join-benefits">
+            {asList(t("cta.items", { returnObjects: true, defaultValue: [] })).map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -214,7 +236,7 @@ export default function JoinHelpLab() {
               {/* Messages */}
               {error && (
                 <div className="join-form__message join-form__message--error">
-                  {t("form.errors.required")}
+                  {t(`form.errors.${error}`)}
                 </div>
               )}
 
@@ -236,6 +258,19 @@ export default function JoinHelpLab() {
                 </button>
               </div>
             </form>
+
+            <div className="join-after">
+              <p>
+                {t("after.register.text")}{" "}
+                <Link to={routes.auth.register}>{t("after.register.link")}</Link>
+              </p>
+              <p>
+                {t("after.organize.text")}{" "}
+                <a href={`mailto:info@helplab.space?subject=${encodeURIComponent(t("after.organize.subject"))}&body=${encodeURIComponent(t("after.organize.body"))}`}>
+                  {t("after.organize.link")}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>

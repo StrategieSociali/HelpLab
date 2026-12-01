@@ -72,7 +72,7 @@ const TIERS = [
       "Cinque alberi in un unico luogo. Perfetto per gruppi, famiglie, associazioni che vogliono lasciare un segno visibile e duraturo.",
     includes: [
       "5 alberi piantati nello stesso sito",
-      "Nome del gruppo visibile sulla mappa (funzionalità in fase di sviluppo)",
+      "Nome del gruppo associato agli alberi",
       "Foto e report della piantumazione",
       "Aggiornamenti periodici",
     ],

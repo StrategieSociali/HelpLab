@@ -2,13 +2,63 @@
   "_comment": "/src/pages/JoinHelpLab.jsx",
 
   "hero": {
-    "title": "Join HelpLab: the first local community for change",
-    "text": "HelpLab is the community for environmental and social sustainability connecting citizens, companies and public administrations to create local ESG projects with measurable and verifiable impact according to CSRD/ESRS standards. Join to receive updates and collaboration opportunities."
+    "title": "Join HelpLab",
+    "text": "Small actions in your area, measured and recognised. Sign up to find out when and where to take part."
+  },
+
+  "roles": {
+    "title": "What you can do with us",
+    "items": [
+      {
+        "icon": "🌱",
+        "title": "Take part",
+        "text": "Litter picks, swap parties, cycling or walking to events. Every action is recorded and validated by people with no stake in the outcome."
+      },
+      {
+        "icon": "💡",
+        "title": "Propose a local project",
+        "text": "Do you run an association or have an idea for your neighbourhood? Together we turn it into a challenge with measured impact."
+      },
+      {
+        "icon": "🧑‍⚖️",
+        "title": "Become a judge",
+        "text": "You validate other people's actions, with clear rules and spot checks. We choose judges among those who take part and know the challenges: apply here."
+      },
+      {
+        "icon": "🎓",
+        "title": "Become a trainer",
+        "text": "Bring your skills to HelpLab training: videos, the user manual and courses on request for organisations and companies."
+      },
+      {
+        "icon": "🤝",
+        "title": "Support a project",
+        "featured": true,
+        "text": "As a company or organisation you sponsor a challenge and receive the impact report and certificate."
+      }
+    ]
   },
 
   "cta": {
-    "title": "Join the community now",
-    "text": "You will receive updates on local ESG projects, new opportunities to participate and tools to measure your impact transparently. Gifts and opportunities for those who help test the platform before the stable release."
+    "title": "What you get when you sign up",
+    "items": [
+      "News about new challenges and events",
+      "An invitation to try new features before they are released: we get in touch when there is something to try",
+      "The newsletter, only if you choose it",
+      "You can unsubscribe at any time"
+    ]
+  },
+
+  "after": {
+    "register": {
+      "text": "Want to take part right away?",
+      "link": "Create your account"
+    },
+    "organize": {
+      "text": "Organising an event?",
+      "link": "Write to us",
+      "subject": "HelpLab for an event",
+      "body": "Describe the event, the area and the expected timing. Leave a contact so we can set up a half-hour call."
+    }
   },
 
   "form": {
@@ -22,7 +72,7 @@
     },
     "interests": {
       "label": "Areas of interest",
-      "testing": "Platform testing",
+      "testing": "Try new features before they are released",
       "propose": "Propose local projects",
       "trainer": "Become a trainer",
       "judge": "Become a judge",
@@ -33,8 +83,8 @@
     "submitting": "Submitting…",
     "success": "✅ Thank you! You’ve been added to the community.",
     "errors": {
-      "required": "Please fill in name and email."
+      "required": "Please fill in name and email.",
+      "network": "Sending failed. Please try again later."
     }
   }
 }
-

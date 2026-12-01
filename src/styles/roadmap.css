@@ -264,3 +264,25 @@
     max-width: 320px;
   }
 }
+
+/* Titolo della sezione "in costruzione" (1/12/2026) */
+.roadmap-section-title {
+  margin: 0 0 6px 0;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 700;
+}
+
+.roadmap-section-subtitle {
+  margin: 0 0 28px 0;
+  text-align: center;
+  color: rgba(255,255,255,.75);
+}
+
+/* Link nell'intestazione (GitHub): l'azzurro di default non si legge sul fondo scuro */
+.roadmap-subtitle a {
+  color: #6ee7b7;
+  font-weight: 600;
+  text-decoration: underline;
+}

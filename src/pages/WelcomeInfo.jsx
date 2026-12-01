@@ -66,6 +66,17 @@ export default function WelcomeInfo() {
               <p className="welcome-card__text">
                 {t(`sections.${section.key}.text`)}
               </p>
+              {/* Link facoltativo della scheda (1/12/2026: Telegram nella community) */}
+              {t(`sections.${section.key}.linkUrl`, { defaultValue: "" }) && (
+                <a
+                  className="welcome-card__link"
+                  href={t(`sections.${section.key}.linkUrl`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t(`sections.${section.key}.linkLabel`)}
+                </a>
+              )}
             </div>
           ))}
         </div>

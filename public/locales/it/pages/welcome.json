@@ -11,7 +11,7 @@
       "icon": "🚀",
       "title": " Il tuo percorso su HelpLab",
       "subtitle": "Cresci con noi",
-      "text": "Su HelpLab non esiste un solo modo di partecipare. Puoi iniziare come cittadino, diventare giudice con l’esperienza, contribuire alla community, coinvolgere sponsor e sostenere economicamente una sfida. Il tuo percorso cresce insieme al tuo impatto."
+      "text": "Su HelpLab non esiste un solo modo di partecipare. Puoi iniziare come cittadino, candidarti come giudice, contribuire alla community, coinvolgere sponsor e sostenere economicamente una sfida. Il tuo percorso cresce insieme al tuo impatto."
     },
     "challenges": {
       "icon": "🎯",
@@ -23,7 +23,7 @@
       "icon": "🧑‍⚖️",
       "title": " Diventa Giudice",
       "subtitle": "Dai valore al tuo impatto",
-      "text": "I giudici garantiscono che ogni azione sia verificabile, trasparente e correttamente valutata. Analizzi evidenze, assegni punti e contribuisci a rendere i risultati oggettivi e credibili."
+      "text": "I giudici convalidano le azioni: controllano che siano documentate e verificabili, in modo trasparente. Analizzi le evidenze, approvi o respingi i contributi e aiuti a rendere i risultati credibili. I giudici li scegliamo tra chi partecipa e conosce le sfide."
     },
     "sponsor": {
       "icon": "🏭",
@@ -35,13 +35,15 @@
       "icon": "📚",
       "title": " Segui i Percorsi Formativi",
       "subtitle": "Impara con la community",
-      "text": "HelpLab offrirà percorsi formativi gratuiti su sostenibilità, innovazione sociale e cittadinanza attiva per aumentare le tue competenze e il tuo impatto."
+      "text": "HelpLab raccoglie percorsi formativi, gratuiti e premium, su sostenibilità, innovazione sociale e cittadinanza attiva, per aumentare le tue competenze e il tuo impatto."
     },
     "community": {
       "icon": "💬",
       "title": " Contribuisci alla Community",
       "subtitle": "Costruisci relazioni",
-      "text": "HelpLab è una community che cresce grazie allo scambio di idee, feedback e competenze. Contribuisci e partecipa alla costruzione di un ecosistema collaborativo."
+      "text": "HelpLab cresce con le proposte di chi la usa. Segui il canale Telegram per le novità e scrivici idee e difetti che trovi: il codice del sito è aperto, e chi sa programmare può contribuire su GitHub.",
+      "linkUrl": "https://t.me/+h_Rh9IpYpgZjZjc0",
+      "linkLabel": "Vai al canale Telegram"
     }
   },
 
@@ -52,4 +54,3 @@
     "challenges": "Partecipa subito a una sfida"
   }
 }
-

@@ -1,65 +1,102 @@
 {
-  "_comment": "/src/pages/BusinessCollaboration.jsx",
+  "_comment": "/src/pages/BusinessPackages.jsx · 'items' = live today, 'next' = on the roadmap (reminder in docs/contesto/bug-e-todo.md, 1/12/2026)",
 
   "hero": {
-    "title": "Collaborating with HelpLab",
-    "subtitle": "An open source platform to design, support and measure social and environmental impact initiatives."
+    "title": "Work with HelpLab",
+    "subtitle": "Turn your company's social commitment into impact you can measure and report"
   },
 
-  "intro": {
-    "paragraph1": "HelpLab is an open infrastructure that connects people, organizations, companies and public bodies through concrete local challenges.",
-    "paragraph2": "Collaboration models are flexible and adapt to organizational goals, without rigid packages or predefined constraints."
-  },
+  "nextLabel": "On the roadmap",
 
-  "modes": {
-    "title": "Ways to collaborate",
-    "subtitle": "Some options available today and evolving in future releases.",
-    "items": [
-      {
-        "title": "🟢 Open access",
-        "text": "Free use of the open source platform, with access to public data and basic reporting."
-      },
-      {
-        "title": "🟢 Challenge sponsorship",
-        "text": "Support an existing challenge or co-design a new one, with a dedicated initiative report."
-      },
-      {
-        "title": "🟢 Ongoing programs",
-        "text": "Sponsorship of multiple challenges over time, with an aggregated view of generated impact."
-      },
-      {
-        "title": "🟢 Social & environmental reporting",
-        "text": "Custom reports on social, environmental and ESG indicators, available on request."
-      },
-      {
-        "title": "🟢 Communication & transparency",
-        "text": "Support for public reporting and communication of positive impact initiatives."
-      },
-      {
-        "title": "🟢 Dedicated solutions",
-        "text": "White-label installations, API access or custom integrations for structured organizations."
-      },
-      {
-        "title": "🟢 Project support",
-        "text": "Guidance in the design and management of challenges, including corporate or internal contexts."
-      }
-    ]
-  },
+  "featured": [
+    {
+      "icon": "🆓",
+      "title": "Open access",
+      "items": [
+        "Open source website code",
+        "No licence fees",
+        "Ideal for trying out the platform",
+        "Full access to the core features"
+      ]
+    },
+    {
+      "icon": "🎯",
+      "title": "Challenge sponsorship",
+      "items": [
+        "Choose the challenges to support, including within an event",
+        "Your brand on the initiatives you support",
+        "Impact report and certificate of impact included",
+        "Tax-deductible donations (where applicable)"
+      ],
+      "next": [
+        "Sponsorship of a whole event, with the consent of the organisation running it"
+      ]
+    },
+    {
+      "icon": "📊",
+      "title": "Social and environmental reporting",
+      "items": [
+        "CO₂ avoided and emitted, waste collected, reuse, volunteer hours",
+        "Actions validated by people with no stake in the outcome",
+        "Sources of the coefficients stated",
+        "Data you can use in your sustainability report"
+      ],
+      "next": [
+        "Reports mapped to the ESRS and VSME standards",
+        "Full SROI calculation",
+        "Predictive analysis with Machine Learning"
+      ]
+    }
+  ],
+
+  "services": [
+    {
+      "icon": "🏢",
+      "title": "White label and API",
+      "next": [
+        "The platform with your brand and colours",
+        "Dedicated APIs for integration with your management systems",
+        "Custom dashboard",
+        "Priority technical support"
+      ]
+    },
+    {
+      "icon": "🎓",
+      "title": "Training and onboarding",
+      "items": [
+        "Dedicated courses for your teams",
+        "Structured corporate volunteering",
+        "Tailored webinars and workshops"
+      ],
+      "next": [
+        "Recognition for the employees who take part"
+      ]
+    },
+    {
+      "icon": "🤝",
+      "title": "Strategic consulting",
+      "items": [
+        "Tailored ESG plan",
+        "Support with regulatory compliance",
+        "Impact communication strategy",
+        "Networking with other partner companies"
+      ]
+    }
+  ],
 
   "cta": {
-    "title": "Would you like to support a challenge or explore a collaboration?",
-    "subtitle": "No obligation and no predefined packages. Let’s evaluate together if and how to collaborate."
+    "title": "Ready to make a difference?",
+    "subtitle": "Let's talk about how HelpLab can support your company's ESG strategy"
   },
 
   "actions": {
-    "requestDiscussion": "Request a discussion",
-    "viewSponsors": "View active sponsors",
-    "exploreChallenges": "Explore challenges"
+    "requestDiscussion": "Request a consultation",
+    "viewSponsors": "Explore active sponsors",
+    "exploreChallenges": "Discover the challenges"
   },
 
   "mailto": {
-    "subject": "Request information about collaborating with HelpLab",
-    "body": "Please briefly describe your organization and the type of initiative you would like to explore."
+    "subject": "HelpLab consultation request for our company",
+    "body": "Hello, we would like to explore how HelpLab can support our company's ESG strategy.\n\nCompany name:\nSector:\nNumber of employees:\n\nThank you"
   }
 }
-

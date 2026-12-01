@@ -407,7 +407,7 @@ export default function LearningPaths() {
             <p>
               I corsi saranno disponibili a breve.{" "}
               <a
-                href="https://t.me/helplab"
+                href="https://t.me/+h_Rh9IpYpgZjZjc0"
                 target="_blank"
                 rel="noopener noreferrer"
               >
