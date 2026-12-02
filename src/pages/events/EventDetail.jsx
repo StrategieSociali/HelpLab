@@ -224,6 +224,11 @@ export default function EventDetail() {
     }
   }
   const isActive = status === "published";
+  // Sponsorizzabile = pubblicato E non ancora finito, la stessa regola del BE e del
+  // modulo (scelta 4 del passo 7). Con il solo «pubblicato», un evento finito ma non
+  // ancora chiuso dall'admin offriva il pulsante e poi il modulo lo rifiutava.
+  const oggi = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, giorno locale
+  const sponsorizzabile = isActive && String(end_date || "").slice(0, 10) >= oggi;
 
   // Dimensioni misurate dall'evento, dedotte dai tipi delle sfide collegate.
   // Nessuna chiamata in più: `type` arriva già con l'evento (BE 0.18.4).
@@ -506,7 +511,7 @@ export default function EventDetail() {
         )}
 
         {/* Uno sponsor può proporre di sostenere l'evento (8a, passo 7) */}
-        {user?.role === "sponsor" && isActive && (
+        {user?.role === "sponsor" && sponsorizzabile && (
           <p className="small muted" style={{ textAlign: "center" }}>
             Vuoi sostenere questo evento?{" "}
             <Link to={routes.community.sponsorshipRequestEvent(id)} className="link-accent">
