@@ -95,7 +95,7 @@
     "challengesTitle": "Sfide dell'ente",
     "challengesIntroReferent": "Le sfide proposte a nome dell'ente. Ne cambi titolo, luogo, descrizione e scadenza; tipo, obiettivi e stato li gestisce il team di HelpLab.",
     "challengesIntroMember": "Le sfide proposte a nome dell'ente. I testi li cambiano i referenti.",
-    "challengesEmpty": "Nessuna sfida dell'ente. Si propone dal percorso «Crea una sfida», scegliendo «a nome dell'ente».",
+    "challengesEmpty": "Nessuna sfida dell'ente. Si propone dal percorso «Crea sfida» del menu, scegliendo «a nome dell'ente».",
     "challengesLoadError": "Non riesco a caricare le sfide dell'ente.",
     "challengeEdit": "Modifica sfida",
     "challengeDeadline": "scadenza {{date}}",

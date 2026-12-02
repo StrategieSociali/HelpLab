@@ -95,7 +95,7 @@
     "challengesTitle": "Organisation challenges",
     "challengesIntroReferent": "Challenges proposed on behalf of the organization. You can change title, place, description and deadline; type, targets and status are managed by the HelpLab team.",
     "challengesIntroMember": "Challenges proposed on behalf of the organization. The texts are edited by the coordinators.",
-    "challengesEmpty": "No challenges yet. Propose one from «Create a challenge», choosing «on behalf of the organization».",
+    "challengesEmpty": "No challenges yet. Propose one from «Create challenge» in the menu, choosing the organisation under «On behalf of».",
     "challengesLoadError": "I can't load the organization's challenges.",
     "challengeEdit": "Edit challenge",
     "challengeDeadline": "deadline {{date}}",

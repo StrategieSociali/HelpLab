@@ -76,6 +76,7 @@ export default function SponsorshipRequestForm() {
   const [nextSteps, setNextSteps]     = useState([]);
   const [waitingFor, setWaitingFor]   = useState(null);
   const [noProfile, setNoProfile]     = useState(false);
+  const [mine, setMine]               = useState([]);
 
   // ── Profilo sponsor: senza, il BE rifiuta la candidatura ─────────────────
   // Si controlla all'apertura invece di far scoprire il problema all'invio, dove
@@ -85,6 +86,24 @@ export default function SponsorshipRequestForm() {
       if (err?.response?.status === 404) setNoProfile(true);
     });
   }, []);
+
+  // ── Candidature già fatte: il «sostieni già» si dice all'apertura ──────────
+  // Undicesima scelta del passo 7 (8a): una sola sponsorizzazione per sponsor. Il BE
+  // risponde 409 all'invio; qui lo si dice prima di far compilare (PM, 2/12/2026).
+  useEffect(() => {
+    api.get(API_PATHS.sponsorshipRequestsMine())
+      .then(({ data }) => setMine(Array.isArray(data?.items) ? data.items : []))
+      .catch(() => setMine([]));
+  }, []);
+
+  const targetId = form.target_type === "event" ? form.event_id : form.challenge_id;
+  const giaAttiva = targetId
+    ? mine.find((r) =>
+        (r.status === "approved" || r.status === "pending_review") &&
+        r.target_type === form.target_type &&
+        String(form.target_type === "event" ? r.event_id : r.challenge_id) === String(targetId))
+    : null;
+  const cosa = form.target_type === "event" ? "questo evento" : "questa sfida";
 
   // ── Fetch challenge che cercano sponsor ──────────────────────────────────
   // Caricato solo quando target_type === "challenge"
@@ -291,6 +310,15 @@ export default function SponsorshipRequestForm() {
             esaminerà la richiesta e ti contatterà tramite il pannello personale.
           </p>
         </header>
+
+        {giaAttiva && (
+          <div className="callout neutral" role="status" style={{ marginBottom: 16 }}>
+            {giaAttiva.status === "approved"
+              ? `Sostieni già ${cosa}: una seconda proposta non si può inviare.`
+              : `Hai già una proposta in attesa per ${cosa}.`}{" "}
+            La trovi in «Le mie candidature».
+          </div>
+        )}
 
         {error && (
           <div className="callout error" role="alert" style={{ marginBottom: 16 }}>
@@ -511,7 +539,7 @@ export default function SponsorshipRequestForm() {
             <button
               type="submit"
               className="submit-button"
-              disabled={submitting}
+              disabled={submitting || Boolean(giaAttiva)}
             >
               {submitting ? "Invio in corso…" : "Invia candidatura"}
             </button>
