@@ -158,15 +158,9 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
 
       {/* Stato pagamento — visibile solo dopo approvazione */}
       {hasPayment && (
-        <div
-          style={{
-            marginTop: 12,
-            padding: "10px 14px",
-            borderRadius: 8,
-            background: "var(--color-surface, #f8f9fa)",
-            border: "1px solid var(--color-border, #e0e0e0)",
-          }}
-        >
+        // .card-info: il riquadro per fondo scuro. Prima usava --color-surface, che non
+        // esiste: valeva sempre il ripiego chiaro, testo bianco su bianco (passo 7, correzione 7)
+        <div className="card-info neutral" style={{ marginTop: 12 }}>
           <p className="small muted" style={{ margin: "0 0 6px" }}>
             Stato pagamento
           </p>

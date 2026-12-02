@@ -478,7 +478,9 @@ function SponsorshipRequestsTab() {
               </div>
               <span
                 className={`chip ${requestStatusChip(item).cls}`}
-                style={{ whiteSpace: "nowrap" }}
+                // flex-start: nella riga flessibile l'etichetta veniva stirata all'altezza
+                // del blocco di sinistra e diventava un ovale (passo 7, correzione 4)
+                style={{ whiteSpace: "nowrap", alignSelf: "flex-start" }}
               >
                 {requestStatusChip(item).text}
               </span>
@@ -728,7 +730,10 @@ function RoleRequestsTab() {
                   <span className="small muted"> — {item.company_name}</span>
                 )}
               </div>
-              <span className={`chip ${item.status === "approved" ? "chip-success" : item.status === "rejected" ? "chip-error" : "chip-neutral"}`}>
+              <span
+                className={`chip ${item.status === "approved" ? "chip-success" : item.status === "rejected" ? "chip-error" : "chip-neutral"}`}
+                style={{ whiteSpace: "nowrap", alignSelf: "flex-start" }}
+              >
                 {item.status}
               </span>
             </div>

@@ -154,7 +154,7 @@
   },
   "sponsors": {
     "title": "Proposte degli sponsor",
-    "intro": "Le aziende che propongono di sostenere un evento dell'ente. HelpLab le esamina solo dopo il sì di un referente: il primo che risponde decide per l'ente.",
+    "intro": "Le aziende che propongono di sostenere un evento dell'ente. HelpLab le esamina solo dopo il sì di un referente: il primo che risponde decide per l'ente. Alle proposte rispondono i referenti dell'ente.",
     "empty": "Nessuna proposta di sponsorizzazione per gli eventi dell'ente.",
     "loadError": "Non è stato possibile caricare le proposte.",
     "retry": "Riprova",
@@ -167,7 +167,6 @@
     "declinedBy": "Declinata da {{name}} il {{date}}",
     "accept": "Accetta",
     "decline": "Declina",
-    "onlyReferents": "Alle proposte rispondono i referenti dell'ente.",
     "acceptTitle": "Accettare la proposta?",
     "acceptText": "Accetti la proposta di {{sponsor}} per l'evento «{{event}}» a nome dell'ente. Dopo il tuo sì la esamina il team di HelpLab, che si accorda con lo sponsor sul pagamento.",
     "acceptConfirm": "Accetto a nome dell'ente",

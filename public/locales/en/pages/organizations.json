@@ -154,7 +154,7 @@
   },
   "sponsors": {
     "title": "Sponsor proposals",
-    "intro": "Companies offering to support one of the organisation's events. HelpLab reviews them only after a referent says yes: the first one to answer decides for the organisation.",
+    "intro": "Companies offering to support one of the organisation's events. HelpLab reviews them only after a referent says yes: the first one to answer decides for the organisation. Proposals are answered by the organisation's referents.",
     "empty": "No sponsorship proposals for the organisation's events.",
     "loadError": "The proposals could not be loaded.",
     "retry": "Try again",
@@ -167,7 +167,6 @@
     "declinedBy": "Declined by {{name}} on {{date}}",
     "accept": "Accept",
     "decline": "Decline",
-    "onlyReferents": "Proposals are answered by the organisation's referents.",
     "acceptTitle": "Accept the proposal?",
     "acceptText": "You accept {{sponsor}}'s proposal for the event “{{event}}” on behalf of the organisation. After your yes the HelpLab team reviews it and agrees the payment with the sponsor.",
     "acceptConfirm": "I accept on behalf of the organisation",

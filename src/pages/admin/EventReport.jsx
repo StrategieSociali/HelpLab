@@ -557,14 +557,10 @@ function ReportSponsors({ sponsors }) {
     >
       <h2 className={styles.sectionTitle}>Con il supporto di</h2>
 
-      {ofEvent.length > 0 && (
-        <>
-          <h3 className={styles.sponsorsGroupTitle}>
-            {ofEvent.length > 1 ? "Sostengono l'evento" : "Sostiene l'evento"}
-          </h3>
-          <ReportSponsorCards list={ofEvent} />
-        </>
-      )}
+      {/* Chi sostiene l'evento sta subito sotto «Con il supporto di», senza
+          sottotitolo: sarebbe una ripetizione (PM, 2/12/2026). Le sfide il loro
+          sottotitolo lo tengono, perché distingue */}
+      {ofEvent.length > 0 && <ReportSponsorCards list={ofEvent} />}
       {byChallenge.map(({ challenge, list }) => (
         <Fragment key={challenge.id}>
           <h3 className={styles.sponsorsGroupTitle}>

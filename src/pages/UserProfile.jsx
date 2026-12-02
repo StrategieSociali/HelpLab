@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import LogoutButton from "@/components/common/LogoutButton";
 import MyOrganizationsCard from "@/components/organizations/MyOrganizationsCard";
 import "../styles/dynamic-pages.css";
+import { routes } from "@/routes";
 
 
 export default function UserProfile() {
@@ -213,6 +214,16 @@ useEffect(() => {
       onClick={() => navigate('/dashboard/sponsor')}
     >
       Modifica profilo sponsor
+    </button>
+
+    {/* «Le mie candidature» non aveva un ingresso: ci si arrivava solo dal modulo
+        della candidatura (8a, passo 7, correzione 6, PM 2/12/2026) */}
+    <button
+      className="btn btn-outline"
+      style={{ marginLeft: 8 }}
+      onClick={() => navigate(routes.community.mySponsorships)}
+    >
+      Le mie candidature
     </button>
   </div>
 )}

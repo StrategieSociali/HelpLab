@@ -597,7 +597,6 @@ function SponsorProposals({ t, orgId }) {
   };
 
   const fmt = (iso) => (iso ? new Date(iso).toLocaleDateString() : "");
-  const anyAnswerable = (items || []).some((p) => p.can_answer);
 
   return (
     <div className="card" style={{ padding: 16, marginTop: 24 }}>
@@ -667,11 +666,6 @@ function SponsorProposals({ t, orgId }) {
           );
         })}
       </ul>
-
-      {/* Chi non è referente vede le proposte ma non risponde */}
-      {items && items.some((p) => p.waiting_for === "organization") && !anyAnswerable && (
-        <p className="small muted" style={{ marginTop: 10 }}>{t("sponsors.onlyReferents")}</p>
-      )}
 
       {modal && (
         <Modal
