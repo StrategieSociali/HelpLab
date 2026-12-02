@@ -72,7 +72,7 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
           <h4 style={{ margin: "0 0 8px" }}>{t("card.invitesTitle")}</h4>
           <div style={{ display: "grid", gap: 8 }}>
             {invites.map((inv) => (
-              <div key={inv.member_id} className="callout info" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <div key={inv.member_id} className="card-info" style={{ margin: 0, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <div>
                   <strong>{inv.organization_name}</strong>
                   {inv.invited_by && <div className="small muted">{t("card.invitedBy", { name: inv.invited_by })}</div>}
