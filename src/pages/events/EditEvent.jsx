@@ -449,7 +449,27 @@ export default function EditEvent() {
                 {coorgs.length === 0 && (
                   <div className="muted small" style={{ marginBottom: 8 }}>Nessun co-organizzatore.</div>
                 )}
-                {coorgs.map((c, i) => (
+                {/* Fuori dalla bozza: elenco in sola lettura, non campi spenti
+                    che sembrano modificabili (prova del manuale, 3/12/2026) */}
+                {!canCoorg && coorgs.length > 0 && (
+                  <ul style={{ margin: "0 0 8px", paddingLeft: 18 }}>
+                    {coorgs.map((c, i) => (
+                      <li key={i} style={{ marginBottom: 4 }}>
+                        <strong>{c.name}</strong>
+                        {c.website && (
+                          <>
+                            {" · "}
+                            <a className="link-accent" href={c.website} target="_blank" rel="noopener noreferrer">
+                              {c.website}
+                            </a>
+                          </>
+                        )}
+                        {c.logo_url && <span className="muted small"> · con logo</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {canCoorg && coorgs.map((c, i) => (
                   <div key={i} className="form-row" style={{ alignItems: "flex-end", marginBottom: 8 }}>
                     <label style={{ flex: 2 }}>
                       Nome *
@@ -457,7 +477,6 @@ export default function EditEvent() {
                         className={`control ${c.name.trim().length >= 2 ? "input-valid" : c.name ? "input-invalid" : ""}`}
                         maxLength={180}
                         value={c.name}
-                        disabled={!canCoorg}
                         onChange={(e) => setCoorgs((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
                       />
                     </label>
@@ -469,7 +488,6 @@ export default function EditEvent() {
                         placeholder="https://"
                         maxLength={255}
                         value={c.website}
-                        disabled={!canCoorg}
                         onChange={(e) => setCoorgs((l) => l.map((x, j) => (j === i ? { ...x, website: e.target.value } : x)))}
                       />
                     </label>
@@ -481,7 +499,6 @@ export default function EditEvent() {
                         placeholder="https://"
                         maxLength={255}
                         value={c.logo_url}
-                        disabled={!canCoorg}
                         onChange={(e) => setCoorgs((l) => l.map((x, j) => (j === i ? { ...x, logo_url: e.target.value } : x)))}
                       />
                     </label>
