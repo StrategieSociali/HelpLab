@@ -11,6 +11,7 @@ pnpm-debug.log*
 # Build / dist
 # =====================
 dist/
+dist-staging/
 build/
 .vite/
 .cache/

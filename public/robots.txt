@@ -1,0 +1,6 @@
+# robots.txt per HelpLab
+# Aree personali e di gestione: servono l'accesso, non vanno indicizzate
+User-agent: *
+Disallow: /dashboard
+Disallow: /me/
+Disallow: /judge
