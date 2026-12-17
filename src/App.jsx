@@ -177,7 +177,12 @@ export default function App() {
               <Route
                 path={routes.me.contributions}
                 element={
-                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin']}>
+                  /* Anche 'sponsor' (PM, 17/12/2026): il profilo manda qui con «Vedi
+                     tutti i contributi», e un account diventato sponsor ha il suo
+                     storico da volontario. Leggerlo non è partecipare: il modulo di
+                     partecipazione resta chiuso agli sponsor. Il BE
+                     (/user/submissions) chiede solo l'autenticazione. */
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
                     <MyContributions />
                   </ProtectedRoute>
                 }

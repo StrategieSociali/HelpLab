@@ -22,7 +22,9 @@
     "status": "Stato",
     "points": "Punti",
     "submittedAt": "Inviata",
-    "reviewedAt": "Verificata"
+    "reviewedAt": "Verificata",
+    "latest": "Gli ultimi {{shown}} di {{total}}.",
+    "seeAll": "Vedi tutti i contributi"
   },
   "judge": {
     "title": "Le mie sfide da giudicare",

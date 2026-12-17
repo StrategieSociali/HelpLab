@@ -22,7 +22,9 @@
     "status": "Status",
     "points": "Points",
     "submittedAt": "Submitted",
-    "reviewedAt": "Reviewed"
+    "reviewedAt": "Reviewed",
+    "latest": "The latest {{shown}} of {{total}}.",
+    "seeAll": "See all submissions"
   },
   "judge": {
     "title": "My challenges to review",

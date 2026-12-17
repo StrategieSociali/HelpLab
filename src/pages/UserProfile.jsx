@@ -22,6 +22,9 @@ import "../styles/dynamic-pages.css";
 import { routes } from "@/routes";
 
 
+// Contributi mostrati nel profilo; l'elenco completo è in «I miei contributi».
+const PROFILE_SUBMISSIONS = 5;
+
 export default function UserProfile() {
   const { t } = useTranslation("pages/userProfile", {
   useSuspense: false, // pagina raggiunta da click
@@ -156,52 +159,9 @@ useEffect(() => {
         {/* Enti organizzatori (8a): enti di cui faccio parte e inviti in attesa */}
         <MyOrganizationsCard isAdmin={user.role === "admin"} />
 
-        {/* Submissions utente */}
-        {dashboard?.submissions?.length > 0 && (
-          <div className="card" style={{ padding: 16, marginTop: 24 }}>
-            <h3 className="dynamic-title" style={{ marginBottom: 10 }}>
-              {t("submissions.title")}
-            </h3>
-            <ul className="space-y-2">
-              {dashboard.submissions.map((sub) => (
-                <li key={sub.id} className="border rounded p-3">
-                  <div>
-                    <strong>{t("submissions.challenge")}</strong> #{sub.challengeId}
-                  </div>
-                  <div>
-                    <strong> {t("submissions.activity")}</strong> {sub.activity}
-                  </div>
-                  <div className="muted small">
-                    {t("submissions.status")} {sub.status} &middot; {t("submissions.points")} {sub.points ?? 0}
-                  </div>
-                  <div className="muted small">
-                   {t("submissions.submittedAt")} {fmtDate(sub.createdAt)} &middot; {t("submissions.reviewedAt")} {fmtDate(sub.reviewedAt)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        
-        {/* Sezione giudice */}
-        
-        {isJudgeUser && (
-  <div className="card" style={{ padding: 16, marginTop: 24 }}>
-    <h3 className="dynamic-title">{t("judge.title")}</h3>
-    <p className="muted">
-      Accedi alla tua area di moderazione per valutare le challenge assegnate.
-    </p>
-
-    <button
-      className="btn btn-outline"
-      onClick={() => navigate("/judge")}
-    >
-      Vai all’area giudice
-    </button>
-  </div>
-)}
-        
+        {/* Area sponsor subito sotto gli enti (PM, 17/12/2026): stava in fondo,
+            dopo l'elenco completo dei contributi, e con molti contributi non
+            si trovava più. */}
         {dashboardUser?.role === 'sponsor' && (
   <div className="card" style={{ padding: 16, marginTop: 24 }}>
     <h3 className="dynamic-title">Profilo Sponsor</h3>
@@ -227,6 +187,67 @@ useEffect(() => {
     </button>
   </div>
 )}
+
+        {/* Contributi: gli ultimi PROFILE_SUBMISSIONS, poi «Vedi tutti» verso
+            «I miei contributi», che ha già la paginazione (PM, 17/12/2026).
+            Prima qui c'era l'elenco completo, senza limite. */}
+        {dashboard?.submissions?.length > 0 && (
+          <div className="card" style={{ padding: 16, marginTop: 24 }}>
+            <h3 className="dynamic-title" style={{ marginBottom: 10 }}>
+              {t("submissions.title")}
+            </h3>
+            <ul className="space-y-2">
+              {dashboard.submissions.slice(0, PROFILE_SUBMISSIONS).map((sub) => (
+                <li key={sub.id} className="border rounded p-3">
+                  <div>
+                    <strong>{t("submissions.challenge")}</strong> #{sub.challengeId}
+                  </div>
+                  <div>
+                    <strong> {t("submissions.activity")}</strong> {sub.activity}
+                  </div>
+                  <div className="muted small">
+                    {t("submissions.status")} {sub.status} &middot; {t("submissions.points")} {sub.points ?? 0}
+                  </div>
+                  <div className="muted small">
+                   {t("submissions.submittedAt")} {fmtDate(sub.createdAt)} &middot; {t("submissions.reviewedAt")} {fmtDate(sub.reviewedAt)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {dashboard.submissions.length > PROFILE_SUBMISSIONS && (
+              <p className="muted small" style={{ marginTop: 10 }}>
+                {t("submissions.latest", { shown: PROFILE_SUBMISSIONS, total: dashboard.submissions.length })}
+              </p>
+            )}
+            <button
+              className="btn btn-outline"
+              style={{ marginTop: 10 }}
+              onClick={() => navigate(routes.me.contributions)}
+            >
+              {t("submissions.seeAll")}
+            </button>
+          </div>
+        )}
+
+        
+        {/* Sezione giudice */}
+        
+        {isJudgeUser && (
+  <div className="card" style={{ padding: 16, marginTop: 24 }}>
+    <h3 className="dynamic-title">{t("judge.title")}</h3>
+    <p className="muted">
+      Accedi alla tua area di moderazione per valutare le challenge assegnate.
+    </p>
+
+    <button
+      className="btn btn-outline"
+      onClick={() => navigate("/judge")}
+    >
+      Vai all’area giudice
+    </button>
+  </div>
+)}
+        
       </div>
     </section>
   );
