@@ -30,6 +30,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getMyEvents } from "@/api/events.api";
 import { routes } from "@/routes";
+import { useAuth } from "@/context/AuthContext";
 import "../../styles/dynamic-pages.css";
 
 function formatDate(dateStr) {
@@ -59,6 +60,7 @@ export default function MyEvents() {
   const [items, setItems]   = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError]   = useState("");
+  const { user } = useAuth();
 
   useEffect(() => {
     async function load() {
@@ -204,6 +206,21 @@ export default function MyEvents() {
                     onClick={() => navigate(routes.events.detail(ev.slug))}
                   >
                     Visualizza
+                  </button>
+                )}
+
+                {/* Rapporto d'impatto (decisione PM 17/12/2026): stesse regole del
+                    BE (puoLeggereReport), membri dell'ente a evento pubblicato o
+                    concluso, e admin. Qui un evento con ente è per costruzione di
+                    un ente di cui sono membro (GET /events/mine); uno senza ente
+                    creato da me avrebbe il report chiuso, quindi niente pulsante. */}
+                {(ev.status === "published" || ev.status === "ended") &&
+                  (ev.organization || user?.role === "admin") && (
+                  <button
+                    className="btn btn-ghost"
+                    onClick={() => navigate(routes.events.report(ev.id))}
+                  >
+                    Rapporto d'impatto
                   </button>
                 )}
 

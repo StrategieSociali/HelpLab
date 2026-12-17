@@ -157,17 +157,12 @@ const HomepageStatic = () => {
           </div>
 
           <div className="home-cta__actions">
-            <button
+            <a
               className="btn btn-ghost"
-              onClick={() => {
-                const email = t("organizers.cta.email");
-                const subject = encodeURIComponent(t("organizers.cta.subject"));
-                const body = encodeURIComponent(t("organizers.cta.body"));
-                window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-              }}
+              href={`mailto:${t("organizers.cta.email")}?subject=${encodeURIComponent(t("organizers.cta.subject"))}&body=${encodeURIComponent(t("organizers.cta.body"))}`}
             >
               {t("organizers.cta.talk")}
-            </button>
+            </a>
             <button
               className="btn btn-ghost"
               onClick={() => navigate(routes.business.packages)}
@@ -279,17 +274,12 @@ const HomepageStatic = () => {
             <p className="home-cta__subtitle">{t("finalCta.subtitle")}</p>
 
             <div className="home-cta__actions">
-              <button
+              <a
                 className="btn btn-ghost"
-                onClick={() => {
-                  const email = t("finalCta.contact.email");
-                  const subject = encodeURIComponent(t("finalCta.contact.subject"));
-                  const body = encodeURIComponent(t("finalCta.contact.body"));
-                  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
-                }}
+                href={`mailto:${t("finalCta.contact.email")}?subject=${encodeURIComponent(t("finalCta.contact.subject"))}&body=${encodeURIComponent(t("finalCta.contact.body"))}`}
               >
                 {t("finalCta.contact.label")}
-              </button>
+              </a>
               <button
                 className="btn btn-ghost"
                 onClick={() => navigate("/business/packages")}
