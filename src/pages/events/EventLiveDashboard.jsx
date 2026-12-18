@@ -24,6 +24,8 @@
  * - Layout responsive: su mobile mostra i counter in colonna
  * - Pulsante "Partecipa" sempre visibile per chi arriva sulla live e vuole iscriversi
  * - Aggiornamento silenzioso (nessun flash di loading durante il polling)
+ * - Sotto il titolo chi organizza: ente e co-organizzatori dal dettaglio
+ *   (censimento dell'8a, voce 3, 18/12/2026)
  */
 
 import React, { useEffect, useState, useCallback, useRef } from "react";
@@ -188,6 +190,13 @@ export default function EventLiveDashboard() {
     (social?.total_people_reached ?? 0) > 0;
 
   // ── Render errore evento ────────────────────────────────────────────────
+  // Chi organizza (censimento dell'8a, voce 3): l'ente per primo, poi i
+  // co-organizzatori nell'ordine scelto, come nel dettaglio dell'evento.
+  const organizers = [
+    ...(event?.organization?.name ? [event.organization.name] : []),
+    ...(event?.coorganizers ?? []).map((c) => c.name),
+  ].filter(Boolean);
+
   if (eventError) {
     return (
       <section className="page-section page-bg page-text">
@@ -227,6 +236,12 @@ export default function EventLiveDashboard() {
               <h1 className="page-title" style={{ marginBottom: 4 }}>
                 {event?.name ?? "Dashboard live"}
               </h1>
+              {/* Censimento dell'8a, voce 3: chi organizza, ente e co-organizzatori. */}
+              {organizers.length > 0 && (
+                <div className="small" style={{ marginBottom: 4 }}>
+                  {organizers.length > 1 ? "Organizzano:" : "Organizza:"} {organizers.join(", ")}
+                </div>
+              )}
               {event?.start_date && (
                 <div className="muted small">
                   {event.location_address && `${event.location_address} · `}

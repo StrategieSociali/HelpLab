@@ -14,6 +14,10 @@
  * - Il link mappa si apre in nuova tab con rel="noopener noreferrer"
  * - I badge di stato hanno aria-label esplicito
  *
+ * CHI ORGANIZZA (censimento dell'8a, voce 3, 18/12/2026): riga «Organizza» /
+ * «Organizzano» con l'ente e i co-organizzatori, che `GET /events` manda da BE
+ * 1.0.0-alpha.14. Prima si vedevano solo nel dettaglio.
+ *
  * DESIGN:
  * Segue il pattern visivo delle challenge card (Challenges.jsx):
  * chip status, meta-list, target-box, mini-box, card-actions.
@@ -70,7 +74,15 @@ export default function EventCard({ event, onOpen }) {
     logo_url,
     sponsors = [],
     challenges = [],
+    organization = null,  // censimento dell'8a, voce 3: chi organizza, anche sulla card
+    coorganizers = [],
   } = event;
+
+  // L'ente per primo, poi i co-organizzatori nell'ordine scelto (come EventDetail.jsx)
+  const organizers = [
+    ...(organization ? [organization.name] : []),
+    ...coorganizers.map((c) => c.name),
+  ].filter(Boolean);
 
   // Link OpenStreetMap — nessuna libreria esterna necessaria
   const mapUrl =
@@ -116,6 +128,12 @@ export default function EventCard({ event, onOpen }) {
           <span>Quando</span>
           <span>{dateRangeLabel(start_date, end_date)}</span>
         </li>
+        {organizers.length > 0 && (
+          <li>
+            <span>{organizers.length > 1 ? "Organizzano" : "Organizza"}</span>
+            <span>{organizers.join(", ")}</span>
+          </li>
+        )}
         {location_address && (
           <li>
             <span>Dove</span>
@@ -181,8 +199,8 @@ export default function EventCard({ event, onOpen }) {
               30/8 avrebbe presentato un'azienda sostenitrice come se fosse Futuro
               Verde APS, che l'evento lo organizza davvero. Un'etichetta che
               promette una cosa e ne mostra un'altra è peggio di una casella vuota.
-              L'organizzatore come entità NON esiste nel modello dati: vedi
-              `bug-e-todo.md`. */}
+              Dall'8a l'organizzatore esiste (l'ente) e ha la sua riga
+              «Organizza» in alto: qui resta lo sponsor. */}
           <div className="mini-label">Con il sostegno di</div>
           <div className="mini-value">
             {mainSponsor?.logo_url ? (

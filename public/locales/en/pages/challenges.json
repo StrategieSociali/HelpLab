@@ -26,6 +26,7 @@
   },
   "card": {
     "statusOpen": "Open",
+    "organizer": "Organised by",
     "location": "Location",
     "budget": "Budget",
     "deadline": "Deadline",

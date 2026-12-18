@@ -13,6 +13,9 @@
  *   - FIX 27/11/2026: il titolo leggeva `challenge_title` / `event_title`, che il BE
  *     non manda (manda `challenge.title` ed `event.name`): ogni card diceva
  *     «Sponsorizzazione piattaforma"
+ *   - «Segui l'impatto live» porta alla dashboard live della sfida o dell'evento
+ *     (censimento dell'8a, voce 6, 18/12/2026: prima leggeva `challenge_slug`,
+ *     che il BE non manda, e non compariva mai)
  *   - Link rapidi a: nuova candidatura, profilo sponsor, guida
  *
  * ROUTE:  /dashboard/sponsor/candidature  (routes.community.mySponsorships)
@@ -204,10 +207,22 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
       {/* Azioni */}
       <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
 
-        {/* Link alla challenge/evento se disponibile */}
-        {item.challenge_slug && (
+        {/* Link alla dashboard live della sfida o dell'evento (censimento dell'8a,
+            voce 6, 18/12/2026). Prima leggeva `challenge_slug`, che il BE non manda:
+            il collegamento non compariva mai. L'evento ha la dashboard solo
+            pubblicato o concluso: in bozza risponderebbe «non trovato». */}
+        {item.target_type === "challenge" && item.challenge_id && (
           <Link
             to={routes.dashboard.challengeLive(item.challenge_id)}
+            className="btn btn-ghost"
+          >
+            📊 Segui l'impatto live
+          </Link>
+        )}
+        {item.target_type === "event" && item.event?.slug &&
+          ["published", "ended"].includes(item.event.status) && (
+          <Link
+            to={routes.events.live(item.event.slug)}
             className="btn btn-ghost"
           >
             📊 Segui l'impatto live

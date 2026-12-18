@@ -7,6 +7,8 @@
  * - Consentire a chiunque di esplorare le sfide disponibili
  * - Permettere ai volontari autenticati di partecipare
  * - Rendere trasparenti sponsor, giudici e obiettivi
+ * - Mostrare l'ente che organizza la sfida, se c'è (censimento dell'8a, voce 3,
+ *   18/12/2026: il BE lo mandava già, la card lo ignorava)
  *
  * Nota:
  * Questo file è intenzionalmente conservativo.
@@ -270,6 +272,10 @@ export default function Challenges() {
               <h3 className="card-title">{ch.title}</h3>
 
               <ul className="meta-list">
+                {/* Censimento dell'8a, voce 3: l'ente che organizza la sfida. */}
+                {ch.organization?.name && (
+                  <li><span>{t('card.organizer')}</span><span>{ch.organization.name}</span></li>
+                )}
                 {ch.location && (
                   <li><span>{t('card.location')}</span><span>{ch.location}</span></li>
                 )}

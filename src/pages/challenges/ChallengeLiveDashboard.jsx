@@ -18,6 +18,9 @@
  *
  * ACCESSO
  * Pubblica — nessuna autenticazione richiesta.
+ *
+ * CHI ORGANIZZA: sotto il titolo l'ente della sfida, dalla sintesi (BE
+ * 1.0.0-alpha.14; censimento dell'8a, voce 3, 18/12/2026).
  */
 
 import React, { useEffect, useState, useCallback } from "react";
@@ -176,6 +179,12 @@ export default function ChallengeLiveDashboard() {
               <h1 className="page-title" style={{ marginBottom: 4 }}>
                 {ch?.title || t("fallbackTitle", { id })}
               </h1>
+              {/* Censimento dell'8a, voce 3: l'ente che organizza la sfida. */}
+              {ch?.organization?.name && (
+                <div className="small" style={{ marginBottom: 4 }}>
+                  {t("header.organizer")} {ch.organization.name}
+                </div>
+              )}
               <div className="muted small">
                 {t("header.subtitle")}
               </div>
