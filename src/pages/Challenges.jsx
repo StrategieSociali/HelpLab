@@ -104,6 +104,27 @@ const normalizeChallengeItem = (c) => {
   };
 };
 
+// Pulsanti della card (rilievo PM 18/12/2026). Azioni principali: colonne uguali, che
+// si impilano sotto i 180px (nelle card di oggi sempre: affiancati, «Partecipa alla
+// sfida» andava su due righe). Secondarie: una per riga, a tutta larghezza.
+const ACTION_ROW = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+  gap: 8,
+  width: "100%",
+};
+const ACTION_STACK = { display: "grid", gridTemplateColumns: "1fr", gap: 6, width: "100%" };
+const ACTION_BTN = {
+  width: "100%",
+  margin: 0,
+  whiteSpace: "normal",
+  lineHeight: 1.25,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  textAlign: "center",
+};
+
 export default function Challenges() {
   const { t } = useTranslation('pages/challenges', { useSuspense: false });
   const navigate = useNavigate();
@@ -369,65 +390,75 @@ export default function Challenges() {
                 </div>
               </div>
 
-              {/* flexWrap: il pulsante dello sponsor va su una riga sua; senza, la
-                  larghezza al 100% in una riga che non va a capo lo faceva uscire
-                  dalla card (rilievo PM 18/12/2026) */}
-              <div className="card-actions" style={{ flexWrap: "wrap" }}>
-                {isAuthenticated ? (
-                  <>
-                    <button
-                      className="btn btn-primary"
-                      onClick={() => navigate(`/challenges/${ch.id}/submit`)}
-                    >
-                      {t('card.cta.participate')}
-                    </button>
-
-                    {!isJudgeUser && (
+              {/* Pulsanti in due file (rilievo PM 18/12/2026: in fila libera avevano
+                  larghezze diverse e sembravano messi a caso). Sopra le azioni
+                  principali affiancate a colonne uguali (impilate se la card è
+                  stretta), sotto le secondarie una per riga a tutta larghezza: a due
+                  colonne il loro testo andava su due righe. Stili solo
+                  qui: .card-actions la usano anche eventi, giudici e guida sponsor. */}
+              <div className="card-actions" style={{ flexDirection: "column", gap: 8 }}>
+                <div style={ACTION_ROW}>
+                  {isAuthenticated ? (
+                    <>
                       <button
-                        className="btn btn-outline"
-                        onClick={() => navigate(`${routes.me.contributions}?challenge=${encodeURIComponent(ch.id)}`)}
+                        className="btn btn-primary"
+                        style={ACTION_BTN}
+                        onClick={() => navigate(`/challenges/${ch.id}/submit`)}
                       >
-                        {t('card.cta.myContributions')}
+                        {t('card.cta.participate')}
                       </button>
-                    )}
-                  </>
-                ) : (
-                  <button
-                    className="btn btn-outline"
-                    onClick={() => navigate('/login')}
-                  >
-                    {t('card.cta.loginToJoin')}
-                  </button>
-                )}
 
-                {/* Sfida che cerca sponsor (sponsor_interest dal BE): pulsante, non
-                    badge (rilievo PM 5/10/2026: il badge sembrava un'icona). Parla
-                    all'azienda: lo sponsor va al modulo di candidatura per questa
-                    sfida, gli altri alla guida su come diventarlo. */}
-                {ch.sponsor_interest && (
-                  <button
-                    className="btn btn-outline btn-small"
-                    onClick={() => navigate(
-                      user?.role === "sponsor"
-                        ? routes.community.sponsorshipRequest(ch.id)
-                        : routes.community.sponsorGuide
-                    )}
-                    style={{ flex: "1 1 100%", marginTop: 4 }}
-                  >
-                    {t('card.cta.sponsor')}
-                  </button>
-                )}
+                      {!isJudgeUser && (
+                        <button
+                          className="btn btn-outline"
+                          style={ACTION_BTN}
+                          onClick={() => navigate(`${routes.me.contributions}?challenge=${encodeURIComponent(ch.id)}`)}
+                        >
+                          {t('card.cta.myContributions')}
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <button
+                      className="btn btn-outline"
+                      style={{ ...ACTION_BTN, gridColumn: "1 / -1" }}
+                      onClick={() => navigate('/login')}
+                    >
+                      {t('card.cta.loginToJoin')}
+                    </button>
+                  )}
+                </div>
 
-                {/* Link dashboard live — visibile a tutti, loggati e non.
-                    Gerarchia visiva bassa per non competere con le CTA
-                    principali. Porta a /challenges/:id/live (pubblica). */}
-                <button
-                  className="btn btn-ghost btn-small"
-                  onClick={() => navigate(routes.dashboard.challengeLive(ch.id))}
-                  style={{ width: "100%", marginTop: 4 }}
-                >
-                  📊 {t('card.cta.liveDashboard')}
-                </button>
+                <div style={ACTION_STACK}>
+                  {/* Sfida che cerca sponsor (sponsor_interest dal BE): pulsante, non
+                      badge (rilievo PM 5/10/2026: il badge sembrava un'icona). Parla
+                      all'azienda: lo sponsor va al modulo di candidatura per questa
+                      sfida, gli altri alla guida su come diventarlo. */}
+                  {ch.sponsor_interest && (
+                    <button
+                      className="btn btn-outline btn-small"
+                      style={ACTION_BTN}
+                      onClick={() => navigate(
+                        user?.role === "sponsor"
+                          ? routes.community.sponsorshipRequest(ch.id)
+                          : routes.community.sponsorGuide
+                      )}
+                    >
+                      {t('card.cta.sponsor')}
+                    </button>
+                  )}
+
+                  {/* Link dashboard live — visibile a tutti, loggati e non.
+                      Gerarchia visiva bassa per non competere con le CTA
+                      principali. Porta a /challenges/:id/live (pubblica). */}
+                  <button
+                    className="btn btn-ghost btn-small"
+                    style={ACTION_BTN}
+                    onClick={() => navigate(routes.dashboard.challengeLive(ch.id))}
+                  >
+                    📊 {t('card.cta.liveDashboard')}
+                  </button>
+                </div>
               </div>
 
               <div className="card-footer">
