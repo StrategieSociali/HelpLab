@@ -725,7 +725,7 @@ function SponsorProposals({ t, orgId }) {
                 maxLength={1000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder={t("sponsors.messagePlaceholder")}
+                placeholder={t(modal.item.target_type === "challenge" ? "sponsors.messagePlaceholderChallenge" : "sponsors.messagePlaceholderEvent")}
                 style={{ width: "100%" }}
               />
               <p className="small muted" style={{ marginTop: 4 }}>{t("sponsors.messageHelp")}</p>
