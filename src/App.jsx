@@ -58,6 +58,8 @@ import EventsList from './pages/events/EventsList';
 import EventDetail from './pages/events/EventDetail';
 import EventLiveDashboard from './pages/events/EventLiveDashboard';
 import CreateEvent from './pages/events/CreateEvent';
+import EventContacts from './pages/events/EventContacts';
+import PrivacyContactConfirm from './pages/PrivacyContactConfirm';
 import EditEvent from './pages/events/EditEvent';
 import MyEvents from './pages/events/MyEvents';
 
@@ -101,6 +103,8 @@ export default function App() {
               <Route path={routes.business.packages}      element={<BusinessPackages />} />
               <Route path={routes.roadmap}                element={<Roadmap />} />
               <Route path={routes.privacy} element={<Privacy />} />
+              {/* 8a, passo 9: dal link dell'email, anche senza account */}
+              <Route path={routes.privacyContactConfirm} element={<PrivacyContactConfirm />} />
               <Route path={routes.dashboard.learningPaths} element={<LearningPaths />} />
 
               {/* ===== COMMUNITY / SPONSORS ===== */}
@@ -396,6 +400,16 @@ export default function App() {
                 }
               />
               <Route path={routes.admin.eventReport()} element={<RedirectReport />} />
+              {/* Contatti dell'evento (8a, passo 9): regole d'uso, contatto privacy e
+                  scaricamento. Chi la apre lo decide il BE (referenti e admin). */}
+              <Route
+                path={routes.events.contacts()}
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                    <EventContacts />
+                  </ProtectedRoute>
+                }
+              />
 
               {/* ===== 404 ===== */}
               <Route path="*" element={<NotFound />} />

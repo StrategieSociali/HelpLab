@@ -6,6 +6,8 @@
  * persona: ogni risposta ai consensi (sì, no, revoche, con il testo letto e la
  * versione) e ogni scaricamento dei contatti in cui è stata inclusa, con chi
  * l'ha fatto e quando. Si cerca per email o nickname esatti, oppure per id.
+ * Dal passo 9: la versione delle regole accettate a ogni scaricamento e gli
+ * avvisi mandati alla revoca, con destinatario ed esito.
  *
  * Le pagine admin sono solo in italiano (scelta 5 del passo 3).
  *
@@ -27,6 +29,18 @@ function risposta(c) {
     ? `${quando(c.answered_at)} · Sì · revocato il ${quando(c.revoked_at)}`
     : `${quando(c.answered_at)} · Sì`;
 }
+
+// Avvisi della revoca (8a, passo 9)
+const DESTINATARIO = {
+  privacy_contact: "al contatto privacy dell'ente",
+  referent: "al referente (l'ente non aveva un contatto privacy confermato)",
+  person: "alla persona",
+};
+const ESITO = {
+  pending: "invio non ancora riuscito",
+  sent: "consegnata al server di posta",
+  failed: "invio fallito",
+};
 
 export default function AdminConsents() {
   const [chiave, setChiave] = useState("");
@@ -114,6 +128,28 @@ export default function AdminConsents() {
                       {" · "}{x.organization?.name ? `per «${x.organization.name}»` : "scaricamento dell'admin"}
                       <br />
                       {quando(x.exported_at)} · da {x.exported_by?.nickname || `utente ${x.exported_by?.id}`} · testo versione {x.text_version}
+                      {x.organization?.name && (x.terms_version
+                        ? ` · regole d'uso accettate, versione ${x.terms_version}`
+                        : " · prima delle regole d'uso")}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="card glass">
+              <h2 className="dynamic-subtitle">Avvisi della revoca ({(dati.revocation_notices || []).length})</h2>
+              {(dati.revocation_notices || []).length === 0 ? (
+                <p className="muted">Nessun avviso: nessuna revoca su contatti già scaricati da un ente.</p>
+              ) : (
+                <ul className="space-y-4" style={{ listStyle: "none", padding: 0 }}>
+                  {dati.revocation_notices.map((n) => (
+                    <li key={n.id}>
+                      <strong>«{n.organization?.name || `ente ${n.organization?.id}`}»</strong>
+                      {" · "}{DESTINATARIO[n.recipient] || n.recipient}{n.to ? ` (${n.to})` : ""}
+                      <br />
+                      {quando(n.created_at)} · {ESITO[n.outcome] || n.outcome}
+                      {n.outcome_at ? ` il ${quando(n.outcome_at)}` : ""}
                     </li>
                   ))}
                 </ul>

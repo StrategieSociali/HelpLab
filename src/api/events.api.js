@@ -181,13 +181,37 @@ export async function getConsentRequests(challengeId) {
 }
 
 /**
+ * Regole d'uso dei contatti e stato del contatto privacy dell'ente (8a, passo 9).
+ * Admin e referenti; un membro semplice riceve 403.
+ * @param {number} id
+ */
+export async function getContactsTerms(id) {
+  const { data } = await api.get(`/v1/events/${id}/consents/terms`);
+  return data;
+}
+
+/**
  * Scarica il CSV dei contatti (admin o referente dell'ente). Ogni scaricamento
- * resta registrato sul server.
+ * resta registrato sul server. Dal passo 9 è un POST: il referente manda
+ * l'accettazione delle regole ({ accept_terms: true, terms_version }) e l'ente
+ * deve avere un contatto privacy confermato; l'admin non manda nulla.
+ * Gli errori arrivano come Blob: qui si rileggono, così `e.response.data.error`
+ * contiene il messaggio del server come nelle altre chiamate.
  * @param {number} id
  * @param {string} [nomeFile]
+ * @param {{ accept_terms: boolean, terms_version: string }} [accettazione]
  */
-export async function downloadEventContacts(id, nomeFile) {
-  const res = await api.get(`/v1/events/${id}/consents/export`, { responseType: "blob" });
+export async function downloadEventContacts(id, nomeFile, accettazione) {
+  let res;
+  try {
+    res = await api.post(`/v1/events/${id}/consents/export`, accettazione ?? {}, { responseType: "blob" });
+  } catch (e) {
+    const blob = e?.response?.data;
+    if (blob instanceof Blob) {
+      try { e.response.data = JSON.parse(await blob.text()); } catch { /* resta il Blob */ }
+    }
+    throw e;
+  }
   const url = URL.createObjectURL(res.data);
   const a = document.createElement("a");
   a.href = url;

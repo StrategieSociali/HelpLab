@@ -62,6 +62,8 @@ export const routes = {
     adminList: '/dashboard/admin/eventi',
     // 8a, passo 6: il report si apre per l'ente (membri) e per l'admin
     report:    (id = ':id') => `/dashboard/eventi/${id}/report`,
+    // 8a, passo 9: regole d'uso e scaricamento dei contatti (referenti e admin)
+    contacts:  (id = ':id') => `/dashboard/eventi/${id}/contatti`,
   },
 
   /* ======================
@@ -132,5 +134,8 @@ export const routes = {
    * ====================== */
   roadmap:  '/roadmap',
   privacy:  '/privacy',
+  // 8a, passo 9: conferma del contatto privacy di un ente, dal link dell'email.
+  // Il percorso è scritto anche nel BE (regoleContatti.ts, collegamentoConferma).
+  privacyContactConfirm: '/contatto-privacy/conferma',
   notFound: '*',
 };

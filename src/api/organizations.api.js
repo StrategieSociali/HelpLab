@@ -142,3 +142,34 @@ export async function adminSetChallengeOrganization(challengeId, organizationId)
   const res = await api.patch(API_PATHS.adminChallengeOrganization(challengeId), { organization_id: organizationId });
   return res.data;
 }
+
+// ---------------------------------------------------------------------------
+// Contatto privacy dell'ente (8a, passo 9)
+// ---------------------------------------------------------------------------
+// Lo indica un referente; vale dopo la conferma dal link mandato a quell'indirizzo.
+// Lookup e conferma sono SENZA login: il contatto può non avere un account.
+// Il token viaggia nel corpo della richiesta, non nell'indirizzo.
+
+/** { confirmed: { email, confirmed_at } | null, pending: { email, requested_at, expires_at } | null } */
+export async function getPrivacyContact(orgId) {
+  const res = await api.get(`/v1/organizations/${orgId}/privacy-contact`);
+  return res.data;
+}
+
+/** Solo referenti. Manda il link di conferma all'indirizzo. */
+export async function setPrivacyContact(orgId, email) {
+  const res = await api.put(`/v1/organizations/${orgId}/privacy-contact`, { email });
+  return res.data;
+}
+
+/** Cosa si sta confermando: { organization, email }. 404 / 410 con { reason }. */
+export async function lookupPrivacyContact(token) {
+  const res = await api.post(`/v1/privacy-contact/lookup`, { token });
+  return res.data;
+}
+
+/** Conferma: { organization, email, confirmed: true }. */
+export async function confirmPrivacyContact(token) {
+  const res = await api.post(`/v1/privacy-contact/confirm`, { token });
+  return res.data;
+}

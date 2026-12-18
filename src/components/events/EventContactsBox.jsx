@@ -9,12 +9,16 @@
  *    arriva dal server ed è quello che si salva (decisione B). Dare il consenso si
  *    può solo a evento in corso; revocarlo sempre, anche a evento concluso.
  * 2. Per l'admin e i referenti dell'ente: «Scarica i contatti (CSV)» (decisione D).
- *    Ogni scaricamento resta registrato sul server.
+ *    Ogni scaricamento resta registrato sul server. Dal passo 9 il referente passa
+ *    dalla pagina «Contatti dell'evento» (regole d'uso e contatto privacy
+ *    confermato, decisione PM del 18/12/2026); l'admin scarica da qui, senza regole.
  *
  * In un evento senza ente non mostra nulla: non c'è condivisione (scelta 6).
  * Le pagine degli eventi sono solo in italiano (scelta 5 del passo 3).
  */
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { routes } from "@/routes";
 import { useAuth } from "@/context/AuthContext";
 import { getEventConsent, answerEventConsent, revokeEventConsent, downloadEventContacts } from "@/api/events.api";
 import { getMyOrganizations } from "@/api/organizations.api";
@@ -116,10 +120,15 @@ export default function EventContactsBox({ eventId, eventSlug, eventStatus, orga
             Acconsento
           </button>
         ) : null}
-        {puoScaricare && (
+        {puoScaricare && user?.role === "admin" && (
           <button className="btn btn-ghost btn-small" onClick={scarica} disabled={busy}>
             Scarica i contatti (CSV)
           </button>
+        )}
+        {puoScaricare && user?.role !== "admin" && (
+          <Link className="btn btn-ghost btn-small" to={routes.events.contacts(eventId)}>
+            Scarica i contatti (CSV)
+          </Link>
         )}
       </div>
     </div>
