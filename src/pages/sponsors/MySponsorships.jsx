@@ -85,6 +85,8 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
         ? { label: "Declinata dall'ente", cls: "chip chip-error", icon: "❌" }
         : requestStatusUI(item.status);
   const title = item.challenge?.title || item.event?.name || "Sponsorizzazione piattaforma";
+  // L'ente che organizza: dell'evento o, dal 18/12/2026, della sfida (voce 2 del censimento)
+  const organizer = item.event?.organization?.name || item.challenge?.organization?.name || null;
   const hasPayment = !!item.payment;
   const payStatus  = hasPayment ? paymentStatusUI(item.payment.payment_status) : null;
 
@@ -110,9 +112,9 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
             {item.target_type === "platform"  && "Piattaforma"}
           </p>
           <h3 style={{ margin: 0 }}>{title}</h3>
-          {item.event?.organization?.name && (
+          {organizer && (
             <p className="small muted" style={{ margin: "2px 0 0" }}>
-              Organizza: {item.event.organization.name}
+              Organizza: {organizer}
             </p>
           )}
         </div>
@@ -147,8 +149,8 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
       {/* Risposta dell'ente (8a, passo 7, decisione A) */}
       {item.status === "pending_review" && item.waiting_for === "organization" && (
         <p className="small muted" style={{ marginTop: 12 }}>
-          L'ente che organizza l'evento deve ancora rispondere. Dopo il suo sì la
-          candidatura passa al team di HelpLab.
+          L'ente che organizza {item.target_type === "challenge" ? "la sfida" : "l'evento"} deve
+          ancora rispondere. Dopo il suo sì la candidatura passa al team di HelpLab.
         </p>
       )}
       {item.organization_answer === "declined" && (

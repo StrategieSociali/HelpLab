@@ -13,6 +13,8 @@
  *     2.0.0-alpha.8 «Un evento» si poteva scegliere ma la richiesta non partiva:
  *     mancava il selettore e il BE vuole event_id. Se l'evento è di un ente, la
  *     richiesta passa prima dall'ente: lo dicono i next_steps del BE
+ *     2.0.0-alpha.18 lo stesso per le sfide di un ente (voce 2 del censimento
+ *     del 18/12/2026): la nota sotto il selettore e il messaggio dopo l'invio
  *   - Post-invio mostra i next_steps ricevuti dal BE
  *
  * ROUTE: /dashboard/sponsor/candidatura  (routes.community.sponsorshipRequest)
@@ -252,7 +254,7 @@ export default function SponsorshipRequestForm() {
             <h2 style={{ marginTop: 0 }}>✅ Candidatura inviata!</h2>
             <p>
               {waitingFor === "organization"
-                ? "L'ente che organizza l'evento leggerà la tua proposta; dopo il suo sì la esaminerà il team di HelpLab."
+                ? `L'ente che organizza ${form.target_type === "challenge" ? "la sfida" : "l'evento"} leggerà la tua proposta; dopo il suo sì la esaminerà il team di HelpLab.`
                 : "Il team di HelpLab esaminerà la tua richiesta."}
             </p>
 
@@ -411,6 +413,12 @@ export default function SponsorshipRequestForm() {
                   Sfida pre-selezionata dalla pagina precedente.
                 </p>
               )}
+
+              <p className="small muted" style={{ marginTop: 4 }}>
+                Se la sfida è organizzata da un ente, la proposta passa prima
+                dall'ente, che la accetta o la declina; dopo il suo sì la esamina
+                il team di HelpLab.
+              </p>
             </div>
           )}
 

@@ -31,6 +31,8 @@
  * promemoria (registrato). Sotto ogni richiesta tutti i passaggi (richiesta,
  * promemoria, risposta dell'ente con chi, quando e messaggio, esame dell'admin):
  * in caso di contestazione l'admin fa da arbitro.
+ * Dal 18/12/2026 (voce 2 del censimento) lo stesso vale per le sfide di un ente: il
+ * BE manda `organization` e `waiting_for` anche per quelle, qui non cambia nulla.
  * FIX 27/11/2026: titolo e sponsor leggevano `challenge_title`, `event_title` e
  * `sponsor_name`, che il BE non manda: ogni riga diceva «Piattaforma» senza sponsor.
  */
@@ -521,7 +523,7 @@ function SponsorshipRequestsTab() {
               </details>
             )}
 
-            {/* Passaggi (8a, passo 7): solo per gli eventi con un ente, dove sono più d'uno */}
+            {/* Passaggi (8a, passo 7): solo per eventi e sfide con un ente, dove sono più d'uno */}
             {item.organization && (
               <details style={{ marginTop: 6 }} open={item.status === "pending_review"}>
                 <summary className="small muted" style={{ cursor: "pointer" }}>

@@ -16,7 +16,8 @@
  * - Solo admin: assegna all'ente sfide ed eventi che esistono già (es. quelli di
  *   un ente che organizzava prima che gli enti esistessero) e li toglie.
  * - Proposte degli sponsor (8a, passo 7): le proposte di sponsorizzazione sugli
- *   eventi dell'ente, con l'esito. Le vedono i membri e l'admin; accetta o declina
+ *   eventi dell'ente e, dal 18/12/2026, sulle sue sfide (voce 2 del censimento),
+ *   con l'esito. Le vedono i membri e l'admin; accetta o declina
  *   un referente (`can_answer` dal BE), e il primo che risponde decide. Il messaggio
  *   del rifiuto è facoltativo e lo legge lo sponsor. L'admin le vede ma non risponde
  *   al posto dell'ente. Dopo il sì decide HelpLab.
@@ -542,8 +543,25 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
 }
 
 // ---------------------------------------------------------------------------
-// Proposte degli sponsor sugli eventi dell'ente (8a, passo 7)
+// Proposte degli sponsor sugli eventi dell'ente (8a, passo 7) e, dal 18/12/2026,
+// sulle sfide dell'ente (voce 2 del censimento): stessa risposta, testi per l'una
+// o per l'altra secondo `target_type`.
 // ---------------------------------------------------------------------------
+function proposalTarget(t, p) {
+  return p.target_type === "challenge"
+    ? t("sponsors.targetChallenge", { name: p.challenge?.title ?? "" })
+    : t("sponsors.targetEvent", { name: p.event?.name ?? "" });
+}
+
+function proposalWhat(t, p, fmt) {
+  if (p.target_type === "challenge") {
+    return p.challenge?.deadline
+      ? t("sponsors.forChallengeDeadline", { title: p.challenge.title, date: fmt(p.challenge.deadline) })
+      : t("sponsors.forChallenge", { title: p.challenge?.title ?? "" });
+  }
+  return t("sponsors.forEvent", { event: p.event?.name ?? "", date: fmt(p.event?.start_date) });
+}
+
 function proposalStatus(t, p) {
   if (p.waiting_for === "organization") return { cls: "chip-warning", text: t("sponsors.status.waitingOrg") };
   if (p.waiting_for === "admin") return { cls: "chip-role", text: t("sponsors.status.waitingAdmin") };
@@ -624,7 +642,7 @@ function SponsorProposals({ t, orgId }) {
                   <strong>{p.sponsor.name}</strong>{" "}
                   <span className={`chip ${st.cls}`} style={{ whiteSpace: "nowrap" }}>{st.text}</span>
                   <div className="small muted">
-                    {t("sponsors.forEvent", { event: p.event?.name ?? "", date: fmt(p.event?.start_date) })}
+                    {proposalWhat(t, p, fmt)}
                     {" · "}{t("sponsors.sentOn", { date: fmt(p.created_at) })}
                     {p.budget_proposed_eur ? ` · ${t("sponsors.budget", { amount: p.budget_proposed_eur })}` : ""}
                   </div>
@@ -674,7 +692,7 @@ function SponsorProposals({ t, orgId }) {
         >
           <p>
             {t(modal.type === "accept" ? "sponsors.acceptText" : "sponsors.declineText", {
-              sponsor: modal.item.sponsor.name, event: modal.item.event?.name ?? "",
+              sponsor: modal.item.sponsor.name, target: proposalTarget(t, modal.item),
             })}
           </p>
           {modal.type === "decline" && (
