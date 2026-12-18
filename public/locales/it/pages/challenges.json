@@ -29,6 +29,8 @@
     "organizer": "Organizza",
     "location": "Luogo",
     "budget": "Budget",
+    "budgetSought": "Budget cercato",
+    "budgetRaised": "Budget raccolto",
     "deadline": "Scadenza",
     "targetTitle": "Cosa serve per completare la sfida",
     "targetBinary": "Completamento dell'attività",

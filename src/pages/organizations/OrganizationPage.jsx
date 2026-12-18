@@ -393,7 +393,7 @@ export default function OrganizationPage() {
                     <Link className="btn btn-outline btn-small" to={routes.organizations.challengeEdit(id, ch.id)}>{t("detail.challengeEdit")}</Link>
                   )}
                   {user?.role === "admin" && (
-                    <AdminUnassignChallenge t={t} challenge={ch} onDone={loadChallenges} onError={(text) => setNotice({ type: "error", text })} />
+                    <AdminUnassignChallenge t={t} challenge={ch} onDone={loadChallenges} />
                   )}
                 </div>
               </li>
@@ -414,22 +414,34 @@ export default function OrganizationPage() {
 
 // ---------------------------------------------------------------------------
 // Solo admin: togliere una sfida all'ente
+// L'errore (per esempio il 409 delle proposte di sponsor in attesa) compare subito
+// sotto il pulsante: l'avviso in cima alla pagina restava fuori dallo schermo
+// (rilievo PM 18/12/2026).
 // ---------------------------------------------------------------------------
-function AdminUnassignChallenge({ t, challenge, onDone, onError }) {
+function AdminUnassignChallenge({ t, challenge, onDone }) {
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
   const go = async () => {
     if (!window.confirm(t("detail.adminUnassignConfirm", { title: challenge.title }))) return;
     setBusy(true);
+    setError(null);
     try {
       await adminSetChallengeOrganization(challenge.id, null);
       await onDone();
     } catch (err) {
-      onError(beError(err) || t("common.genericError"));
+      setError(beError(err) || t("common.genericError"));
     } finally {
       setBusy(false);
     }
   };
-  return <button className="btn btn-ghost btn-small" disabled={busy} onClick={go}>{t("detail.adminUnassign")}</button>;
+  return (
+    <>
+      <button className="btn btn-ghost btn-small" disabled={busy} onClick={go}>{t("detail.adminUnassign")}</button>
+      {error && (
+        <div className="callout error small" role="alert" style={{ flexBasis: "100%", margin: "4px 0 0" }}>{error}</div>
+      )}
+    </>
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -444,6 +456,9 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
   const [challengeId, setChallengeId] = useState("");
   const [eventId, setEventId] = useState("");
   const [busy, setBusy] = useState(false);
+  // Esito sotto la riga del pulsante premuto, non in cima alla pagina (rilievo PM
+  // 18/12/2026): { where: "event"|"challenge", type: "success"|"error", text }
+  const [result, setResult] = useState(null);
 
   const loadLists = useCallback(async () => {
     try {
@@ -473,14 +488,14 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
   const assignChallenge = async () => {
     if (!challengeId) return;
     setBusy(true);
-    setNotice(null);
+    setResult(null);
     try {
       await adminSetChallengeOrganization(Number(challengeId), Number(orgId));
       setChallengeId("");
       await Promise.all([onChallengeAssigned(), loadLists()]);
-      setNotice({ type: "success", text: t("detail.adminAssigned", { name: orgName }) });
+      setResult({ where: "challenge", type: "success", text: t("detail.adminAssigned", { name: orgName }) });
     } catch (err) {
-      setNotice({ type: "error", text: beError(err) || t("common.genericError") });
+      setResult({ where: "challenge", type: "error", text: beError(err) || t("common.genericError") });
     } finally {
       setBusy(false);
     }
@@ -489,14 +504,14 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
   const assignEvent = async () => {
     if (!eventId) return;
     setBusy(true);
-    setNotice(null);
+    setResult(null);
     try {
       await updateEvent(Number(eventId), { organization_id: Number(orgId) });
       setEventId("");
       await loadLists();
-      setNotice({ type: "success", text: t("detail.adminAssigned", { name: orgName }) });
+      setResult({ where: "event", type: "success", text: t("detail.adminAssigned", { name: orgName }) });
     } catch (err) {
-      setNotice({ type: "error", text: beError(err) || t("common.genericError") });
+      setResult({ where: "event", type: "error", text: beError(err) || t("common.genericError") });
     } finally {
       setBusy(false);
     }
@@ -525,6 +540,9 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
         </select>
         <button className="btn btn-outline" onClick={assignEvent} disabled={busy || !eventId}>{t("detail.adminAssign")}</button>
       </div>
+      {result?.where === "event" && (
+        <div className={`callout ${result.type} small`} role={result.type === "error" ? "alert" : "status"} style={{ marginTop: 6 }}>{result.text}</div>
+      )}
       <p className="small muted" style={{ marginTop: 4 }}>{t("detail.adminEventHelp")}</p>
 
       <h4 style={{ margin: "16px 0 4px" }}>{t("detail.adminChallengesTitle")}</h4>
@@ -537,6 +555,9 @@ function AdminAssignPanel({ t, orgId, orgName, onChallengeAssigned, setNotice })
         </select>
         <button className="btn btn-outline" onClick={assignChallenge} disabled={busy || !challengeId}>{t("detail.adminAssign")}</button>
       </div>
+      {result?.where === "challenge" && (
+        <div className={`callout ${result.type} small`} role={result.type === "error" ? "alert" : "status"} style={{ marginTop: 6 }}>{result.text}</div>
+      )}
       <p className="small muted" style={{ marginTop: 4 }}>{t("detail.adminChallengeHelp")}</p>
     </div>
   );

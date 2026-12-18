@@ -8,7 +8,9 @@
  * - Permettere ai volontari autenticati di partecipare
  * - Rendere trasparenti sponsor, giudici e obiettivi
  * - Mostrare l'ente che organizza la sfida, se c'è (censimento dell'8a, voce 3,
- *   18/12/2026: il BE lo mandava già, la card lo ignorava)
+ *   18/12/2026: il BE lo mandava già, la card lo ignorava; in 2.0.0-alpha.17 la
+ *   riga c'era ma normalizeChallenge scartava il campo, corretto in alpha.19)
+ * - Budget cercato e budget raccolto (PM, 18/12/2026; alpha.19, BE 1.0.0-alpha.16)
  *
  * Nota:
  * Questo file è intenzionalmente conservativo.
@@ -88,6 +90,7 @@ const normalizeChallengeItem = (c) => {
     deadline: c.deadline || null,
     status: c.status || "open",
     budget: c.budget ?? null,
+    budget_raised: c.budget_raised ?? null,
     sponsor: c.sponsor ?? null,
     sponsors: Array.isArray(c.sponsors) ? c.sponsors : (c.sponsor ? [c.sponsor] : []),
     judge: judge ?? null,
@@ -95,6 +98,9 @@ const normalizeChallengeItem = (c) => {
     scoreboard: c.scoreboard ?? [],
     updatedAt: c.updatedAt,
     sponsor_interest: c.sponsor_interest ?? false,
+    // L'ente che organizza (8a): senza questa riga la normalizzazione lo scartava e
+    // la riga «Organizza» della card non compariva mai (rilievo PM 18/12/2026)
+    organization: c.organization ?? null,
   };
 };
 
@@ -279,7 +285,16 @@ export default function Challenges() {
                 {ch.location && (
                   <li><span>{t('card.location')}</span><span>{ch.location}</span></li>
                 )}
-                <li><span>{t('card.budget')}</span><span>{formatBudget(ch.budget)}</span></li>
+                {/* Budget cercato (dalla proposta) e raccolto (somma dei pagamenti
+                    confermati), PM 18/12/2026. Prima una riga sola, sempre «—»:
+                    il BE non scriveva mai il budget della sfida. Senza nessuno dei
+                    due la riga non c'è. */}
+                {ch.budget && (
+                  <li><span>{t('card.budgetSought')}</span><span>{formatBudget(ch.budget)}</span></li>
+                )}
+                {ch.budget_raised && (
+                  <li><span>{t('card.budgetRaised')}</span><span>{formatBudget(ch.budget_raised)}</span></li>
+                )}
                 <li><span>{t('card.deadline')}</span><span>{deadlineLabel(ch.deadline)}</span></li>
               </ul>
 
@@ -354,7 +369,10 @@ export default function Challenges() {
                 </div>
               </div>
 
-              <div className="card-actions">
+              {/* flexWrap: il pulsante dello sponsor va su una riga sua; senza, la
+                  larghezza al 100% in una riga che non va a capo lo faceva uscire
+                  dalla card (rilievo PM 18/12/2026) */}
+              <div className="card-actions" style={{ flexWrap: "wrap" }}>
                 {isAuthenticated ? (
                   <>
                     <button
@@ -394,7 +412,7 @@ export default function Challenges() {
                         ? routes.community.sponsorshipRequest(ch.id)
                         : routes.community.sponsorGuide
                     )}
-                    style={{ width: "100%", marginTop: 4 }}
+                    style={{ flex: "1 1 100%", marginTop: 4 }}
                   >
                     {t('card.cta.sponsor')}
                   </button>

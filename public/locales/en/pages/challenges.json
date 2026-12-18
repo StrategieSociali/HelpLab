@@ -29,6 +29,8 @@
     "organizer": "Organised by",
     "location": "Location",
     "budget": "Budget",
+    "budgetSought": "Budget sought",
+    "budgetRaised": "Budget raised",
     "deadline": "Deadline",
     "targetTitle": "What is needed to complete the challenge",
     "targetBinary": "Activity completion",
