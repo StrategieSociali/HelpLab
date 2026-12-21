@@ -7,7 +7,7 @@
  * versione) e ogni scaricamento dei contatti in cui è stata inclusa, con chi
  * l'ha fatto e quando. Si cerca per email o nickname esatti, oppure per id.
  * Dal passo 9: la versione delle regole accettate a ogni scaricamento e gli
- * avvisi mandati alla revoca, con destinatario ed esito.
+ * avvisi mandati alla revoca, con evento, destinatario ed esito.
  *
  * Le pagine admin sono solo in italiano (scelta 5 del passo 3).
  *
@@ -145,7 +145,8 @@ export default function AdminConsents() {
                 <ul className="space-y-4" style={{ listStyle: "none", padding: 0 }}>
                   {dati.revocation_notices.map((n) => (
                     <li key={n.id}>
-                      <strong>«{n.organization?.name || `ente ${n.organization?.id}`}»</strong>
+                      <strong>{n.event_name || (n.event_id ? `Evento ${n.event_id}` : "Evento non indicato")}</strong>
+                      {" · "}ente «{n.organization?.name || n.organization?.id}»
                       {" · "}{DESTINATARIO[n.recipient] || n.recipient}{n.to ? ` (${n.to})` : ""}
                       <br />
                       {quando(n.created_at)} · {ESITO[n.outcome] || n.outcome}
