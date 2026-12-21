@@ -1,0 +1,180 @@
+{
+  "_comment": "/src/pages/Privacy.jsx. Fonte del testo: docs/contesto/privacy-policy-bozza.md. **testo** = grassetto; email e siti diventano collegamenti da soli.",
+  "title": "Privacy Policy",
+  "subtitle": "Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR)",
+  "updatedLabel": "Ultimo aggiornamento:",
+  "updated": "Dicembre 2026",
+  "sections": [
+    {
+      "title": "1. Chi tratta i tuoi dati",
+      "blocks": [
+        {
+          "p": "Il titolare del trattamento è **Antonio Lazzari**, libero professionista, Ravenna, partita IVA 02622260392, che sviluppa e gestisce HelpLab."
+        },
+        {
+          "p": "Per qualsiasi domanda sui tuoi dati scrivi a privacy@strategiesociali.it."
+        }
+      ]
+    },
+    {
+      "title": "2. Quali dati raccogliamo e perché",
+      "blocks": [
+        {
+          "h": "Il tuo account"
+        },
+        {
+          "p": "Nickname, email e password (cifrata), un nome utente ricavato dall'email se non ne scegli uno, la data di iscrizione, quella dell'ultima attività e la versione di questa informativa che hai letto. Servono a farti usare la piattaforma: senza nickname ed email non si può creare l'account. Non chiediamo il nome vero: puoi iscriverti con un nickname di fantasia. L'identità serve solo per i programmi con rimborsi, premi o incentivi, e per i ruoli di giudice e sponsor."
+        },
+        {
+          "p": "Base giuridica: esecuzione del contratto (art. 6, par. 1, lett. b)."
+        },
+        {
+          "h": "I tuoi contributi alle sfide"
+        },
+        {
+          "p": "Ciò che dichiari nel modulo (per esempio quantità di rifiuti raccolti, mezzo usato, comune di partenza), la descrizione dell'attività e le foto, quando la sfida le chiede. Servono a verificare il contributo e a calcolare l'impatto. Non facciamo riconoscimento facciale. Se in una foto ci sono dati sensibili, il giudice o l'amministratore la fanno cancellare."
+        },
+        {
+          "p": "Base giuridica: esecuzione del contratto per la partecipazione; legittimo interesse a rendicontare l'impatto in modo verificabile (art. 6, par. 1, lett. f); consenso per le foto (lett. a)."
+        },
+        {
+          "h": "La classifica"
+        },
+        {
+          "p": "Il tuo nickname e i tuoi punti compaiono nelle classifiche pubbliche. Se non vuoi essere riconosciuto, scegli un nickname che non riconduca a te."
+        },
+        {
+          "p": "Base giuridica: esecuzione del contratto."
+        },
+        {
+          "h": "I consensi che dai o neghi"
+        },
+        {
+          "p": "Per ogni evento di un ente registriamo la tua risposta, il testo che hai letto, la data e l'eventuale revoca."
+        },
+        {
+          "p": "Base giuridica: obbligo di dimostrare il consenso (art. 7, par. 1) e legittimo interesse a tutelare i diritti."
+        },
+        {
+          "h": "La community e la newsletter"
+        },
+        {
+          "p": "Se compili il modulo della community: nome, email, aree di interesse e la scelta sulla newsletter. Quando ricevi una nostra email registriamo se la apri e quali collegamenti usi: serve a capire cosa interessa e a cancellare i contatti di chi non legge più."
+        },
+        {
+          "p": "Base giuridica: consenso. Puoi cancellarti in ogni momento dal collegamento in fondo a ogni email."
+        },
+        {
+          "h": "I dati tecnici"
+        },
+        {
+          "p": "Indirizzo IP, tipo di browser e pagine richieste, per la sicurezza del servizio. Si cancellano entro 30 giorni."
+        },
+        {
+          "p": "Base giuridica: legittimo interesse alla sicurezza."
+        }
+      ]
+    },
+    {
+      "title": "3. Chi può iscriversi",
+      "blocks": [
+        {
+          "p": "L'iscrizione a HelpLab è riservata a chi ha almeno **18 anni**. Lo dichiari quando crei l'account: non chiediamo documenti. Se scopriamo un account di una persona più giovane, lo cancelliamo."
+        }
+      ]
+    },
+    {
+      "title": "4. Quando un ente riceve i tuoi contatti",
+      "blocks": [
+        {
+          "p": "Alcuni eventi sono organizzati da un ente. Solo se acconsenti, l'ente può ricevere il tuo **nickname** e la tua **email**, per gestire la tua partecipazione a quell'evento. Non riceve altro: né i tuoi contributi con il tuo nome, né le foto. Senza consenso partecipi lo stesso."
+        },
+        {
+          "p": "L'ente diventa **titolare autonomo** di quei dati: risponde direttamente dell'uso che ne fa, deve darti la propria informativa e può usarli per altro solo con un consenso che ti chiede lui."
+        },
+        {
+          "p": "Registriamo ogni scaricamento: chi, quando, quali persone."
+        },
+        {
+          "p": "Puoi **revocare** quando vuoi dalla pagina dell'evento. Se l'ente aveva già scaricato i tuoi contatti, lo avvisiamo perché li cancelli e ti scriviamo a chi rivolgerti per averne conferma."
+        }
+      ]
+    },
+    {
+      "title": "5. Per quanto tempo li teniamo",
+      "blocks": [
+        {
+          "ul": [
+            "**Account**: finché lo usi. Dopo **24 mesi senza attività** cancelliamo email, nome utente, nickname e password. Ti scriviamo 30 giorni prima: basta accedere per tenerlo.",
+            "**Prove dei consensi e degli scaricamenti**: **5 anni** dalla fine dell'evento, o dalla revoca se successiva. Servono solo a dimostrare che abbiamo rispettato le regole e a tutelare i diritti di tutti.",
+            "**Dopo la cancellazione dell'account**: per 5 anni conserviamo la data di iscrizione, l'accettazione dell'informativa e un'**impronta cifrata** della tua email. L'email non si può leggere: serve solo a ritrovare le tue prove se ce le chiedi. Poi si cancella anche questa.",
+            "**Dati d'impatto**: restano, perché sono la base dei risultati pubblicati, ma senza email, nickname, foto e testi scritti da te.",
+            "**Community e newsletter**: se per un anno non apri le email e non usi i collegamenti, cancelliamo tutti i tuoi dati, con un avviso 30 giorni prima. Se ti cancelli tu, non ti scriviamo più ed eliminiamo i tuoi dati entro 30 giorni.",
+            "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 7 giorni."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. I tuoi diritti",
+      "blocks": [
+        {
+          "p": "Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento, riceverli in un formato riutilizzabile e revocare un consenso. La revoca non rende illecito ciò che è stato fatto prima."
+        },
+        {
+          "p": "Scrivi a privacy@strategiesociali.it dall'indirizzo con cui sei iscritto: rispondiamo entro un mese. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
+        },
+        {
+          "p": "Se chiedi la cancellazione, avvisiamo anche gli enti che avevano scaricato i tuoi contatti. Restano solo le prove descritte al punto 5."
+        }
+      ]
+    },
+    {
+      "title": "7. Chi lavora per noi",
+      "blocks": [
+        {
+          "p": "Questi fornitori trattano i dati per nostro conto, con gli accordi sul trattamento dei dati previsti dai loro contratti (art. 28):"
+        },
+        {
+          "ul": [
+            "**Hostinger**: server, database e invio delle email;",
+            "**Cloudinary**: foto e immagini."
+          ]
+        },
+        {
+          "p": "La community e la newsletter usano Mautic, installato sul nostro server: i dati non passano ad altri."
+        }
+      ]
+    },
+    {
+      "title": "8. Dati fuori dall'Unione Europea",
+      "blocks": [
+        {
+          "p": "Cloudinary dichiara di trattare i dati nell'Unione Europea, negli Stati Uniti, nel Regno Unito, a Singapore e in Israele. Il trasferimento avviene con le garanzie degli articoli 44-49 del Regolamento: decisioni di adeguatezza della Commissione europea o clausole contrattuali standard. Le stesse garanzie valgono per Hostinger, se i dati escono dall'Unione. Per saperne di più: cloudinary.com/privacy e hostinger.com/legal/dpa."
+        }
+      ]
+    },
+    {
+      "title": "9. Cookie e memoria del browser",
+      "blocks": [
+        {
+          "p": "Non usiamo cookie pubblicitari o di profilazione. Per tenerti collegato salviamo un codice di accesso nella memoria del browser; la lingua scelta e le bozze delle sfide restano salvate allo stesso modo. Si cancellano svuotando i dati del sito."
+        },
+        {
+          "p": "Solo se sei iscritto alla newsletter: quando usi un collegamento in una nostra email, Mautic può salvare i suoi cookie nel tuo browser per riconoscere la visita."
+        }
+      ]
+    },
+    {
+      "title": "10. Se questa informativa cambia",
+      "blocks": [
+        {
+          "p": "La data è in cima alla pagina. Se cambia qualcosa di importante ti avvisiamo via email o sulla piattaforma."
+        },
+        {
+          "p": "Riferimento: Regolamento (UE) 2016/679 e s.m.i."
+        }
+      ]
+    }
+  ]
+}

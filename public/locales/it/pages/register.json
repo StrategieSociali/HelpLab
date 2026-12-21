@@ -28,5 +28,10 @@
     "rate_limit": "Troppi tentativi in poco tempo. Aspetta un minuto e riprova.",
     "server": "Problema temporaneo del server. Riprova tra poco: non è colpa dei dati che hai inserito.",
     "generic": "Registrazione non riuscita. Controlla i dati e riprova."
+  },
+  "consent": {
+    "before": "Ho letto la",
+    "link": "Privacy Policy",
+    "after": "e ho almeno 18 anni."
   }
 }

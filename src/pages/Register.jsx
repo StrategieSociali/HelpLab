@@ -3,7 +3,8 @@
  * Scopo: permettere la registrazione degli utenti
  *
  * Attualmente supporta:
- * - Registrazione con consenso privacy obbligatorio
+ * - Registrazione con presa visione della Privacy Policy e dichiarazione dei 18 anni
+ *   (21/12/2026: niente «acconsento al trattamento», la base è il contratto)
  *
  * Classi CSS usate da styles.css:
  *   .registration-form, .form-group, .submit-button,
@@ -17,7 +18,7 @@ import { useTranslation } from "react-i18next";
 
 // Versione della privacy policy accettata alla registrazione (formato YYYY-MM).
 // AGGIORNARE a ogni revisione sostanziale della policy (coerente con Privacy.jsx).
-const PRIVACY_POLICY_VERSION = "2026-04";
+const PRIVACY_POLICY_VERSION = "2026-12";
 
 export default function Register() {
   const { t } = useTranslation("pages/register", {
@@ -167,7 +168,7 @@ export default function Register() {
           </div>
 
           {/*
-            Consenso privacy — obbligatorio per procedere.
+            Privacy Policy letta e almeno 18 anni — obbligatorio per procedere.
             Usa .checkbox-single già definita in styles.css:
             layout flex, checkbox a sinistra, testo a destra, sfondo glass.
           */}
@@ -182,15 +183,11 @@ export default function Register() {
                 required
               />
               <label htmlFor="privacy_consent">
-                Ho letto e accetto la{" "}
-                <a
-                  href="/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Privacy Policy
-                </a>
-                {" "}e acconsento al trattamento dei miei dati personali.
+                {t("consent.before")}{" "}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                  {t("consent.link")}
+                </a>{" "}
+                {t("consent.after")}
               </label>
             </div>
           </div>

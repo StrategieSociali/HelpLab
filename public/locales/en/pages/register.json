@@ -28,5 +28,10 @@
     "rate_limit": "Too many attempts in a short time. Please wait a minute and try again.",
     "server": "Temporary server problem. Please try again shortly — it's not caused by the details you entered.",
     "generic": "Registration failed. Please try again."
+  },
+  "consent": {
+    "before": "I have read the",
+    "link": "Privacy Policy",
+    "after": "and I am at least 18 years old."
   }
 }

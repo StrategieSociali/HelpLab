@@ -85,6 +85,8 @@
     "errors": {
       "required": "Compila nome ed email.",
       "network": "Invio non riuscito. Riprova più tardi."
-    }
+    },
+    "privacyText": "Usiamo questi dati solo per la community. Come li trattiamo è nella",
+    "privacyLink": "Privacy Policy"
   }
 }

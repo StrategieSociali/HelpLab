@@ -233,6 +233,12 @@ export default function JoinHelpLab() {
                 </label>
               </div>
 
+              {/* Informativa (art. 13 GDPR), 21/12/2026 */}
+              <p className="join-form__group" style={{ fontSize: "0.9rem" }}>
+                {t("form.privacyText")}{" "}
+                <a href={routes.privacy} target="_blank" rel="noopener noreferrer">{t("form.privacyLink")}</a>.
+              </p>
+
               {/* Messages */}
               {error && (
                 <div className="join-form__message join-form__message--error">
