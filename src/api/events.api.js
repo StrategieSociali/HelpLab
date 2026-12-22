@@ -231,6 +231,22 @@ export async function getPersonConsents(chiave) {
   return data;
 }
 
+// Cancellazione dell'account (8a, passo 10)
+export async function getAccountDeletionPreview(chiave) {
+  const { data } = await api.get(`/v1/admin/account-deletion/${encodeURIComponent(chiave)}`);
+  return data;
+}
+
+export async function deleteAccount(id, confirm) {
+  const { data } = await api.post(`/v1/admin/account-deletion/${id}`, { confirm });
+  return data;
+}
+
+export async function findDeletionProofs(email) {
+  const { data } = await api.post(`/v1/admin/account-deletion-proofs`, { email });
+  return data;
+}
+
 // ─── ADMIN ───────────────────────────────────────────────────────────────────
 
 /**

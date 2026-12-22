@@ -124,6 +124,7 @@ export const routes = {
     sponsorships: '/dashboard/admin/sponsorships',
     organizations: '/dashboard/admin/enti',
     consents:     '/dashboard/admin/consensi', // 8a, passo 5
+    accountDeletion: '/dashboard/admin/cancellazione-account', // 8a, passo 10
     // Report evento: percorso con ID dinamico
     // Indirizzo vecchio del report: rimanda a events.report (8a, passo 6)
     eventReport:  (id = ':id') => `/dashboard/admin/events/${id}/report`,

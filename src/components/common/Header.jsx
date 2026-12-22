@@ -409,6 +409,14 @@ export default function Header() {
                         >
                           {t("auth.admin.consents", "Consensi di una persona")}
                         </NavLink>
+                        {/* Cancellazione di un account (8a, passo 10) */}
+                        <NavLink
+                          to={routes.admin.accountDeletion}
+                          className="btn btn-ghost"
+                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
+                        >
+                          {t("auth.admin.accountDeletion", "Cancellazione di un account")}
+                        </NavLink>
                       </div>
                     )}
                   </div>
@@ -539,6 +547,14 @@ export default function Header() {
                       >
                         {t("auth.admin.consents", "Consensi di una persona")}
                       </NavLink>
+                      {/* Cancellazione di un account (8a, passo 10) */}
+                      <NavLink
+                        to={routes.admin.accountDeletion}
+                        className="btn btn-ghost"
+                        onClick={() => setAdminDesktopOpen(false)}
+                      >
+                        {t("auth.admin.accountDeletion", "Cancellazione di un account")}
+                      </NavLink>
                     </div>
                   )}
                 </div>
@@ -591,6 +607,7 @@ export default function Header() {
  *   auth.admin.sponsorships   → "Gestione sponsorizzazioni" (IT) / "Manage sponsorships"  (EN)
  *   auth.admin.organizations  → "Gestione enti"             (IT) / "Manage organizations" (EN)
  *   auth.admin.consents       → "Consensi di una persona"   (IT) / "A person's consents" (EN)
+ *   auth.admin.accountDeletion → "Cancellazione di un account" (IT) / "Account deletion" (EN)
  *
  * Le chiavi con fallback hardcodato (secondo parametro di t()) funzionano
  * già senza aggiornare i file di traduzione — l'aggiornamento è comunque

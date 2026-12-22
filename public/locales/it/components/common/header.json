@@ -23,7 +23,8 @@
       "proposals": "Gestione proposte",
       "assignJudges": "Assegna giudici",
       "organizations": "Gestione enti",
-      "consents": "Consensi di una persona"
+      "consents": "Consensi di una persona",
+      "accountDeletion": "Cancellazione di un account"
     },
     "actions": {
       "createChallenge": "Crea sfida",

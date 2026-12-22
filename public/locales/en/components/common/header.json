@@ -34,7 +34,8 @@
       "assignJudges": "Assign judges",
       "events": "Manage events",
       "organizations": "Manage organizations",
-      "consents": "A person's consents"
+      "consents": "A person's consents",
+      "accountDeletion": "Account deletion"
     },
     "actions": {
       "createChallenge": "Create challenge",

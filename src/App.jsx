@@ -49,6 +49,7 @@ import MySponsorships from "./pages/sponsors/MySponsorships";
 import AdminSponsorships from "./pages/admin/AdminSponsorships";
 import AdminOrganizations from "./pages/admin/AdminOrganizations";
 import AdminConsents from "./pages/admin/AdminConsents";
+import AdminAccountDeletion from "./pages/admin/AdminAccountDeletion";
 import OrganizerRequest from "./pages/organizations/OrganizerRequest";
 import OrganizationPage from "./pages/organizations/OrganizationPage";
 import EditOrganizationChallenge from "./pages/organizations/EditOrganizationChallenge";
@@ -378,6 +379,14 @@ export default function App() {
                 element={
                   <ProtectedRoute allowedRoles={['admin']}>
                     <AdminConsents />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path={routes.admin.accountDeletion}
+                element={
+                  <ProtectedRoute allowedRoles={['admin']}>
+                    <AdminAccountDeletion />
                   </ProtectedRoute>
                 }
               />
