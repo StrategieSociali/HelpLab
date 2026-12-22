@@ -1,5 +1,5 @@
 {
-  "_comment": "/src/pages/Roadmap.jsx · inProgress = v2.x per destinatario; voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
+  "_comment": "/src/pages/Roadmap.jsx · inProgress = dal 22/12/2026 le novità della 2.0 per destinatario (prima: la v2.x in costruzione); voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
 
   "header": {
     "title": "Roadmap di HelpLab – direzione, stato e prossimi passi",
@@ -9,33 +9,32 @@
   },
 
   "inProgress": {
-    "title": "In costruzione: la versione 2, gli enti sulla piattaforma",
-    "subtitle": "In prova, non ancora in produzione.",
+    "title": "Novità: la versione 2, gli enti sulla piattaforma",
+    "subtitle": "Disponibile da questa versione.",
     "groups": [
       {
         "title": "🏛️ Per chi organizza",
         "items": [
           "L'ente con referenti e membri",
           "Eventi e sfide dell'ente",
-          "Report e contatti consentiti, scaricabili dall'ente",
-          "Sfide a porte chiuse e ruolo dell'operatore",
-          "Modulo per le cooperative sociali: presenze, chi torna, report per il bilancio sociale e per le banche"
+          "Rapporto d'impatto dell'evento con l'intestazione dell'ente",
+          "Contatti di chi ha dato il consenso, scaricabili dall'ente con regole d'uso chiare",
+          "Giudici scelti fuori dall'ente: i membri non valutano le sfide dell'ente"
         ]
       },
       {
         "title": "🙋 Per chi partecipa",
         "items": [
           "Consenso chiaro all'iscrizione, revocabile",
-          "Recupero della password",
-          "Treno e autobus nel calcolo della mobilità",
-          "Esperienza sul telefono e accessibilità"
+          "Avviso all'ente quando revochi il consenso",
+          "Cancellazione dell'account su richiesta"
         ]
       },
       {
         "title": "🤝 Per chi sostiene",
         "items": [
           "Sponsor dell'intero evento, con il consenso dell'ente",
-          "Report e attestato con l'intestazione dell'ente",
+          "Proposte sulle sfide di un ente confermate dall'ente",
           "Avvisi e promemoria via email"
         ]
       }
@@ -56,8 +55,12 @@
       "text": "Mappa e analisi dei dati per la pubblica amministrazione: azioni, impatti e bisogni per area. Pagina pubblica dell'ente, con il report dell'evento se l'ente sceglie di pubblicarlo. Alberi adottati sulla mappa."
     },
     {
-      "title": "⚒️ v2.x – Gli enti sulla piattaforma",
-      "text": "In costruzione: il dettaglio è nelle schede qui sopra."
+      "title": "⚒️ v2.x – Prossimi passi",
+      "text": "Sfide a porte chiuse e ruolo dell'operatore; modulo per le cooperative sociali (presenze, chi torna, report per il bilancio sociale e per le banche); recupero della password; treno e autobus nel calcolo della mobilità; esperienza sul telefono e accessibilità."
+    },
+    {
+      "title": "✅ v2.0 – Gli enti sulla piattaforma",
+      "text": "Il dettaglio è nelle schede qui sopra."
     },
     {
       "title": "✅ v1.x – Impatto misurato e verificato",

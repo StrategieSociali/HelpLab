@@ -3,7 +3,7 @@
  * Scopo: mantenere un'informazione aggiornata per gli sviluppatori e aggregare una community
  *
  * Attualmente supporta:
- * - Versione in costruzione, per destinatario (inProgress)
+ * - Novità della versione in corso, per destinatario (inProgress; fino al 22/12/2026 era la versione in costruzione)
  * - Roadmap storica
  * - CTA
  * - Tasto login/registrati/logout
@@ -56,7 +56,7 @@ export default function Roadmap() {
         </header>
 
         {/* =========================
-            IN COSTRUZIONE: la versione in corso, divisa per destinatario
+            NOVITÀ: la versione in corso, divisa per destinatario (22/12/2026: prima "in costruzione")
             (1/12/2026: sostituisce le tre liste "in cantiere" di giugno)
             ========================= */}
         <h2 className="roadmap-section-title">{t("inProgress.title")}</h2>

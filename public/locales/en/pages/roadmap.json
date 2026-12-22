@@ -1,5 +1,5 @@
 {
-  "_comment": "/src/pages/Roadmap.jsx · inProgress = v2.x per destinatario; voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
+  "_comment": "/src/pages/Roadmap.jsx · inProgress = dal 22/12/2026 le novità della 2.0 per destinatario (prima: la v2.x in costruzione); voci tolte il 1/12/2026 in docs/contesto/bug-e-todo.md",
 
   "header": {
     "title": "HelpLab Roadmap – direction, status and next steps",
@@ -9,33 +9,32 @@
   },
 
   "inProgress": {
-    "title": "Under construction: version 2, organisations on the platform",
-    "subtitle": "In testing, not yet live.",
+    "title": "New: version 2, organisations on the platform",
+    "subtitle": "Available from this version.",
     "groups": [
       {
         "title": "🏛️ For organisers",
         "items": [
           "The organisation, with leads and members",
           "The organisation's events and challenges",
-          "Reports and consented contacts, downloadable by the organisation",
-          "Closed-door challenges and the operator role",
-          "Module for social cooperatives: attendance, who comes back, reports for the social report and for banks"
+          "Event impact report on the organisation's letterhead",
+          "Contacts of people who gave their consent, downloadable by the organisation under clear rules of use",
+          "Judges chosen outside the organisation: members do not assess the organisation's challenges"
         ]
       },
       {
         "title": "🙋 For participants",
         "items": [
           "Clear consent when joining, which can be withdrawn",
-          "Password recovery",
-          "Train and bus in the mobility calculation",
-          "Mobile experience and accessibility"
+          "Notice to the organisation when you withdraw your consent",
+          "Account deletion on request"
         ]
       },
       {
         "title": "🤝 For supporters",
         "items": [
           "Sponsors of a whole event, with the organisation's consent",
-          "Report and certificate of impact on the organisation's letterhead",
+          "Proposals on an organisation's challenges confirmed by the organisation",
           "Email notices and reminders"
         ]
       }
@@ -56,8 +55,12 @@
       "text": "Map and data analysis for public administrations: actions, impacts and needs by area. A public page for each organisation, with the event report if the organisation chooses to publish it. Adopted trees on the map."
     },
     {
-      "title": "⚒️ v2.x – Organisations on the platform",
-      "text": "Under construction: details in the cards above."
+      "title": "⚒️ v2.x – Next steps",
+      "text": "Closed-door challenges and the operator role; module for social cooperatives (attendance, who comes back, reports for the social report and for banks); password recovery; train and bus in the mobility calculation; mobile experience and accessibility."
+    },
+    {
+      "title": "✅ v2.0 – Organisations on the platform",
+      "text": "Details in the cards above."
     },
     {
       "title": "✅ v1.x – Measured and verified impact",
