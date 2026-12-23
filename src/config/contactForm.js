@@ -7,20 +7,21 @@
  * https://community.helplab.space/form/2). Campi che ha oggi, alias esatti:
  *   nome      testo, obbligatorio
  *   email     email, obbligatorio
- *   chi_sei   elenco, obbligatorio: no_profit | profit | PA | singolo | altro
+ *   chi_sei        elenco, obbligatorio: no_profit | profit | PA | singolo | altro
+ *   cosa_ti_serve  testo lungo, facoltativo (aggiunto da Tonino il 23/12/2026)
  *
  * Mautic scarta senza avvisare i campi che il modulo non ha: il frontend manda
  * solo quelli elencati in CONTACT_FORM.fields e mostra la casella «Cosa ti
- * serve» solo se c'è «messaggio». Per riaverla: aggiungere su Mautic il campo
- * «messaggio» (testo lungo) e scriverlo qui in fields. Lo stesso per «pagina»
- * (nascosto, da quale pagina arriva la richiesta).
+ * serve» solo se c'è «cosa_ti_serve». Se un giorno serve anche «pagina»
+ * (nascosto, da quale pagina arriva la richiesta): prima il campo su Mautic,
+ * poi qui in fields.
  */
 export const MAUTIC_BASE = "https://community.helplab.space";
 
 export const CONTACT_FORM = {
   id: 2,
   name: "contatto",
-  fields: ["nome", "email", "chi_sei"],
+  fields: ["nome", "email", "chi_sei", "cosa_ti_serve"],
 };
 
 /** Valore di «chi sei» del sito → valore dell'elenco su Mautic. */

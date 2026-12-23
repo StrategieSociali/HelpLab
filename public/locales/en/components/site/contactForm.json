@@ -1,7 +1,7 @@
 {
   "_comment": "/src/components/site/ContactForm.jsx (FE 2.1)",
   "title": "Book a free consultation",
-  "lead": "Leave your name and email and tell us who you are: we will write to you to set up the consultation.",
+  "lead": "Tell us in a couple of lines what you need. We will get back to you to set up the consultation.",
   "fields": {
     "name": "Name",
     "email": "Email",

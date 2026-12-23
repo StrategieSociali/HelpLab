@@ -65,7 +65,7 @@ export default function ContactForm({
     data.append("mauticform[nome]", form.name.trim());
     data.append("mauticform[email]", form.email.trim());
     data.append("mauticform[chi_sei]", CHI_SEI_MAUTIC[form.target]);
-    if (HAS("messaggio")) data.append("mauticform[messaggio]", form.message.trim());
+    if (HAS("cosa_ti_serve")) data.append("mauticform[cosa_ti_serve]", form.message.trim());
     if (HAS("pagina")) data.append("mauticform[pagina]", page);
     try {
       await fetch(`${MAUTIC_BASE}/form/submit?formId=${CONTACT_FORM.id}`, {
@@ -111,7 +111,7 @@ export default function ContactForm({
             </select>
           </div>
 
-          {HAS("messaggio") && (
+          {HAS("cosa_ti_serve") && (
             <div className="sito-form__field">
               <label htmlFor={`${id}-message`}>{t("fields.message")}</label>
               <textarea id={`${id}-message`} name="message" placeholder={t("fields.messagePlaceholder")}
