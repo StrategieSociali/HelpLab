@@ -63,6 +63,11 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null);
 
   const headerRef = useRef(null);
+  // Chiusura ritardata al passaggio del mouse: tra la voce e il riquadro c'è
+  // spazio, e uscendo dalla voce il menu si chiudeva prima che il mouse ci
+  // arrivasse (staging, 23/12/2026: «Cosa vuoi fare» impossibile da usare).
+  const closeTimer = useRef(null);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   const closeAll = () => {
     setOpenMenu(null);
@@ -112,8 +117,17 @@ export default function Header() {
     isMobile
       ? {}
       : {
-          onMouseEnter: () => setOpenMenu(name),
-          onMouseLeave: () => setOpenMenu((prev) => (prev === name ? null : prev)),
+          onMouseEnter: () => {
+            clearTimeout(closeTimer.current);
+            setOpenMenu(name);
+          },
+          onMouseLeave: () => {
+            clearTimeout(closeTimer.current);
+            closeTimer.current = setTimeout(
+              () => setOpenMenu((prev) => (prev === name ? null : prev)),
+              250
+            );
+          },
         };
 
   const userItems = USER_MENU.filter((it) => !it.roles || it.roles.includes(user?.role));
