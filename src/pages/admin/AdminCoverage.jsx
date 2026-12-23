@@ -154,7 +154,7 @@ export default function AdminCoverage() {
       return (
         <span className="muted small">
           Nessun giudice assegnabile: sono già tutti su questa riga o esclusi perché
-          ne sono parte (partecipano, l'hanno creata o sono membri dell'ente che ne
+          ne sono parte (partecipano, l'hanno creata o sono membri dell'organizzazione che ne
           ha parte).
         </span>
       );

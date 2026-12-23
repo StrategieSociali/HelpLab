@@ -80,9 +80,9 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
   // 8a, passo 7: chi deve decidere e il no dell'ente cambiano l'etichetta
   const reqStatus  =
     item.status === "pending_review" && item.waiting_for === "organization"
-      ? { label: "In attesa dell'ente", cls: "chip chip-neutral", icon: "⏳" }
+      ? { label: "In attesa dell'organizzazione", cls: "chip chip-neutral", icon: "⏳" }
       : item.status === "rejected" && item.organization_answer === "declined"
-        ? { label: "Declinata dall'ente", cls: "chip chip-error", icon: "❌" }
+        ? { label: "Declinata dall'organizzazione", cls: "chip chip-error", icon: "❌" }
         : requestStatusUI(item.status);
   const title = item.challenge?.title || item.event?.name || "Sponsorizzazione piattaforma";
   // L'ente che organizza: dell'evento o, dal 18/12/2026, della sfida (voce 2 del censimento)
@@ -149,14 +149,14 @@ function SponsorshipCard({ item, onWithdraw, withdrawing }) {
       {/* Risposta dell'ente (8a, passo 7, decisione A) */}
       {item.status === "pending_review" && item.waiting_for === "organization" && (
         <p className="small muted" style={{ marginTop: 12 }}>
-          L'ente che organizza {item.target_type === "challenge" ? "la sfida" : "l'evento"} deve
+          L'organizzazione che promuove {item.target_type === "challenge" ? "la sfida" : "l'evento"} deve
           ancora rispondere. Dopo il suo sì la candidatura passa al team di HelpLab.
         </p>
       )}
       {item.organization_answer === "declined" && (
         <div className="callout neutral" style={{ marginTop: 12 }}>
           <p className="small" style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-            {item.organization_message || "L'ente organizzatore ha declinato la proposta."}
+            {item.organization_message || "L'organizzazione ha declinato la proposta."}
           </p>
         </div>
       )}

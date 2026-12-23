@@ -20,7 +20,7 @@ import { lookupPrivacyContact, confirmPrivacyContact } from "@/api/organizations
 
 const MOTIVI = {
   sconosciuto: "Il link non è valido. Controlla di averlo copiato per intero.",
-  scaduto: "Il link è scaduto. Chiedi al referente dell'ente di indicare di nuovo il tuo indirizzo.",
+  scaduto: "Il link è scaduto. Chiedi al referente dell'organizzazione di indicare di nuovo il tuo indirizzo.",
   usato: "Questo indirizzo è già stato confermato: non serve fare altro.",
   sostituito: "Il link non vale più: il referente ha indicato un altro indirizzo.",
 };
@@ -66,19 +66,19 @@ export default function PrivacyContactConfirm() {
               Fatto: <strong>{fatto.email}</strong> è il contatto privacy di «{fatto.organization}» su HelpLab.
             </p>
             <p className="muted" style={{ marginBottom: 0 }}>
-              Ti scriveremo quando una persona revoca il consenso a condividere i suoi contatti con l'ente,
-              perché l'ente possa cancellare i dati ricevuti. Puoi chiudere questa pagina.
+              Ti scriveremo quando una persona revoca il consenso a condividere i suoi contatti con l'organizzazione,
+              perché l'organizzazione possa cancellare i dati ricevuti. Puoi chiudere questa pagina.
             </p>
           </div>
         ) : info ? (
           <div className="card glass">
             <p style={{ marginTop: 0 }}>
               Un referente di «{info.organization}» ha indicato <strong>{info.email}</strong> come contatto
-              privacy dell'ente su HelpLab.
+              privacy dell'organizzazione su HelpLab.
             </p>
             <p className="muted">
               A questo indirizzo HelpLab scriverà quando una persona revoca il consenso a condividere i suoi
-              contatti con l'ente, perché l'ente possa cancellare i dati ricevuti. Se non sai di cosa si tratta,
+              contatti con l'organizzazione, perché l'organizzazione possa cancellare i dati ricevuti. Se non sai di cosa si tratta,
               chiudi la pagina: senza conferma l'indirizzo non viene usato.
             </p>
             <div className="dynamic-actions">

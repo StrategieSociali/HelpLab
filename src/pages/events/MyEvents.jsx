@@ -104,7 +104,7 @@ export default function MyEvents() {
           <div className="dynamic-empty">
             <div className="dynamic-empty__icon">📅</div>
             <div className="dynamic-empty__text">
-              Non hai ancora eventi, né tuoi né degli enti di cui fai parte.
+              Non hai ancora eventi, né tuoi né delle organizzazioni di cui fai parte.
             </div>
             <button
               className="btn btn-primary"
@@ -133,7 +133,7 @@ export default function MyEvents() {
               {ev.organization && (
                 <div className="small" style={{ marginBottom: 4 }}>
                   <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>
-                    Ente: {ev.organization.name}
+                    Organizzazione: {ev.organization.name}
                   </span>
                 </div>
               )}

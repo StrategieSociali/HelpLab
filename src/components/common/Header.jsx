@@ -399,7 +399,7 @@ export default function Header() {
                           className="btn btn-ghost"
                           onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
                         >
-                          {t("auth.admin.organizations", "Gestione enti")}
+                          {t("auth.admin.organizations", "Gestione organizzazioni")}
                         </NavLink>
                         {/* Consensi di una persona (8a, passo 5) */}
                         <NavLink
@@ -537,7 +537,7 @@ export default function Header() {
                         className="btn btn-ghost"
                         onClick={() => setAdminDesktopOpen(false)}
                       >
-                        {t("auth.admin.organizations", "Gestione enti")}
+                        {t("auth.admin.organizations", "Gestione organizzazioni")}
                       </NavLink>
                       {/* Consensi di una persona (8a, passo 5) */}
                       <NavLink

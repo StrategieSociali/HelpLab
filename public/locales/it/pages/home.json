@@ -6,7 +6,7 @@
     "cta": {
       "launch": "Usa HelpLab nel tuo progetto",
       "join": "Partecipa a una sfida",
-      "launchTitle": "Per enti, associazioni e imprese che organizzano attività sul territorio",
+      "launchTitle": "Per amministrazioni, associazioni e imprese che organizzano attività sul territorio",
       "joinTitle": "Trova le sfide aperte vicino a te"
     }
   },
@@ -47,7 +47,7 @@
       },
       {
         "title": "I dati restano a chi promuove il percorso",
-        "text": "A fine progetto restano all'ente o all'associazione che lo ha promosso: riutilizzabili per la programmazione, per la comunicazione e per il bando successivo."
+        "text": "A fine progetto restano all'amministrazione o all'associazione che lo ha promosso: riutilizzabili per la programmazione, per la comunicazione e per il bando successivo."
       }
     ],
     "custom": {
@@ -135,7 +135,7 @@
     "plans": [
       "Cittadini",
       "Imprese",
-      "Enti e organizzazioni"
+      "Amministrazioni e associazioni"
     ],
     "features": [
       {

@@ -95,13 +95,13 @@ function fmtDateTime(iso) {
 /** Etichetta dello stato di una richiesta, con chi deve decidere (8a, passo 7). */
 function requestStatusChip(item) {
   if (item.status === "pending_review" && item.waiting_for === "organization") {
-    return { cls: "chip-neutral", text: `In attesa dell'ente dal ${fmtDate(item.waiting_since)}` };
+    return { cls: "chip-neutral", text: `In attesa dell'organizzazione dal ${fmtDate(item.waiting_since)}` };
   }
   if (item.status === "pending_review") {
     return { cls: "chip-neutral", text: `In attesa dell'admin dal ${fmtDate(item.waiting_since || item.created_at)}` };
   }
   if (item.status === "rejected" && item.organization_answer?.answer === "declined") {
-    return { cls: "chip-error", text: "Declinata dall'ente" };
+    return { cls: "chip-error", text: "Declinata dall'organizzazione" };
   }
   const labels = { approved: "Approvata", rejected: "Rifiutata", withdrawn: "Ritirata" };
   return {
@@ -116,14 +116,14 @@ function requestSteps(item) {
   for (const r of item.reminders || []) {
     steps.push({
       at: r.at,
-      text: `Promemoria all'ente da ${r.by?.name || "admin"} (${r.recipients} ${r.recipients === 1 ? "referente" : "referenti"})`,
+      text: `Promemoria all'organizzazione da ${r.by?.name || "admin"} (${r.recipients} ${r.recipients === 1 ? "referente" : "referenti"})`,
     });
   }
   const a = item.organization_answer;
   if (a) {
     steps.push({
       at: a.at,
-      text: `${a.answer === "accepted" ? "L'ente ha accettato" : "L'ente ha declinato"}: ${a.by?.name || `utente ${a.by?.id ?? "?"}`}`,
+      text: `${a.answer === "accepted" ? "L'organizzazione ha accettato" : "L'organizzazione ha declinato"}: ${a.by?.name || `utente ${a.by?.id ?? "?"}`}`,
       message: a.message,
     });
   }
@@ -405,8 +405,8 @@ function SponsorshipRequestsTab() {
       const r = await adminRemindSponsorshipRequest(id);
       setReminded(
         r?.recipients > 0
-          ? `Promemoria mandato a ${r.recipients} ${r.recipients === 1 ? "referente" : "referenti"} dell'ente.`
-          : "Promemoria registrato, ma l'ente non ha referenti attivi con un'email: nessuno l'ha ricevuto."
+          ? `Promemoria mandato a ${r.recipients} ${r.recipients === 1 ? "referente" : "referenti"} dell'organizzazione.`
+          : "Promemoria registrato, ma l'organizzazione non ha referenti attivi con un'email: nessuno l'ha ricevuto."
       );
       load({ append: false });
     } catch (err) {
@@ -474,7 +474,7 @@ function SponsorshipRequestsTab() {
                 )}
                 {item.organization && (
                   <p className="small muted" style={{ margin: "2px 0 0" }}>
-                    Ente organizzatore: {item.organization.name}
+                    Organizzazione: {item.organization.name}
                   </p>
                 )}
               </div>
@@ -553,7 +553,7 @@ function SponsorshipRequestsTab() {
                   className="btn btn-outline btn-small"
                   onClick={() => handleRemind(item.id)}
                 >
-                  ✉️ Invia promemoria all'ente
+                  ✉️ Invia promemoria all'organizzazione
                 </button>
               )}
               {item.status === "pending_review" && (

@@ -50,7 +50,7 @@
           "h": "I consensi che dai o neghi"
         },
         {
-          "p": "Per ogni evento di un ente registriamo la tua risposta, il testo che hai letto, la data e l'eventuale revoca."
+          "p": "Per ogni evento di un'organizzazione registriamo la tua risposta, il testo che hai letto, la data e l'eventuale revoca."
         },
         {
           "p": "Base giuridica: obbligo di dimostrare il consenso (art. 7, par. 1) e legittimo interesse a tutelare i diritti."
@@ -84,19 +84,19 @@
       ]
     },
     {
-      "title": "4. Quando un ente riceve i tuoi contatti",
+      "title": "4. Quando un'organizzazione riceve i tuoi contatti",
       "blocks": [
         {
-          "p": "Alcuni eventi sono organizzati da un ente. Solo se acconsenti, l'ente può ricevere il tuo **nickname** e la tua **email**, per gestire la tua partecipazione a quell'evento. Non riceve altro: né i tuoi contributi con il tuo nome, né le foto. Senza consenso partecipi lo stesso."
+          "p": "Alcuni eventi fanno capo a un'organizzazione. Solo se acconsenti, l'organizzazione può ricevere il tuo **nickname** e la tua **email**, per gestire la tua partecipazione a quell'evento. Non riceve altro: né i tuoi contributi con il tuo nome, né le foto. Senza consenso partecipi lo stesso."
         },
         {
-          "p": "L'ente diventa **titolare autonomo** di quei dati: risponde direttamente dell'uso che ne fa, deve darti la propria informativa e può usarli per altro solo con un consenso che ti chiede lui."
+          "p": "L'organizzazione diventa **titolare autonomo** di quei dati: risponde direttamente dell'uso che ne fa, deve darti la propria informativa e può usarli per altro solo con un consenso che ti chiede direttamente."
         },
         {
           "p": "Registriamo ogni scaricamento: chi, quando, quali persone."
         },
         {
-          "p": "Puoi **revocare** quando vuoi dalla pagina dell'evento. Se l'ente aveva già scaricato i tuoi contatti, lo avvisiamo perché li cancelli e ti scriviamo a chi rivolgerti per averne conferma."
+          "p": "Puoi **revocare** quando vuoi dalla pagina dell'evento. Se l'organizzazione aveva già scaricato i tuoi contatti, lo avvisiamo perché li cancelli e ti scriviamo a chi rivolgerti per averne conferma."
         }
       ]
     },
@@ -125,7 +125,7 @@
           "p": "Scrivi a privacy@strategiesociali.it dall'indirizzo con cui sei iscritto: rispondiamo entro un mese. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
         },
         {
-          "p": "Se chiedi la cancellazione, avvisiamo anche gli enti che avevano scaricato i tuoi contatti. Restano solo le prove descritte al punto 5."
+          "p": "Se chiedi la cancellazione, avvisiamo anche le organizzazioni che avevano scaricato i tuoi contatti. Restano solo le prove descritte al punto 5."
         }
       ]
     },

@@ -121,7 +121,7 @@ export default function StepEventChallenges({ value = {}, onChange, isAdmin = fa
 
       {!linkLater && orgId != null && (
         <p className="muted small" style={{ marginBottom: 12 }}>
-          A un evento dell'ente si collegano solo le sfide aperte dell'ente. Le altre
+          A un evento dell'organizzazione si collegano solo le sfide aperte dell'organizzazione. Le altre
           le collega l'admin.
         </p>
       )}

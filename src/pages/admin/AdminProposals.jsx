@@ -132,7 +132,7 @@ export function AdminProposals() {
                   {p.organization && (
                     <div className="small" style={{ marginTop: 4 }}>
                       <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>
-                        A nome dell'ente: {p.organization.name}
+                        A nome dell'organizzazione: {p.organization.name}
                       </span>
                     </div>
                   )}

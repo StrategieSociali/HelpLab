@@ -412,7 +412,7 @@ export default function AdoptTreePage() {
     e.preventDefault();
 
     if (!formData.name.trim()) {
-      setFormError("Inserisci il tuo nome o il nome dell'ente.");
+      setFormError("Inserisci il tuo nome o il nome dell'organizzazione.");
       return;
     }
     if (!formData.email.trim() || !formData.email.includes("@")) {
@@ -429,7 +429,7 @@ export default function AdoptTreePage() {
       `Adozione alberi HelpLab — ${tier.name} (${tier.price}€)`
     );
     const body = encodeURIComponent(
-      `Ciao,\n\nVorrei adottare: ${tier.name} (${tier.price}€)\n\nNome / Ente: ${formData.name}\nEmail: ${formData.email}\n\nAttendo istruzioni per completare l'adozione.\n\nGrazie!`
+      `Ciao,\n\nVorrei adottare: ${tier.name} (${tier.price}€)\n\nNome / Organizzazione: ${formData.name}\nEmail: ${formData.email}\n\nAttendo istruzioni per completare l'adozione.\n\nGrazie!`
     );
 
     // Apre il client email con i dati precompilati.
@@ -755,7 +755,7 @@ export default function AdoptTreePage() {
                   opacity: 0.8,
                 }}
               >
-                Nome o nome dell'ente *
+                Nome o nome dell'organizzazione *
               </label>
               <input
                 id="adopt-name"

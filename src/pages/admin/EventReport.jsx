@@ -148,7 +148,7 @@ function ReportSummary({ impact, hasEnte }) {
     ...(hasEnte ? [{
       value: impact.consent_count,
       unit: "",
-      label: "Persone che condividono i contatti con l'ente",
+      label: "Persone che condividono i contatti con l'organizzazione",
       icon: "👥",
     }] : []),
     {
@@ -433,7 +433,7 @@ function ReportParticipants({ impact, hasEnte }) {
           <div className={styles.participantStat}>
             <span className={styles.participantValue}>{consent_count}</span>
             <span className={styles.participantLabel}>
-              Persone che condividono i contatti con l'ente
+              Persone che condividono i contatti con l'organizzazione
             </span>
           </div>
         )}
@@ -719,7 +719,7 @@ export default function EventReport() {
         setData(res.data);
       } catch (err) {
         if (err.response?.status === 404) {
-          setError("Report non disponibile: l'evento non esiste, è ancora in bozza, oppure il report è riservato all'ente che lo organizza.");
+          setError("Report non disponibile: l'evento non esiste, è ancora in bozza, oppure il report è riservato all'organizzazione che lo promuove.");
         } else {
           setError("Impossibile caricare i dati del report. Riprova più tardi.");
         }

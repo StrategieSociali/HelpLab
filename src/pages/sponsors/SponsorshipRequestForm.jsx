@@ -254,7 +254,7 @@ export default function SponsorshipRequestForm() {
             <h2 style={{ marginTop: 0 }}>✅ Candidatura inviata!</h2>
             <p>
               {waitingFor === "organization"
-                ? `L'ente che organizza ${form.target_type === "challenge" ? "la sfida" : "l'evento"} leggerà la tua proposta; dopo il suo sì la esaminerà il team di HelpLab.`
+                ? `L'organizzazione che promuove ${form.target_type === "challenge" ? "la sfida" : "l'evento"} leggerà la tua proposta; dopo il suo sì la esaminerà il team di HelpLab.`
                 : "Il team di HelpLab esaminerà la tua richiesta."}
             </p>
 
@@ -415,8 +415,8 @@ export default function SponsorshipRequestForm() {
               )}
 
               <p className="small muted" style={{ marginTop: 4 }}>
-                Se la sfida è organizzata da un ente, la proposta passa prima
-                dall'ente, che la accetta o la declina; dopo il suo sì la esamina
+                Se la sfida è di un'organizzazione, la proposta passa prima
+                dall'organizzazione, che la accetta o la declina; dopo il suo sì la esamina
                 il team di HelpLab.
               </p>
             </div>
@@ -462,8 +462,8 @@ export default function SponsorshipRequestForm() {
               )}
 
               <p className="small muted" style={{ marginTop: 4 }}>
-                Se l'evento è organizzato da un ente, la proposta passa prima
-                dall'ente, che la accetta o la declina; dopo il suo sì la esamina
+                Se l'evento è di un'organizzazione, la proposta passa prima
+                dall'organizzazione, che la accetta o la declina; dopo il suo sì la esamina
                 il team di HelpLab.
               </p>
             </div>

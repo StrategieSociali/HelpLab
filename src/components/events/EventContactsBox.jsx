@@ -76,7 +76,7 @@ export default function EventContactsBox({ eventId, eventSlug, eventStatus, orga
       await downloadEventContacts(eventId, `contatti_${eventSlug || eventId}.csv`);
     } catch (e) {
       setErr(e?.response?.status === 403
-        ? "I contatti li scaricano solo i referenti dell'ente."
+        ? "I contatti li scaricano solo i referenti dell'organizzazione."
         : "Scaricamento non riuscito. Riprova.");
     } finally {
       setBusy(false);
@@ -92,7 +92,7 @@ export default function EventContactsBox({ eventId, eventSlug, eventStatus, orga
       {stato.state === "yes" ? (
         <p>
           Condividi nickname ed email con «{ente}» dal {data(stato.answered_at)}, per la gestione
-          della tua partecipazione. Puoi revocare quando vuoi: da quel momento l'ente non li riceve più.
+          della tua partecipazione. Puoi revocare quando vuoi: da quel momento l'organizzazione non li riceve più.
         </p>
       ) : (
         <>

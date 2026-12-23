@@ -369,7 +369,7 @@ export default function EditEvent() {
                   />
                 ) : event.organization ? (
                   <div className="muted small">
-                    A nome dell'ente <strong>{event.organization.name}</strong>. L'ente si
+                    A nome dell'organizzazione <strong>{event.organization.name}</strong>. L'organizzazione si
                     cambia solo finché l'evento è in bozza.
                   </div>
                 ) : null}
@@ -563,7 +563,7 @@ export default function EditEvent() {
                 Le sfide collegate sono visibili ai partecipanti nella pagina evento.
                 {canLink
                   ? event.organization_id != null && !isAdminUser
-                    ? " Qui trovi le sfide aperte dell'ente: le altre le collega l'admin."
+                    ? " Qui trovi le sfide aperte dell'organizzazione: le altre le collega l'admin."
                     : !isAdminUser
                     ? " Qui trovi le sfide aperte che hai proposto tu: le altre le collega l'admin."
                     : ""

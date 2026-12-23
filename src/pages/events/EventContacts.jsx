@@ -44,7 +44,7 @@ export default function EventContacts() {
     } catch (e) {
       const s = e?.response?.status;
       setErrPagina(s === 403
-        ? "I contatti li scaricano solo i referenti dell'ente."
+        ? "I contatti li scaricano solo i referenti dell'organizzazione."
         : s === 404 ? "Evento non trovato." : "Non è stato possibile aprire la pagina. Riprova.");
     }
   }, [id]);
@@ -106,7 +106,7 @@ export default function EventContacts() {
           <h1 className="page-title">Contatti dell'evento</h1>
           <p className="page-subtitle">
             «{info.event_name}»{ente ? `, organizzato da «${ente}»` : ""}. Il file contiene nickname ed email
-            delle persone che oggi condividono i loro contatti con l'ente.
+            delle persone che oggi condividono i loro contatti con l'organizzazione.
           </p>
         </header>
 
@@ -119,9 +119,9 @@ export default function EventContacts() {
         ) : (
           <>
             <div className="card glass">
-              <h2 className="dynamic-subtitle">1. Contatto privacy dell'ente</h2>
+              <h2 className="dynamic-subtitle">1. Contatto privacy dell'organizzazione</h2>
               <p className="muted small" style={{ marginTop: 0 }}>
-                L'indirizzo a cui HelpLab scrive quando una persona revoca il consenso, perché l'ente cancelli i suoi dati.
+                L'indirizzo a cui HelpLab scrive quando una persona revoca il consenso, perché l'organizzazione cancelli i suoi dati.
                 Vale solo dopo la conferma dal link che mandiamo a quell'indirizzo: chi lo riceve deve saperlo.
               </p>
 
@@ -135,7 +135,7 @@ export default function EventContacts() {
                 </p>
               )}
               {!confermato && !inAttesa && (
-                <p>L'ente non ha ancora un contatto privacy: indicalo per poter scaricare.</p>
+                <p>L'organizzazione non ha ancora un contatto privacy: indicalo per poter scaricare.</p>
               )}
 
               {(!confermato && !inAttesa) || cambio ? (

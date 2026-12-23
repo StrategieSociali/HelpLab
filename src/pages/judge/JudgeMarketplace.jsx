@@ -74,7 +74,7 @@ function emptyMessage(explain) {
   }
   if (conflict > 0) {
     reasons.push(
-      `di ${conflict} sei parte (le hai create tu, o sono del tuo ente o di un suo sponsor), e chi è parte non giudica`
+      `di ${conflict} sei parte (le hai create tu, o sono della tua organizzazione o di un suo sponsor), e chi è parte non giudica`
     );
   }
 

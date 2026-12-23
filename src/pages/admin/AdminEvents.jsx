@@ -279,7 +279,7 @@ export default function AdminEvents() {
                   {ev.organization && (
                     <div className="small" style={{ marginBottom: 2 }}>
                       <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>
-                        Ente: {ev.organization.name}
+                        Organizzazione: {ev.organization.name}
                       </span>
                     </div>
                   )}

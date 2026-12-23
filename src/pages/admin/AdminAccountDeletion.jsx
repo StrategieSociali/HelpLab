@@ -33,7 +33,7 @@ function testoBlocco(b) {
     case "se_stesso": return "Non puoi cancellare il tuo account da qui.";
     case "gia_cancellato": return "L'account è già stato svuotato.";
     case "unico_referente":
-      return `È l'unico referente di ${b.enti.map((e) => `«${e.name}»`).join(", ")}: prima un altro referente, o decidi tu cosa fare dell'ente.`;
+      return `È l'unico referente di ${b.enti.map((e) => `«${e.name}»`).join(", ")}: prima un altro referente, o decidi tu cosa fare dell'organizzazione.`;
     case "sponsor_con_contributi":
       return `È lo sponsor «${b.sponsor.name}» con sponsorizzazioni o candidature: possono esserci documenti fiscali, decidi tu.`;
     default: return b.tipo;
@@ -43,8 +43,8 @@ function testoBlocco(b) {
 const VOCI_CANCELLATE = [
   ["submissions_texts_and_photos", "contributi da cui escono descrizione, testi liberi e foto"],
   ["consents_to_revoke", "consensi attivi da revocare"],
-  ["organizations_notified", "enti da avvisare (avevano scaricato i contatti)"],
-  ["memberships_to_close", "appartenenze o inviti a enti da chiudere"],
+  ["organizations_notified", "organizzazioni da avvisare (avevano scaricato i contatti)"],
+  ["memberships_to_close", "appartenenze o inviti a organizzazioni da chiudere"],
   ["judge_grants_to_revoke", "incarichi da giudice da revocare"],
   ["role_request_texts", "richieste di ruolo (motivazione e nome azienda)"],
   ["sponsor_rating_texts", "commenti alle valutazioni degli sponsor"],
@@ -141,7 +141,7 @@ export default function AdminAccountDeletion() {
               Prova n. {esito.deletion_id} salvata.
               {esito.notices_queued > 0
                 ? ` ${esito.notices_queued} avvisi della revoca in partenza: l'esito si vede in «Consensi di una persona».`
-                : " Nessun avviso agli enti da mandare."}
+                : " Nessun avviso alle organizzazioni da mandare."}
             </p>
             <p className="muted small" style={{ margin: 0 }}>
               Ricorda i passi a mano della lista di controllo (foto su Cloudinary, Mautic, moduli del sito), se non li hai già fatti.
@@ -186,7 +186,7 @@ export default function AdminAccountDeletion() {
               {dati.consents_to_revoke.length > 0 && (
                 <p className="muted small">
                   Consensi revocati: {dati.consents_to_revoke.map((c) => c.event_name || `evento ${c.event_id}`).join(", ")}.
-                  Gli enti che li avevano scaricati e la persona ricevono l'avviso della revoca, prima che l'email sparisca.
+                  Le organizzazioni che li avevano scaricati e la persona ricevono l'avviso della revoca, prima che l'email sparisca.
                 </p>
               )}
             </div>

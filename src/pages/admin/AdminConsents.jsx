@@ -32,8 +32,8 @@ function risposta(c) {
 
 // Avvisi della revoca (8a, passo 9)
 const DESTINATARIO = {
-  privacy_contact: "al contatto privacy dell'ente",
-  referent: "al referente (l'ente non aveva un contatto privacy confermato)",
+  privacy_contact: "al contatto privacy dell'organizzazione",
+  referent: "al referente (l'organizzazione non aveva un contatto privacy confermato)",
   person: "alla persona",
 };
 const ESITO = {
@@ -102,7 +102,7 @@ export default function AdminConsents() {
                   {dati.consents.map((c) => (
                     <li key={c.id}>
                       <strong>{c.event_name || `Evento ${c.event_id}`}</strong>
-                      {" · "}{c.organization?.name ? `ente «${c.organization.name}»` : "nessun ente (testo generico, versione 1.0)"}
+                      {" · "}{c.organization?.name ? `organizzazione «${c.organization.name}»` : "nessuna organizzazione (testo generico, versione 1.0)"}
                       <br />
                       {risposta(c)} · testo versione {c.text_version}
                       {/* Il testo è quello letto dalla persona: sotto un «No» va detto
@@ -140,13 +140,13 @@ export default function AdminConsents() {
             <div className="card glass">
               <h2 className="dynamic-subtitle">Avvisi della revoca ({(dati.revocation_notices || []).length})</h2>
               {(dati.revocation_notices || []).length === 0 ? (
-                <p className="muted">Nessun avviso: nessuna revoca su contatti già scaricati da un ente.</p>
+                <p className="muted">Nessun avviso: nessuna revoca su contatti già scaricati da un'organizzazione.</p>
               ) : (
                 <ul className="space-y-4" style={{ listStyle: "none", padding: 0 }}>
                   {dati.revocation_notices.map((n) => (
                     <li key={n.id}>
                       <strong>{n.event_name || (n.event_id ? `Evento ${n.event_id}` : "Evento non indicato")}</strong>
-                      {" · "}ente «{n.organization?.name || n.organization?.id}»
+                      {" · "}organizzazione «{n.organization?.name || n.organization?.id}»
                       {" · "}{DESTINATARIO[n.recipient] || n.recipient}{n.to ? ` (${n.to})` : ""}
                       <br />
                       {quando(n.created_at)} · {ESITO[n.outcome] || n.outcome}
