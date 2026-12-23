@@ -8,13 +8,18 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import Header from './components/common/Header';
+import ScrollToHash from './components/common/ScrollToHash';
 import Footer from './components/common/Footer';
 
 import HomepageStatic from './pages/HomepageStatic';
+// Struttura del sito (FE 2.1): pagine per ruolo e pagine comuni
+import Associations from './pages/site/Associations';
+import Business from './pages/site/Business';
+import Participate from './pages/site/Participate';
+import HowItWorks from './pages/site/HowItWorks';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import NotFound from './pages/NotFound';
-import JoinHelpLab from './pages/JoinHelpLab';
 import WelcomeInfo from './pages/WelcomeInfo';
 
 import Challenges from './pages/Challenges';
@@ -27,7 +32,6 @@ import UserProfile from './pages/UserProfile';
 import LearningPaths from './pages/LearningPaths';
 import AdminLearningPaths from './pages/admin/AdminLearningPaths';
 import Leaderboard from './pages/Leaderboard';
-import BusinessPackages from './pages/BusinessPackages';
 import Roadmap from './pages/Roadmap';
 
 import { AdminProposals } from './pages/admin/AdminProposals';
@@ -89,6 +93,7 @@ export default function App() {
     <AuthProvider>
       <Router>
         <div className="App">
+          <ScrollToHash />
           <Header />
 
           <main>
@@ -98,10 +103,16 @@ export default function App() {
               <Route path={routes.home}          element={<HomepageStatic />} />
               <Route path={routes.auth.login}    element={<Login />} />
               <Route path={routes.auth.register} element={<Register />} />
-              <Route path={routes.joinHelpLab}   element={<JoinHelpLab />} />
+              {/* Struttura del sito (FE 2.1, 23/12/2026) */}
+              <Route path={routes.site.associations} element={<Associations />} />
+              <Route path={routes.site.business}     element={<Business />} />
+              <Route path={routes.site.participate}  element={<Participate />} />
+              <Route path={routes.site.howItWorks}   element={<HowItWorks />} />
+              {/* Indirizzi vecchi: rimandano alle pagine nuove (link già in giro, email, QR) */}
+              <Route path={routes.joinHelpLab}       element={<Navigate to={routes.site.participate} replace />} />
               <Route path={routes.info}          element={<WelcomeInfo />} />
               <Route path={routes.leaderboard}   element={<Leaderboard />} />
-              <Route path={routes.business.packages}      element={<BusinessPackages />} />
+              <Route path={routes.business.packages}      element={<Navigate to={routes.site.business} replace />} />
               <Route path={routes.roadmap}                element={<Roadmap />} />
               <Route path={routes.privacy} element={<Privacy />} />
               {/* 8a, passo 9: dal link dell'email, anche senza account */}

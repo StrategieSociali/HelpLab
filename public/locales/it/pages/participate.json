@@ -1,0 +1,77 @@
+{
+  "_comment": "/src/pages/site/Participate.jsx e /src/components/site/CommunityForm.jsx (FE 2.1, prima pages/join.json)",
+  "hero": {
+    "title": "Partecipa a HelpLab",
+    "lead": "Piccole azioni sul tuo territorio, misurate e riconosciute.",
+    "events": "Trova un evento",
+    "challenges": "Le sfide aperte"
+  },
+  "join": {
+    "title": "Partecipare",
+    "events": {
+      "title": "Partecipa a un evento vicino a te",
+      "text": "Raccolte di rifiuti, swap party, spostamenti in bici o a piedi. Ogni azione resta registrata e la convalida chi non è parte in causa.",
+      "go": "Gli eventi"
+    },
+    "challenges": {
+      "title": "Partecipa a una sfida",
+      "text": "Le sfide aperte, anche fuori da un evento. Registri quello che fai dal telefono.",
+      "go": "Le sfide aperte"
+    }
+  },
+  "propose": {
+    "title": "Hai un'idea per il tuo quartiere?",
+    "text": "Raccontacela. La trasformiamo insieme in una sfida con l'impatto misurato.",
+    "form": "Proponi la tua idea",
+    "create": "Hai già un gruppo? Crea l'evento",
+    "note": "Un evento creato da te parte in bozza: lo pubblica il team di HelpLab dopo averlo controllato."
+  },
+  "judge": {
+    "title": "Diventa giudice o formatore",
+    "judge": {
+      "title": "Giudice",
+      "text": "Convalidi le azioni degli altri, con regole chiare e controlli a campione. I giudici li scegliamo tra chi partecipa e conosce le sfide."
+    },
+    "trainer": {
+      "title": "Formatore",
+      "text": "Porti le tue competenze nella formazione su HelpLab: video, manuale d'uso e percorsi su richiesta per organizzazioni e imprese."
+    },
+    "form": "Candidati"
+  },
+  "signup": {
+    "title": "Iscriviti alla community",
+    "items": [
+      "Notizie su nuove sfide ed eventi",
+      "L'invito a provare le novità prima che escano",
+      "La newsletter, solo se la scegli",
+      "Ti cancelli quando vuoi"
+    ],
+    "account": "Vuoi partecipare subito?",
+    "accountLink": "Crea il tuo account"
+  },
+  "others": {
+    "label": "Non sei un singolo?",
+    "organize": "Organizzi eventi o attività",
+    "company": "Sei un'impresa"
+  },
+  "form": {
+    "name": "Nome",
+    "email": "Email",
+    "interests": "Cosa ti interessa",
+    "interest": {
+      "volontario": "Provare le novità prima che escano",
+      "proponer": "Proporre progetti locali",
+      "aspirante_giudice": "Diventare giudice",
+      "aspirante_formatore": "Diventare formatore",
+      "aspirante_sponsor": "Sponsorizzare un progetto"
+    },
+    "newsletter": "Iscriviti alla newsletter per ricevere aggiornamenti",
+    "privacy": "Usiamo questi dati solo per la community. Come li trattiamo è nella",
+    "privacyLink": "Privacy Policy",
+    "submit": "Iscriviti alla community",
+    "sending": "Invio in corso…",
+    "ok": "Grazie! Ti abbiamo aggiunto alla community.",
+    "error": "Invio non riuscito. Riprova più tardi.",
+    "required": "Compila nome ed email."
+  }
+}

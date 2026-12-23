@@ -1,384 +1,164 @@
 // src/pages/HomepageStatic.jsx
 /**
- * Scopo: accogliere l'utente (landing page principale)
+ * Scopo: la landing. Dice cos'è HelpLab e smista: non convince, apre le porte.
  *
- * Attualmente contiene:
- * - HERO Business/PA
- * - Benefici imprese (3 pilastri)
- * - Chi organizza (percorsi partecipativi ed eventi)
- * - Perimetro: cosa fa e cosa non fa
- * - Testimonianze
- * - HERO Cittadini
- * - CTA finale imprese
- * - Come funziona
- * - Tabella membership
+ * FE 2.1 (feat/struttura-sito, 23/12/2026). Struttura approvata il 22/12
+ * (docs/marketing/2026-12-22-struttura-sito-due-buste/confronto.md): approccio
+ * misto, le porte si nominano per bisogno e sotto dicono per chi sono; ognuna
+ * porta alla pagina del suo ruolo. Testi provvisori dal mockup, da riscrivere
+ * con Ester a struttura montata.
  *
- * Note: Mantiene classi globali (.hero-section, .community-section, etc.)
- *       Stili specifici home in home.css
+ * Blocchi, dall'alto:
+ *   1. apertura, senza pulsanti: le porte sono subito sotto
+ *   2. le porte (DOORS): una porta in più è una riga in più
+ *   3. la fascia dei singoli: corta, non una porta grande
+ *   4. come funziona in cinque passi, con cosa HelpLab non fa
+ *   5. i numeri di oggi, dallo stesso riepilogo della pagina Impatto
+ *   6. il modulo di contatto (consulenza gratuita)
+ *
+ * Tolti rispetto alla 2.0, e dove sono andati: i tre protagonisti → le porte e
+ * le pagine per ruolo; «chi organizza» → /associazioni e /come-funziona; «cosa
+ * fa e cosa non fa» → /come-funziona; «dall'investimento al dato» → /imprese.
+ * Tolte le citazioni senza autore, la seconda apertura per i cittadini e la
+ * tabella «chi fa cosa».
  */
 
-import React from 'react';
-import { useNavigate } from "react-router-dom";
-import { Wrench, Gift, Users } from "lucide-react";
-import heroBg from '@/assets/sustainability-hero.jpg';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { api } from "@/api/client";
 import { routes } from "@/routes";
-import "../styles/home.css";
+import ContactForm from "@/components/site/ContactForm";
+import "@/styles/sito.css";
 
-const HomepageStatic = () => {
-  const { t } = useTranslation("pages/home", {
-    useSuspense: false,
-  });
+/* Le porte. `soon` = in arrivo: la porta c'è, con l'etichetta, e porta a ciò
+   che oggi si può fare (una spiegazione o il modulo). */
+const DOORS = [
+  { key: "event",     to: routes.site.associations },
+  { key: "company",   to: routes.site.business },
+  { key: "support",   to: routes.community.sponsorGuide },
+  { key: "employees", to: `${routes.site.business}#dipendenti`, soon: true },
+  { key: "pa",        to: `${routes.home}?chi=pa#consulenza`, soon: true },
+];
 
-  const navigate = useNavigate();
-  
-  const businessBenefitsItems = t("businessBenefits.items", {
-    returnObjects: true,
-    defaultValue: [],
-  });
+const asList = (v) => (Array.isArray(v) ? v : []);
 
-  const howItWorksSteps = t("howItWorks.steps", {
-    returnObjects: true,
-    defaultValue: [],
-  });
+/** Chilogrammi leggibili: sopra la tonnellata in tonnellate. */
+function formatKg(kg, lng) {
+  const n = Number(kg) || 0;
+  const loc = lng?.startsWith("en") ? "en-GB" : "it-IT";
+  if (n >= 1000) return `${(n / 1000).toLocaleString(loc, { maximumFractionDigits: 1 })} t`;
+  return `${n.toLocaleString(loc, { maximumFractionDigits: 1 })} kg`;
+}
 
-  const organizersItems = t("organizers.items", {
-    returnObjects: true,
-    defaultValue: [],
-  });
+export default function HomepageStatic() {
+  const { t, i18n } = useTranslation("pages/home", { useSuspense: false });
+  const [summary, setSummary] = useState(null);
+  const [summaryError, setSummaryError] = useState(false);
 
-  const testimonialItems = t("testimonials.items", {
-    returnObjects: true,
-    defaultValue: [],
-  });
+  useEffect(() => {
+    let alive = true;
+    api
+      .get("/v1/impact/global-summary")
+      .then(({ data }) => { if (alive) setSummary(data); })
+      .catch(() => { if (alive) setSummaryError(true); });
+    return () => { alive = false; };
+  }, []);
 
-  const membershipPlans = t("membership.plans", {
-    returnObjects: true,
-    defaultValue: [],
-  });
-
-  const membershipFeatures = t("membership.features", {
-    returnObjects: true,
-    defaultValue: [],
-  });
+  const lng = i18n.language;
+  const numbers = summary
+    ? [
+        { key: "validated", value: (summary.total_submissions ?? 0).toLocaleString(lng) },
+        { key: "people",    value: (summary.total_volunteers ?? 0).toLocaleString(lng) },
+        { key: "co2Saved",  value: formatKg(summary.total_co2_saved_kg, lng) },
+        { key: "co2Emitted", value: formatKg(summary.total_co2_emitted_kg, lng) },
+      ]
+    : [];
 
   return (
-    <>
-      {/* ═══════════════════════════════════════════════════════════
-          1) HERO BUSINESS/PA
-          ═══════════════════════════════════════════════════════════ */}
-      <section
-        className="hero-section home-hero-business"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-        }}
-      >
-        <div className="hero-overlay"></div>
-        <div className="hero-content">
-          <div className="hero-text">
-            <h1>{t("hero.title")}</h1>
-            <p className="home-hero__subtitle">
-              {t("hero.subtitle")}
-            </p>
-            <div className="home-hero__actions">
-              <button
-                className="btn btn-ghost"
-                onClick={() => navigate(routes.business.packages)}
-                title={t("hero.cta.launchTitle")}
-              >
-                {t("hero.cta.launch")}
-              </button>
-              <button
-                className="btn btn-ghost"
-                onClick={() => navigate('/challenges')}
-                title={t("hero.cta.joinTitle")}
-              >
-                {t("hero.cta.join")}
-              </button>
-            </div>
+    <div className="sito-page">
+      {/* 1) Apertura */}
+      <section className="sito-hero">
+        <div className="container">
+          <h1 className="sito-hero__title">{t("hero.title")}</h1>
+          <p className="sito-hero__lead">{t("hero.lead")}</p>
+        </div>
+      </section>
+
+      {/* 2) Le porte, per bisogno */}
+      <section className="sito-section" id="porte">
+        <div className="container">
+          <h2 className="sito-section__title">{t("doors.title")}</h2>
+          <p className="sito-section__lead">{t("doors.lead")}</p>
+
+          <div className="sito-grid">
+            {DOORS.map((d) => (
+              <Link key={d.key} to={d.to} className={`sito-card${d.soon ? " sito-card--soon" : ""}`}>
+                <span className={`sito-tag ${d.soon ? "sito-tag--soon" : "sito-tag--today"}`}>
+                  {d.soon ? t("tags.soon") : t("tags.today")}
+                </span>
+                <h3 className="sito-card__title">{t(`doors.items.${d.key}.title`)}</h3>
+                <p className="sito-card__text">{t(`doors.items.${d.key}.text`)}</p>
+                <span className="sito-card__go">{t(`doors.items.${d.key}.for`)} →</span>
+              </Link>
+            ))}
+
+            <Link to={`${routes.home}?chi=altro#consulenza`} className="sito-card sito-card--plain">
+              <h3 className="sito-card__title">{t("doors.other.title")}</h3>
+              <p className="sito-card__text">{t("doors.other.text")}</p>
+              <span className="sito-card__go">{t("doors.other.go")} →</span>
+            </Link>
+          </div>
+
+          {/* 3) La fascia dei singoli */}
+          <div className="sito-strip">
+            <span className="sito-strip__label">{t("strip.label")}</span>
+            <Link to={routes.events.list}>{t("strip.event")} →</Link>
+            <Link to={`${routes.site.participate}#proponi`}>{t("strip.idea")} →</Link>
+            <Link to={routes.site.howItWorks}>{t("strip.learn")} →</Link>
           </div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════
-          2) BUSINESS BENEFITS (3 Pilastri)
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="community-section">
-        <div className="community-bg"></div>
+      {/* 4) Come funziona */}
+      <section className="sito-section sito-section--tint">
         <div className="container">
-          <h2>{t("businessBenefits.title")}</h2>
+          <h2 className="sito-section__title">{t("how.title")}</h2>
+          <ol className="sito-steps">
+            {asList(t("how.steps", { returnObjects: true, defaultValue: [] })).map((s, i) => (
+              <li key={i}><span className="sito-steps__title">{s}</span></li>
+            ))}
+          </ol>
+          <p className="sito-note">
+            {t("how.note")} <Link to={`${routes.site.howItWorks}#metodo`}>{t("how.method")} →</Link>
+          </p>
+        </div>
+      </section>
 
-          <div className="home-grid home-grid--benefits">
-            {Array.isArray(businessBenefitsItems) &&
-              businessBenefitsItems.map((item, i) => (
-                <div className="benefit-card" key={i}>
-                  <h3>{item.title}</h3>
-                  <p className="benefit-card__tagline">
-                    {item.tagline}
-                  </p>
-                  <p>
-                    <strong>{item.highlight}</strong>. {item.text}
-                  </p>
+      {/* 5) I numeri di oggi */}
+      <section className="sito-section">
+        <div className="container">
+          <h2 className="sito-section__title">{t("numbers.title")}</h2>
+          {summaryError ? (
+            <p className="sito-section__lead">{t("numbers.error")}</p>
+          ) : (
+            <div className="sito-numbers" aria-busy={!summary}>
+              {(summary ? numbers : [0, 1, 2, 3].map((i) => ({ key: `l${i}` }))).map((n) => (
+                <div className="sito-number" key={n.key}>
+                  <span className="sito-number__value">{n.value ?? "…"}</span>
+                  <span className="sito-number__label">{n.value ? t(`numbers.items.${n.key}`) : "\u00a0"}</span>
                 </div>
               ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          2-bis) CHI ORGANIZZA (enti, associazioni, imprese committenti)
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="support-section">
-        <div className="container">
-          <h2>{t("organizers.title")}</h2>
-          <p className="home-section__subtitle">{t("organizers.subtitle")}</p>
-
-          <div className="home-grid home-grid--support">
-            {Array.isArray(organizersItems) &&
-              organizersItems.map((item, i) => (
-                <div className="support-card" key={i}>
-                  <div className="support-icon">
-                    {i === 0 && "📍"}
-                    {i === 1 && "🔍"}
-                    {i === 2 && "🗂️"}
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-          </div>
-
-          {/* Modelli di calcolo su misura: e' la leva commerciale verso chi ha un
-              progetto proprio, quindi sta nel corpo della sezione e non in una
-              nota di chiusura. */}
-          <div className="home-custom">
-            <h3 className="home-custom__title">{t("organizers.custom.title")}</h3>
-            <p>{t("organizers.custom.text")}</p>
-          </div>
-
-          <div className="home-cta__actions">
-            <a
-              className="btn btn-ghost"
-              href={`mailto:${t("organizers.cta.email")}?subject=${encodeURIComponent(t("organizers.cta.subject"))}&body=${encodeURIComponent(t("organizers.cta.body"))}`}
-            >
-              {t("organizers.cta.talk")}
-            </a>
-            <button
-              className="btn btn-ghost"
-              onClick={() => navigate(routes.business.packages)}
-            >
-              {t("organizers.cta.how")}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          2-ter) PERIMETRO: cosa fa e cosa non fa
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="community-section">
-        <div className="community-bg"></div>
-        <div className="container">
-          <h2>{t("scope.title")}</h2>
-
-          <div className="home-grid home-grid--benefits home-grid--pair">
-            <div className="benefit-card">
-              <h3>{t("scope.does.title")}</h3>
-              <p>{t("scope.does.text")}</p>
             </div>
-            <div className="benefit-card">
-              <h3>{t("scope.doesnt.title")}</h3>
-              <p>{t("scope.doesnt.text")}</p>
-            </div>
-          </div>
-
-          <p className="home-proof">{t("scope.note")}</p>
+          )}
+          <p className="sito-note">
+            {t("numbers.note")} <Link to={routes.impact.page}>{t("numbers.all")} →</Link>
+          </p>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════════
-          3) TESTIMONIALS
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="community-section">
-        <div className="community-bg"></div>
-        <div className="container">
-          <h2>{t("testimonials.title")}</h2>
-
-          <div className="home-grid home-grid--benefits">
-            {Array.isArray(testimonialItems) &&
-              testimonialItems.map((item, i) => (
-                <div className="benefit-card" key={i}>
-                  <div className="benefit-icon">
-                    {i === 0 && "💬"}
-                    {i === 1 && "🏢"}
-                    {i === 2 && "📸"}
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>
-                    {item.quote}
-                    {item.note && (
-                      <>
-                        <br />
-                        <span className="muted small">{item.note}</span>
-                      </>
-                    )}
-                  </p>
-                </div>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          4) HERO CITIZENS
-          ═══════════════════════════════════════════════════════════ */}
-      <section
-        className="hero-section hero-section--citizens home-hero-citizens"
-        style={{
-          backgroundImage: `url(/assets/hero-citizens.jpg)`,
-        }}
-      >
-        <div className="hero-overlay"></div>
-        <div className="hero-content">
-          <div className="hero-text">
-            <h1>{t("citizens.hero.title")}</h1>
-            <p className="home-hero__subtitle">
-              {t("citizens.hero.subtitle")}
-            </p>
-
-            <div className="home-hero__actions">
-              <button
-                className="btn btn-ghost"
-                onClick={() => navigate("/challenges")}
-              >
-                {t("citizens.hero.cta.join")}
-              </button>
-              <button
-                className="btn btn-ghost"
-                onClick={() => navigate("/register")}
-              >
-                {t("citizens.hero.cta.register")}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          5) CTA BUSINESS
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="support-section">
-        <div className="container">
-          <div className="home-cta">
-            <h2 className="home-cta__title">{t("finalCta.title")}</h2>
-            <p className="home-cta__subtitle">{t("finalCta.subtitle")}</p>
-
-            <div className="home-cta__actions">
-              <a
-                className="btn btn-ghost"
-                href={`mailto:${t("finalCta.contact.email")}?subject=${encodeURIComponent(t("finalCta.contact.subject"))}&body=${encodeURIComponent(t("finalCta.contact.body"))}`}
-              >
-                {t("finalCta.contact.label")}
-              </a>
-              <button
-                className="btn btn-ghost"
-                onClick={() => navigate("/business/packages")}
-              >
-                {t("finalCta.packages")}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          6) HOW IT WORKS
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="support-section">
-        <div className="container">
-          <h2>{t("howItWorks.title")}</h2>
-
-          <div className="home-grid home-grid--support">
-            {Array.isArray(howItWorksSteps) &&
-              howItWorksSteps.map((step, i) => (
-                <div className="support-card" key={i}>
-                  <div className="support-icon">
-                    {i === 0 && "🧭"}
-                    {i === 1 && "💸"}
-                    {i === 2 && "✅"}
-                  </div>
-                  <h3>
-                    {i + 1}. {step.title}
-                  </h3>
-                  <p>{step.text}</p>
-                </div>
-              ))}
-          </div>
-
-          <p className="home-proof">{t("howItWorks.note")}</p>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
-          7) MEMBERSHIP TABLE
-          ═══════════════════════════════════════════════════════════ */}
-      <section className="features-section">
-        <div className="container">
-          <h2>{t("membership.title")}</h2>
-
-          {/* DESKTOP TABLE */}
-          <div className="home-membership-table desktop-table">
-            <div className="table-header">
-              <div className="feature-column"></div>
-              {Array.isArray(membershipPlans) &&
-                membershipPlans.map((plan, i) => (
-                  <div
-                    className={`plan-column ${i === 1 ? "premium" : ""}`}
-                    key={i}
-                  >
-                    {plan}
-                  </div>
-                ))}
-            </div>
-
-            {Array.isArray(membershipFeatures) &&
-              membershipFeatures.map((feature, i) => (
-                <div className="table-row" key={i}>
-                  <div className="feature-cell">{feature.label}</div>
-                  {Array.isArray(feature.values) &&
-                    feature.values.map((value, j) => (
-                      <div className="plan-cell" key={j}>
-                        {value}
-                      </div>
-                    ))}
-                </div>
-              ))}
-          </div>
-
-          {/* MOBILE CARDS */}
-          <div className="home-membership-cards mobile-plan-cards">
-            {Array.isArray(membershipPlans) &&
-              membershipPlans.map((plan, planIdx) => (
-                <div className="plan-card" key={planIdx}>
-                  <h3 className="plan-title">{plan}</h3>
-                  <ul className="plan-features">
-                    {Array.isArray(membershipFeatures) &&
-                      membershipFeatures.map((feature, i) => (
-                        <li key={i}>
-                          <strong>{feature.label}:</strong>{" "}
-                          {feature.values?.[planIdx]}
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              ))}
-          </div>
-
-          <p className="home-proof">{t("membership.note")}</p>
-        </div>
-      </section>
-    </>
+      {/* 6) Modulo: consulenza gratuita */}
+      <ContactForm page="home" />
+    </div>
   );
-};
-
-export default HomepageStatic;
+}

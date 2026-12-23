@@ -1,184 +1,77 @@
 {
-  "_comment": "/src/pages/HomeStatic.jsx",
+  "_comment": "/src/pages/HomepageStatic.jsx · landing of the structure approved on 22/12/2026 (FE 2.1). Provisional texts from the mockup.",
   "hero": {
-    "title": "The infrastructure for participation that creates value.",
-    "subtitle": "HelpLab connects citizens, businesses, and institutions to turn civic engagement into measurable data and real resources for local communities. We give structure to occasional participation.",
-    "cta": {
-      "launch": "Use HelpLab in your project",
-      "join": "Join a challenge",
-      "launchTitle": "For public bodies, associations and companies running local activities",
-      "joinTitle": "Find open challenges near you"
+    "title": "Make what you do for your area provable",
+    "lead": "Recorded actions, verified by third parties, numbers with declared sources."
+  },
+  "tags": {
+    "today": "Today",
+    "soon": "Coming soon"
+  },
+  "doors": {
+    "title": "What do you need?",
+    "lead": "Choose your need. Under each door you will find who it is for.",
+    "items": {
+      "event": {
+        "title": "Measure and tell the story of an event",
+        "text": "Show the work you do, without rebuilding it at the end of the year.",
+        "for": "For associations, social cooperatives and other non-profit organisations"
+      },
+      "company": {
+        "title": "Show what your company does",
+        "text": "Verified data to bring to your bank, customers and supply chain, without unproven claims.",
+        "for": "For companies and SMEs"
+      },
+      "support": {
+        "title": "Support a local project",
+        "text": "Sponsor a challenge and receive the impact report and certificate.",
+        "for": "For companies and supporters"
+      },
+      "employees": {
+        "title": "Involve your employees",
+        "text": "Challenges reserved for your organisation. It is where the product is heading: today we explain where we are.",
+        "for": "For companies and other organisations"
+      },
+      "pa": {
+        "title": "Report on a participatory process",
+        "text": "Proof of what really happened, with data that stays with the administration.",
+        "for": "For public administrations"
+      }
+    },
+    "other": {
+      "title": "Can't find your case?",
+      "text": "Banks, foundations, schools or something else: tell us what you need.",
+      "go": "Write to us"
     }
   },
-  "businessBenefits": {
-    "title": "One ecosystem, three actors, one shared impact",
-    "items": [
-      {
-        "title": "For Citizens",
-        "highlight": "What you did is recognized",
-        "tagline": "A record you can show",
-        "text": "Your effort does not end with the day. Every action stays on record, it is validated by someone other than you, and it becomes a result you can show to the organizers and to whoever supports them."
-      },
-      {
-        "title": "For Businesses",
-        "highlight": "Data that stands up to questions",
-        "tagline": "When you are asked, you already have it",
-        "text": "Reporting duties have been cut back, demand has not: today it is your bank, your clients and your supply chain asking where you stand. With HelpLab your contribution to the territory becomes proven data, not a statement."
-      },
-      {
-        "title": "For Public Administration",
-        "highlight": "Verified data",
-        "tagline": "Evidence-based governance",
-        "text": "Activate new private resources and give civic energy a documented shape. Govern your area with verified data."
-      }
-    ]
+  "strip": {
+    "label": "As an individual:",
+    "event": "Join an event near you",
+    "idea": "Got an idea for your neighbourhood?",
+    "learn": "Want to know more?"
   },
-  "organizers": {
-    "title": "Running a participatory process or a local event?",
-    "subtitle": "If you have a funded project, a deadline and a report to deliver, HelpLab documents what people actually do and leaves the data with you once the process is over.",
-    "items": [
-      {
-        "title": "Proof of what happened",
-        "text": "Every action is recorded with place, time and photographic evidence. Whoever funded the project reads what was done, not a statement of intentions."
-      },
-      {
-        "title": "Checked by someone with no stake",
-        "text": "Contributions are validated by reviewers independent from the organization, with sample checks on automatically approved ones too."
-      },
-      {
-        "title": "The data stays with the promoter",
-        "text": "When the project ends the data stays with the body or association that promoted it, reusable for planning, communication and the next call for proposals."
-      }
-    ],
-    "custom": {
-      "title": "If what you need to measure is not there yet, we build it",
-      "text": "Today the platform measures mobility, waste collected, reuse and the social value of volunteering hours. Each calculation model is a separate module: when a project needs to measure something else, or a more accurate model for its own case, we define method and sources together and then bring it into the platform. The case of whoever asks becomes the tool."
-    },
-    "cta": {
-      "talk": "Let's talk",
-      "how": "How we work together",
-      "email": "info@helplab.space",
-      "subject": "HelpLab for a participatory process",
-      "body": "Describe the project, the territory and your timeline. Leave a contact so we can set up a 30-minute call."
-    }
-  },
-  "scope": {
-    "title": "What HelpLab does, and what it does not do",
-    "does": {
-      "title": "What it does",
-      "text": "It measures what people do, has it checked by someone with no stake in the result, and returns figures that can be reconstructed, with the sources of every factor stated."
-    },
-    "doesnt": {
-      "title": "What it does not do",
-      "text": "It does not bring the people. Participation comes from the relational work of whoever organizes. Our experience in the field has taught us one thing: where the organization asks people to take part the tool works, where it is merely made available to an audience that came for something else, announcing it is not enough."
-    },
-    "note": "Participation is built by whoever organizes. HelpLab makes it provable."
-  },
-  "testimonials": {
-    "title": "An ecosystem where value generates value.",
-    "items": [
-      {
-        "title": "Why it works",
-        "quote": "HelpLab is not based on goodwill alone, but on a carefully designed balance of interests. When citizens act, businesses invest, and territories improve."
-      },
-      {
-        "title": "No wasted effort",
-        "quote": "Every challenge is designed to last over time: we work so that citizens' energy can more easily find technical and financial support."
-      },
-      {
-        "title": "Verifiable impact",
-        "quote": "HelpLab turns small actions into verifiable data, useful for territorial planning and ESG reporting."
-      }
-    ]
-  },
-  "citizens": {
-    "hero": {
-      "title": "Your time is valuable. Give it shape!",
-      "subtitle": "You don’t need to be a full-time activist to improve your neighborhood. With HelpLab, every small action becomes part of a collective challenge, which businesses and institutions can support.",
-      "cta": {
-        "join": "Discover challenges near you",
-        "register": "Sign up now"
-      }
-    }
-  },
-  "finalCta": {
-    "title": "From occasional participation to provable impact",
-    "subtitle": "Environmental and social reporting is a widespread demand, and it comes from your bank, your clients, whoever picks you as a supplier. HelpLab gives structure, data and resources to civic engagement in your territory, and leaves you the proof.",
-    "contact": {
-      "label": "Get started",
-      "email": "info@helplab.space",
-      "subject": "Request for information about HelpLab solutions for businesses",
-      "body": "Please describe your organization, your sector, and leave a contact to receive a quick response."
-    },
-    "packages": "Explore business packages"
-  },
-  "howItWorks": {
-    "title": "From investment to data: what you can prove when you are asked.",
+  "how": {
+    "title": "How it works",
     "steps": [
-      {
-        "title": "Identify impact",
-        "text": "Choose an existing local challenge or co-design a tailored intervention aligned with your sustainability goals."
-      },
-      {
-        "title": "Activate participation",
-        "text": "Provide the necessary resources. HelpLab connects your investment directly to citizens’ energy."
-      },
-      {
-        "title": "Receive verifiable data",
-        "text": "Follow progress as it happens. At the end you get figures that can be reconstructed, with independent review and the sources of every factor stated."
-      }
+      "You create the event or the challenge",
+      "People act and record",
+      "Someone with no stake validates",
+      "HelpLab calculates, with sources",
+      "You receive the report"
     ],
-    "note": "A document you use, not eighty pages to file away: it says what was done, who checked it, and what was not measured."
+    "note": "It does not certify and it does not bring people: it measures what the people you involve do.",
+    "method": "The method"
   },
-  "membership": {
-    "title": "Who does what on the platform",
-    "plans": [
-      "Citizens",
-      "Businesses",
-      "Public bodies and associations"
-    ],
-    "features": [
-      {
-        "label": "Free account",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Organisation space: members, reports and contacts",
-        "values": [
-          "—",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Sponsoring a challenge",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Verifiable impact report",
-        "values": [
-          "—",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Public impact dashboard",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      }
-    ],
-    "note": "Using the platform has no licence cost. Support, training and tailored reports are agreed case by case."
+  "numbers": {
+    "title": "Today's numbers",
+    "items": {
+      "validated": "Validated actions",
+      "people": "People who took part",
+      "co2Saved": "CO₂ avoided",
+      "co2Emitted": "CO₂ emitted, never subtracted"
+    },
+    "note": "Read live from the Impact page.",
+    "all": "See all the numbers",
+    "error": "The numbers cannot be loaded right now."
   }
 }

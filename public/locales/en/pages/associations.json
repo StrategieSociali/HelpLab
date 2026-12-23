@@ -1,0 +1,59 @@
+{
+  "_comment": "/src/pages/site/Associations.jsx · role page, provisional texts from the 22/12/2026 mockup (FE 2.1)",
+  "hero": {
+    "crumb": "Measure an event",
+    "title": "Show the work you do, without rebuilding it at the end of the year",
+    "lead": "For associations, social cooperatives and third-sector organisations that run events and activities and must report to sponsors, funders, the municipality or the bank."
+  },
+  "today": {
+    "items": [
+      {
+        "title": "Recorded actions",
+        "text": "Participants record what they do, during the event."
+      },
+      {
+        "title": "Third-party validation",
+        "text": "Judges with no stake in the outcome confirm the actions."
+      },
+      {
+        "title": "Calculations with sources",
+        "text": "Waste, reuse, mobility and social value, with the method declared."
+      },
+      {
+        "title": "The event report",
+        "text": "To show to those who support or fund you."
+      },
+      {
+        "title": "Your organisation's space",
+        "text": "Your own members, reports, contacts and sponsors.",
+        "link": {
+          "label": "Register your organisation →",
+          "to": "organizations.request"
+        }
+      }
+    ],
+    "note": {
+      "text": "If what you want to measure is not there yet, we build it together.",
+      "link": {
+        "label": "How it works →",
+        "to": "/come-funziona#su-misura"
+      }
+    }
+  },
+  "steps": {
+    "items": [
+      "You create the event and choose what to measure",
+      "You give participants the event link, also as a printed QR code",
+      "Participants act, judges validate",
+      "You print the report or save it as a PDF"
+    ]
+  },
+  "soon": {
+    "items": [
+      {
+        "title": "The module for social cooperatives",
+        "text": "It is where the product is heading. It fills in when the feature arrives."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "_comment": "/src/pages/site/HowItWorks.jsx (FE 2.1). Testi dai blocchi della home della 2.0.",
+  "hero": {
+    "title": "Come funziona HelpLab",
+    "lead": "Misura quello che le persone fanno, lo fa convalidare da chi non è parte in causa e restituisce numeri con le fonti."
+  },
+  "cycle": {
+    "title": "Il ciclo in cinque passi",
+    "steps": [
+      {
+        "title": "Crei l'evento o la sfida",
+        "text": "Scegli cosa misurare: rifiuti raccolti, riuso, spostamenti, ore di volontariato."
+      },
+      {
+        "title": "Le persone agiscono e registrano",
+        "text": "Ogni azione resta registrata con luogo, ora e, se la sfida lo chiede, una foto."
+      },
+      {
+        "title": "Chi non è parte in causa convalida",
+        "text": "Non giudica chi partecipa, chi ha creato la sfida, chi fa parte dell'organizzazione o dello sponsor."
+      },
+      {
+        "title": "HelpLab calcola, con le fonti",
+        "text": "Ogni modello di calcolo dichiara il metodo e le fonti dei coefficienti."
+      },
+      {
+        "title": "Ricevi il report",
+        "text": "Dice cosa è stato fatto, chi lo ha verificato e cosa non è stato misurato."
+      }
+    ]
+  },
+  "method": {
+    "title": "Il metodo e le fonti",
+    "lead": "Numeri che si possono ricostruire, e che non si gonfiano.",
+    "items": [
+      {
+        "title": "Verifica di chi non è parte in causa",
+        "text": "I contributi li convalidano verificatori indipendenti dall'organizzazione, con controlli a campione anche su quelli approvati in automatico."
+      },
+      {
+        "title": "Fonti dichiarate",
+        "text": "Per ogni calcolo sono dichiarati il metodo e la fonte dei coefficienti."
+      },
+      {
+        "title": "La CO₂ emessa non si sottrae",
+        "text": "La CO₂ evitata e quella emessa restano due numeri separati: una non compensa l'altra."
+      },
+      {
+        "title": "Cosa misura oggi",
+        "text": "Mobilità, rifiuti raccolti, riuso e il valore sociale delle ore di volontariato."
+      }
+    ],
+    "numbers": "I numeri della piattaforma, con lo stesso metodo, sono pubblici.",
+    "numbersLink": "Impatto misurato"
+  },
+  "scope": {
+    "title": "Quello che HelpLab fa, e quello che non fa",
+    "does": {
+      "title": "Quello che fa",
+      "text": "Misura le azioni delle persone, le fa verificare da chi non ha interesse nel risultato e restituisce numeri ricostruibili, con le fonti dei coefficienti dichiarate."
+    },
+    "doesnt": {
+      "title": "Quello che non fa",
+      "text": "Non certifica e non porta le persone. La partecipazione nasce dal lavoro di relazione di chi organizza. Dove l'organizzazione chiede alle persone di partecipare lo strumento funziona. Dove resta a disposizione di un pubblico venuto per altro, non basta annunciarlo."
+    },
+    "note": "La partecipazione la costruisce chi organizza. HelpLab la rende dimostrabile."
+  },
+  "custom": {
+    "title": "Se quello che vuoi misurare non c'è ancora, si costruisce",
+    "text": "Ogni modello di calcolo è un modulo a sé. Quando un progetto ha bisogno di misurare altro, o di un modello più preciso per il proprio caso, definiamo insieme il metodo e le fonti, poi lo portiamo in piattaforma. Il caso di chi lo chiede diventa lo strumento.",
+    "roadmap": "Le funzioni della piattaforma in sviluppo sono nella",
+    "roadmapLink": "Roadmap della piattaforma"
+  }
+}

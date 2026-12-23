@@ -655,8 +655,8 @@ export default function SponsorGuide() {
           <p className="muted small sponsor-footer-links">
             Hai già il ruolo sponsor?{" "}
             <Link to={routes.auth.login}>Accedi</Link> per gestire le tue
-            candidature. Vuoi saperne di più sui pacchetti business?{" "}
-            <Link to={routes.business.packages}>Esplora i pacchetti</Link>.
+            candidature. Vuoi sapere cosa può fare HelpLab per la tua impresa?{" "}
+            <Link to={routes.site.business}>La pagina per le imprese</Link>.
           </p>
         </section>
 

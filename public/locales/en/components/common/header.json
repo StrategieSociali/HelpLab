@@ -1,31 +1,91 @@
 {
-  "_comment": "/src/components/common/Header.jsx",
+  "_comment": "/src/components/common/Header.jsx · menu structure in siteMenu.js (FE 2.1, 23/12/2026)",
   "brand": {
     "title": "HelpLab",
     "subtitle": "Empowering people, transforming communities"
   },
   "nav": {
-    "participate": "Get involved",
-    "challenges": "Challenges",
-    "allChallenges": "All challenges",
-    "events": "Events",
-    "myEvents": "My events",
-    "createEvent": "Create event",
-    "leaderboard": "Leaderboard",
-    "learningPaths": "Learning paths",
-    "community": "Community",
-    "join": "Join HelpLab",
-    "info": "Info",
-    "business": "Business",
-    "roadmap": "Roadmap",
-    "sponsors": "Sponsors",
+    "needs": "What do you need",
+    "howItWorks": "How it works",
+    "eventsChallenges": "Events and challenges",
+    "impact": "Measured impact",
+    "soon": "coming soon",
     "judge": "Judge area",
-    "title": {
-      "admin": "Admin",
-      "proposals": "Manage proposals",
-      "assignJudges": "Assign judges",
-      "adminEvents": "Manage events"
+    "marketplace": "Marketplace",
+    "columns": {
+      "measure": "Measure",
+      "support": "Support",
+      "join": "Take part",
+      "understand": "Understand"
+    },
+    "items": {
+      "measureEvent": {
+        "label": "An event or an activity",
+        "hint": "associations, social cooperatives, other non-profit organisations"
+      },
+      "measureCompany": {
+        "label": "What your company does",
+        "hint": "SMEs and companies"
+      },
+      "measurePath": {
+        "label": "A participatory process",
+        "hint": "public administrations"
+      },
+      "sponsorChallenge": {
+        "label": "Sponsor a challenge",
+        "hint": "companies and supporters"
+      },
+      "sponsorsToday": {
+        "label": "Today's sponsors",
+        "hint": "who supports what"
+      },
+      "joinEvent": {
+        "label": "Join an event",
+        "hint": "near you"
+      },
+      "joinChallenge": {
+        "label": "Join a challenge",
+        "hint": "open challenges"
+      },
+      "proposeIdea": {
+        "label": "Propose an idea",
+        "hint": "for your neighbourhood"
+      },
+      "becomeJudge": {
+        "label": "Become a judge or a trainer",
+        "hint": "validate actions"
+      },
+      "employees": {
+        "label": "Involve your employees",
+        "hint": "companies and other organisations"
+      },
+      "howItWorks": {
+        "label": "How it works",
+        "hint": "the five steps"
+      },
+      "method": {
+        "label": "Method and sources",
+        "hint": "how impact is calculated"
+      },
+      "roadmap": {
+        "label": "Platform roadmap",
+        "hint": "HelpLab features in development"
+      }
+    },
+    "events": {
+      "allEvents": "All events",
+      "allChallenges": "All challenges",
+      "howToJoin": "How to take part"
     }
+  },
+  "user": {
+    "label": "My HelpLab",
+    "myEvents": "My events",
+    "myChallenges": "My challenges",
+    "mySponsorships": "My sponsorships",
+    "createEvent": "Create an event",
+    "createChallenge": "Propose a challenge",
+    "profile": "Profile"
   },
   "auth": {
     "admin": {
@@ -33,16 +93,18 @@
       "proposals": "Manage proposals",
       "assignJudges": "Assign judges",
       "events": "Manage events",
+      "learningPaths": "Manage courses",
+      "sponsorships": "Manage sponsorships",
       "organizations": "Manage organizations",
       "consents": "A person's consents",
       "accountDeletion": "Account deletion"
     },
     "actions": {
-      "createChallenge": "Create challenge",
-      "profile": "Profile",
       "logout": "Log out",
       "login": "Log in",
-      "register": "Sign up"
+      "register": "Sign up",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     }
   }
 }

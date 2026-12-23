@@ -1,0 +1,74 @@
+{
+  "_comment": "/src/pages/site/HowItWorks.jsx (FE 2.1).",
+  "hero": {
+    "title": "How HelpLab works",
+    "lead": "It measures what people do, has it validated by people with no stake in it and returns numbers with their sources."
+  },
+  "cycle": {
+    "title": "The cycle in five steps",
+    "steps": [
+      {
+        "title": "You create the event or the challenge",
+        "text": "Choose what to measure: waste collected, reuse, travel, volunteer hours."
+      },
+      {
+        "title": "People act and record",
+        "text": "Every action is recorded with place, time and, if the challenge asks for it, a photo."
+      },
+      {
+        "title": "Someone with no stake validates",
+        "text": "Participants, the challenge creator, members of the organisation or of the sponsor do not judge."
+      },
+      {
+        "title": "HelpLab calculates, with sources",
+        "text": "Every calculation model declares its method and the sources of its coefficients."
+      },
+      {
+        "title": "You receive the report",
+        "text": "It says what was done, who verified it and what was not measured."
+      }
+    ]
+  },
+  "method": {
+    "title": "Method and sources",
+    "lead": "Numbers you can reconstruct, and that do not get inflated.",
+    "items": [
+      {
+        "title": "Verification by people with no stake",
+        "text": "Contributions are validated by verifiers independent of the organisation, with spot checks also on those approved automatically."
+      },
+      {
+        "title": "Declared sources",
+        "text": "Each calculation declares its method and the source of its coefficients."
+      },
+      {
+        "title": "Emitted CO₂ is never subtracted",
+        "text": "Avoided and emitted CO₂ stay two separate numbers: one does not offset the other."
+      },
+      {
+        "title": "What it measures today",
+        "text": "Mobility, waste collected, reuse and the social value of volunteer hours."
+      }
+    ],
+    "numbers": "The platform's numbers, with the same method, are public.",
+    "numbersLink": "Measured impact"
+  },
+  "scope": {
+    "title": "What HelpLab does, and what it does not",
+    "does": {
+      "title": "What it does",
+      "text": "It measures people's actions, has them verified by people with no interest in the result and returns reconstructable numbers, with the sources of the coefficients declared."
+    },
+    "doesnt": {
+      "title": "What it does not do",
+      "text": "It does not certify and it does not bring people. Participation comes from the relationship work of those who organise. Where the organisation asks people to take part, the tool works. Where it is just available to an audience that came for something else, announcing it is not enough."
+    },
+    "note": "Those who organise build participation. HelpLab makes it provable."
+  },
+  "custom": {
+    "title": "If what you want to measure is not there yet, we build it",
+    "text": "Each calculation model is a module of its own. When a project needs to measure something else, or a more precise model for its case, we define the method and the sources together, then we bring it onto the platform. The case of whoever asks becomes the tool.",
+    "roadmap": "Platform features in development are in the",
+    "roadmapLink": "Platform roadmap"
+  }
+}

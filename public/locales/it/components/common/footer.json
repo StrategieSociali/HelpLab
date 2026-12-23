@@ -1,19 +1,30 @@
 {
- "_comment": "/src/components/common/footer.jsx",
+  "_comment": "/src/components/common/Footer.jsx",
   "brand": {
     "name": "HelpLab",
     "claim": "Humanity Empowered for Local Progress"
   },
-  "copyright": "HelpLab — Tutti i diritti riservati",
+  "copyright": "HelpLab, tutti i diritti riservati",
   "version": {
     "label": "Versione attuale"
   },
+  "columns": {
+    "helplab": "HelpLab",
+    "participate": "Partecipa",
+    "contacts": "Contatti"
+  },
   "links": {
-    "home": "Home",
+    "howItWorks": "Come funziona",
+    "impact": "Impatto misurato",
+    "roadmap": "Roadmap della piattaforma",
+    "sponsors": "Sponsor",
+    "github": "Codice su GitHub",
+    "events": "Eventi",
     "challenges": "Sfide",
-    "learning": "Corsi",
-    "privacy": "Privacy Policy",
-    "github": "GitHub"
+    "propose": "Proponi un'iniziativa",
+    "judge": "Diventa giudice o formatore",
+    "learning": "Percorsi formativi",
+    "write": "Scrivici",
+    "privacy": "Privacy"
   }
 }
-

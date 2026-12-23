@@ -1,37 +1,110 @@
 {
- "_comment": "/src/components/common/Header.jsx",
+  "_comment": "/src/components/common/Header.jsx · struttura del menu in siteMenu.js (FE 2.1, 23/12/2026)",
   "brand": {
     "title": "HelpLab",
     "subtitle": "Empowering people, transforming communities"
   },
   "nav": {
-    "challenges": "Sfide",
-    "allChallenges": "Tutte le sfide",
-    "leaderboard": "Classifica",
-    "learningPaths": "Percorsi formativi",
-    "community": "Community",
-    "join": "Unisciti a HelpLab",
-    "info": "Info",
-    "business": "Imprese",
-    "roadmap": "Roadmap",
-    "sponsors": "Sponsor",
-     "judge": "Area giudice"
+    "needs": "Cosa vuoi fare",
+    "howItWorks": "Come funziona",
+    "eventsChallenges": "Eventi e sfide",
+    "impact": "Impatto misurato",
+    "soon": "in arrivo",
+    "judge": "Area giudice",
+    "marketplace": "Marketplace",
+    "columns": {
+      "measure": "Misurare",
+      "support": "Sostenere",
+      "join": "Partecipare",
+      "understand": "Capire"
+    },
+    "items": {
+      "measureEvent": {
+        "label": "Un evento o un'attività",
+        "hint": "associazioni, cooperative sociali, altre organizzazioni no profit"
+      },
+      "measureCompany": {
+        "label": "Cosa fa la tua impresa",
+        "hint": "PMI e aziende"
+      },
+      "measurePath": {
+        "label": "Un percorso partecipativo",
+        "hint": "pubbliche amministrazioni"
+      },
+      "sponsorChallenge": {
+        "label": "Sponsorizza una sfida",
+        "hint": "aziende e sostenitori"
+      },
+      "sponsorsToday": {
+        "label": "Gli sponsor di oggi",
+        "hint": "chi sostiene e cosa"
+      },
+      "joinEvent": {
+        "label": "Partecipa a un evento",
+        "hint": "vicino a te"
+      },
+      "joinChallenge": {
+        "label": "Partecipa a una sfida",
+        "hint": "le sfide aperte"
+      },
+      "proposeIdea": {
+        "label": "Proponi un'idea",
+        "hint": "per il tuo quartiere"
+      },
+      "becomeJudge": {
+        "label": "Diventa giudice o formatore",
+        "hint": "convalida le azioni"
+      },
+      "employees": {
+        "label": "Fai partecipare i dipendenti",
+        "hint": "aziende e altre organizzazioni"
+      },
+      "howItWorks": {
+        "label": "Come funziona",
+        "hint": "i cinque passi"
+      },
+      "method": {
+        "label": "Il metodo e le fonti",
+        "hint": "come si calcola l'impatto"
+      },
+      "roadmap": {
+        "label": "Roadmap della piattaforma",
+        "hint": "le funzioni di HelpLab in sviluppo"
+      }
+    },
+    "events": {
+      "allEvents": "Tutti gli eventi",
+      "allChallenges": "Tutte le sfide",
+      "howToJoin": "Come partecipare"
+    }
+  },
+  "user": {
+    "label": "Il mio HelpLab",
+    "myEvents": "I miei eventi",
+    "myChallenges": "Le mie sfide",
+    "mySponsorships": "Le mie sponsorizzazioni",
+    "createEvent": "Crea un evento",
+    "createChallenge": "Proponi una sfida",
+    "profile": "Profilo"
   },
   "auth": {
     "admin": {
       "label": "Admin",
       "proposals": "Gestione proposte",
       "assignJudges": "Assegna giudici",
+      "events": "Gestione eventi",
+      "learningPaths": "Gestione corsi",
+      "sponsorships": "Gestione sponsorizzazioni",
       "organizations": "Gestione organizzazioni",
       "consents": "Consensi di una persona",
       "accountDeletion": "Cancellazione di un account"
     },
     "actions": {
-      "createChallenge": "Crea sfida",
-      "profile": "Profilo",
       "logout": "Esci",
       "login": "Accedi",
-      "register": "Registrati"
+      "register": "Registrati",
+      "openMenu": "Apri menu",
+      "closeMenu": "Chiudi menu"
     }
   }
 }

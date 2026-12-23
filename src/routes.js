@@ -12,6 +12,16 @@ export const routes = {
    * HOME & COMMUNITY
    * ====================== */
   home: '/',
+  // Struttura del sito (feat/struttura-sito, 2.1): le porte per bisogno portano
+  // alle pagine per ruolo. Decisione del 22/12/2026, docs/marketing/
+  // 2026-12-22-struttura-sito-due-buste/confronto.md
+  site: {
+    associations: '/associazioni',
+    business:     '/imprese',
+    participate:  '/partecipa',
+    howItWorks:   '/come-funziona',
+  },
+  // Indirizzo vecchio: rimanda a site.participate
   joinHelpLab: '/unisciti',
   info: '/benvenuto',
   leaderboard: '/leaderboard',
@@ -98,6 +108,7 @@ export const routes = {
   /* ======================
    * BUSINESS
    * ====================== */
+  // Indirizzo vecchio: rimanda a site.business
   business: {
     packages: '/business/packages',
   },

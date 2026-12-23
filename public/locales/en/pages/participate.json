@@ -1,0 +1,77 @@
+{
+  "_comment": "/src/pages/site/Participate.jsx and /src/components/site/CommunityForm.jsx (FE 2.1, formerly pages/join.json)",
+  "hero": {
+    "title": "Take part in HelpLab",
+    "lead": "Small actions in your area, measured and recognised.",
+    "events": "Find an event",
+    "challenges": "Open challenges"
+  },
+  "join": {
+    "title": "Taking part",
+    "events": {
+      "title": "Join an event near you",
+      "text": "Litter picks, swap parties, trips by bike or on foot. Every action is recorded and validated by someone with no stake in it.",
+      "go": "Events"
+    },
+    "challenges": {
+      "title": "Join a challenge",
+      "text": "Open challenges, also outside an event. You record what you do from your phone.",
+      "go": "Open challenges"
+    }
+  },
+  "propose": {
+    "title": "Got an idea for your neighbourhood?",
+    "text": "Tell us about it. We turn it into a challenge with measured impact, together.",
+    "form": "Propose your idea",
+    "create": "Already have a group? Create the event",
+    "note": "An event you create starts as a draft: the HelpLab team publishes it after checking it."
+  },
+  "judge": {
+    "title": "Become a judge or a trainer",
+    "judge": {
+      "title": "Judge",
+      "text": "You validate other people's actions, with clear rules and spot checks. We choose judges among people who take part and know the challenges."
+    },
+    "trainer": {
+      "title": "Trainer",
+      "text": "You bring your skills to HelpLab training: videos, the user manual and courses on request for organisations and companies."
+    },
+    "form": "Apply"
+  },
+  "signup": {
+    "title": "Join the community",
+    "items": [
+      "News about new challenges and events",
+      "An invitation to try new features before release",
+      "The newsletter, only if you choose it",
+      "Unsubscribe whenever you like"
+    ],
+    "account": "Want to take part right away?",
+    "accountLink": "Create your account"
+  },
+  "others": {
+    "label": "Not an individual?",
+    "organize": "You run events or activities",
+    "company": "You are a company"
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "interests": "What interests you",
+    "interest": {
+      "volontario": "Trying new features before release",
+      "proponer": "Proposing local projects",
+      "aspirante_giudice": "Becoming a judge",
+      "aspirante_formatore": "Becoming a trainer",
+      "aspirante_sponsor": "Sponsoring a project"
+    },
+    "newsletter": "Subscribe to the newsletter for updates",
+    "privacy": "We use these details only for the community. How we handle them is in the",
+    "privacyLink": "Privacy Policy",
+    "submit": "Join the community",
+    "sending": "Sending…",
+    "ok": "Thank you! We have added you to the community.",
+    "error": "Sending failed. Please try again later.",
+    "required": "Please enter your name and email."
+  }
+}

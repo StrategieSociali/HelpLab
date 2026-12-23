@@ -1,40 +1,51 @@
 // src/components/common/Header.jsx
 /**
- * Scopo: strutturare l'header del sito
+ * Scopo: l'intestazione del sito, con il menu pubblico e quello dell'utente.
  *
- * Attualmente supporta:
- * - Logo + language switch
- * - Menu utente non registrato
- * - Menu utente registrato
- * - Menu admin controllato (React state, non <details>)
- * - Tasto login/registrati/logout
+ * Struttura (FE 2.1, feat/struttura-sito, 23/12/2026; approccio misto deciso il
+ * 22/12 in docs/marketing/2026-12-22-struttura-sito-due-buste/confronto.md):
+ * - «Cosa vuoi fare ▾»: quattro colonne per verbo (Misurare, Sostenere,
+ *   Partecipare, Capire). Le voci portano alle pagine per ruolo.
+ * - «Come funziona»
+ * - «Eventi e sfide ▾»: le liste e come si partecipa
+ * - «Impatto misurato»: ultima voce, verso la pagina dei numeri
+ * - a destra: Accedi e Registrati, oppure «Il mio HelpLab ▾» con le voci del
+ *   ruolo, il menu admin e l'area giudice come prima
  *
- * AGGIORNAMENTO sprint events v1.1:
- * - Dropdown "Sfide" rinominato in "Partecipa"
- * - Aggiunta voce "Eventi" nel dropdown "Partecipa"
- * - Aggiunta voce "Gestione eventi" nel menu admin (desktop + mobile)
- * - Chiavi i18n nuove: nav.participate, nav.events
- *   (da aggiungere ai file di traduzione — vedi nota in fondo)
+ * Le voci stanno in siteMenu.js: il componente le disegna, non le elenca.
+ * Escono dal menu e passano nel piè di pagina: Percorsi formativi, Roadmap,
+ * Sponsor. Esce la Classifica globale (la pagina resta al suo indirizzo).
  *
- * AGGIORNAMENTO impact page:
- * - Aggiunta voce "Impatto" nella nav principale (standalone, tra Corsi e Community)
- * - Chiave i18n nuova: nav.impact → "Impatto" (IT) / "Impact" (EN)
- *
- * FIX RC 1.0.7 (invariati):
- * - Admin menu ora controllato da stato (si chiude al click)
- * - Rimossa classe btn-pill (uniformità globale → border-radius: 10px)
- * - Admin menu desktop si chiude al click su link
- * - Admin menu mobile si chiude quando si chiude il burger
+ * Comportamento dei sottomenu (invariato nella sostanza):
+ * - desktop: si aprono al passaggio del mouse e al clic, si chiudono cliccando
+ *   fuori o con Esc (B14: prima serviva un secondo clic sul pulsante)
+ * - mobile (< 900px): dentro il burger, si aprono e si chiudono al tocco
  */
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, startTransition } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { routes } from "@/routes";
 import { isAdmin } from "@/utils/roles";
 import LogoutButton from "@/components/common/LogoutButton";
 import { useTranslation } from "react-i18next";
-import { startTransition } from "react";
+import { NEEDS_MENU, EVENTS_MENU, USER_MENU } from "@/components/common/siteMenu";
+import "@/styles/sito.css";
+
+/* Voci del menu admin: un elenco solo per desktop e mobile (prima erano scritte
+   due volte, e le etichette si erano già separate). */
+const ADMIN_ITEMS = [
+  { to: routes.admin.proposals,        key: "proposals",       fallback: "Gestione proposte" },
+  { to: routes.admin.coverage,         label: "Copertura giudici" },
+  { to: routes.admin.audit,            label: "Audit qualità" },
+  { to: routes.admin.pointsCorrection, label: "Correzione punti" },
+  { to: routes.admin.events,           key: "events",          fallback: "Gestione eventi" },
+  { to: routes.admin.learningPaths,    key: "learningPaths",   fallback: "Gestione corsi" },
+  { to: routes.admin.sponsorships,     key: "sponsorships",    fallback: "Gestione sponsorizzazioni" },
+  { to: routes.admin.organizations,    key: "organizations",   fallback: "Gestione organizzazioni" },
+  { to: routes.admin.consents,         key: "consents",        fallback: "Consensi di una persona" },
+  { to: routes.admin.accountDeletion,  key: "accountDeletion", fallback: "Cancellazione di un account" },
+];
 
 export default function Header() {
   const { t, i18n } = useTranslation("components/common/header", {
@@ -42,61 +53,42 @@ export default function Header() {
   });
 
   const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  const isAdminUser = isAdmin(user?.role);
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // burger (mobile)
   const [isMobile, setIsMobile] = useState(false);
   const [ready, setReady] = useState(false);
+  // Sottomenu aperto: "needs" | "events" | "user" | "admin" | null. Uno solo alla volta.
+  const [openMenu, setOpenMenu] = useState(null);
 
-  // Sottomenu
-  const [partecipaOpen, setPartecipaOpen] = useState(false);
-  const [communityOpen, setCommunityOpen] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [adminDesktopOpen, setAdminDesktopOpen] = useState(false);
+  const headerRef = useRef(null);
 
-  const isAdminUser = isAdmin(user?.role);
-  const navigate = useNavigate();
-
-  const toggleMenu = () => {
-    setMenuOpen((prev) => {
-      if (prev) {
-        setPartecipaOpen(false);
-        setCommunityOpen(false);
-        setAdminOpen(false);
-      }
-      return !prev;
-    });
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMenuOpen(false);
   };
 
-  // Menu admin desktop: chiusura cliccando FUORI e con Esc (B14).
-  //
-  // Il pulsante ha sempre alternato correttamente lo stato; mancava ogni altra via
-  // d'uscita. Chi lo apriva e poi cliccava altrove non lo vedeva chiudersi, doveva
-  // tornare sul pulsante: due clic per chiudere, che è il difetto segnalato.
-  //
-  // `pointerdown` e non `click`: scatta prima, così il menu è già chiuso quando
-  // parte il clic sull'elemento sottostante. Il listener vive solo a menu aperto.
-  const adminMenuRef = useRef(null);
+  const toggle = (name) => setOpenMenu((prev) => (prev === name ? null : name));
 
+  // Chiusura cliccando fuori dall'intestazione e con Esc (B14). `pointerdown` e
+  // non `click`: il menu è già chiuso quando parte il clic sotto.
   useEffect(() => {
-    if (!adminDesktopOpen) return;
-
+    if (!openMenu) return undefined;
     const onPointerDown = (e) => {
-      // Dentro il menu (pulsante compreso) non si chiude qui: al pulsante pensa
-      // il suo onClick, che deve restare l'alternanza aperto/chiuso.
-      if (adminMenuRef.current?.contains(e.target)) return;
-      setAdminDesktopOpen(false);
+      if (headerRef.current?.contains(e.target)) return;
+      setOpenMenu(null);
     };
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setAdminDesktopOpen(false);
+      if (e.key === "Escape") setOpenMenu(null);
     };
-
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [adminDesktopOpen]);
+  }, [openMenu]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -104,10 +96,7 @@ export default function Header() {
       setIsMobile(mobile);
       if (!mobile) {
         setMenuOpen(false);
-        setPartecipaOpen(false);
-        setCommunityOpen(false);
-        setAdminOpen(false);
-        setAdminDesktopOpen(false);
+        setOpenMenu(null);
       }
       setReady(true);
     };
@@ -118,12 +107,72 @@ export default function Header() {
 
   if (!ready) return null;
 
+  // Su desktop il passaggio del mouse apre e chiude; su mobile solo il tocco.
+  const hoverProps = (name) =>
+    isMobile
+      ? {}
+      : {
+          onMouseEnter: () => setOpenMenu(name),
+          onMouseLeave: () => setOpenMenu((prev) => (prev === name ? null : prev)),
+        };
+
+  const userItems = USER_MENU.filter((it) => !it.roles || it.roles.includes(user?.role));
+
+  const goLogin = (e) => {
+    e.preventDefault();
+    closeAll();
+    startTransition(() => { navigate(routes.auth.login); });
+  };
+
+  /* Una voce con etichetta e riga di spiegazione. Le voci «in arrivo» senza
+     indirizzo restano testo. */
+  const MenuItem = ({ item }) => {
+    const label = t(`nav.items.${item.key}.label`);
+    const hint = t(`nav.items.${item.key}.hint`);
+    const body = (
+      <>
+        <span className="sito-menu__label">{label}</span>
+        <span className="sito-menu__hint">
+          {hint}
+          {item.soon && <span className="sito-menu__soon"> · {t("nav.soon")}</span>}
+        </span>
+      </>
+    );
+    if (!item.to) return <span className="sito-menu__item sito-menu__item--off">{body}</span>;
+    return (
+      <Link to={item.to} className="sito-menu__item" onClick={closeAll}>
+        {body}
+      </Link>
+    );
+  };
+
+  const AdminList = () => (
+    <div className="admin-menu__list">
+      {ADMIN_ITEMS.map((it) => (
+        <NavLink key={it.to} to={it.to} className="btn btn-ghost" onClick={closeAll}>
+          {it.key ? t(`auth.admin.${it.key}`, it.fallback) : it.label}
+        </NavLink>
+      ))}
+    </div>
+  );
+
+  const UserList = ({ className }) => (
+    <div className={className}>
+      {userItems.map((it) => (
+        <NavLink key={it.key} to={it.to} className="btn btn-ghost" onClick={closeAll}>
+          {t(`user.${it.key}`)}
+        </NavLink>
+      ))}
+      <LogoutButton onAfterLogout={closeAll} />
+    </div>
+  );
+
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="container header-row">
 
-        {/* ── Brand + Language Switch ──────────────────────────────────── */}
-        <Link to={routes.home} className="brand-link">
+        {/* ── Marchio e lingua ──────────────────────────────────────────── */}
+        <Link to={routes.home} className="brand-link" onClick={closeAll}>
           <strong>{t("brand.title")}</strong>
           <span className="muted small">{t("brand.subtitle")}</span>
           <span className="muted small language-switch">
@@ -146,11 +195,11 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* ── Burger (mobile only) ─────────────────────────────────────── */}
+        {/* ── Burger (solo mobile) ─────────────────────────────────────── */}
         <button
           className={`burger ${menuOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
+          onClick={() => { setMenuOpen((p) => !p); setOpenMenu(null); }}
+          aria-label={menuOpen ? t("auth.actions.closeMenu") : t("auth.actions.openMenu")}
           aria-expanded={menuOpen}
         >
           <span></span>
@@ -158,303 +207,92 @@ export default function Header() {
           <span></span>
         </button>
 
-        {/* ── Nav principale ───────────────────────────────────────────── */}
-        <nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Primary">
+        {/* ── Menu principale ──────────────────────────────────────────── */}
+        <nav className={`main-nav sito-nav ${menuOpen ? "open" : ""}`} aria-label="Primary">
 
-          {/* ── Partecipa dropdown (ex Sfide) ────────────────────────── */}
-          <div
-            className={`sfide-menu ${partecipaOpen ? "open" : ""}`}
-            onMouseEnter={() => { if (!isMobile) setPartecipaOpen(true); }}
-            onMouseLeave={() => { if (!isMobile) setPartecipaOpen(false); }}
-          >
-            <span
-              className="nav-link"
-              onClick={() => { if (isMobile) setPartecipaOpen((prev) => !prev); }}
+          {/* Cosa vuoi fare: quattro colonne per verbo */}
+          <div className={`sfide-menu sito-menu sito-menu--mega ${openMenu === "needs" ? "open" : ""}`} {...hoverProps("needs")}>
+            <button
+              type="button"
+              className="nav-link sito-menu__trigger"
+              aria-expanded={openMenu === "needs"}
+              aria-haspopup="true"
+              onClick={() => toggle("needs")}
             >
-              {t("nav.participate", "Partecipa")} ▾
-            </span>
-            <div className="sfide-menu__list">
-
-              {/* Eventi */}
-              <NavLink
-                to={routes.events.list}
-                className="btn"
-                onClick={() => { setMenuOpen(false); setPartecipaOpen(false); }}
-              >
-                {t("nav.events", "Eventi")}
-              </NavLink>
-
-              {/* Tutte le sfide */}
-              <NavLink
-                to={routes.dashboard.challenges}
-                className="btn"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMenuOpen(false);
-                  setPartecipaOpen(false);
-                  startTransition(() => { navigate(routes.dashboard.challenges); });
-                }}
-              >
-                {t("nav.allChallenges")}
-              </NavLink>
-
-              {/* Classifica */}
-              <NavLink
-                to={routes.leaderboard}
-                className="btn"
-                onClick={() => { setMenuOpen(false); setPartecipaOpen(false); }}
-              >
-                {t("nav.leaderboard")}
-              </NavLink>
-
-              {/* I miei eventi + Crea evento — solo se autenticato */}
-              {isAuthenticated && (
-                <>
-                  <NavLink
-                    to={routes.events.mine}
-                    className="btn"
-                    onClick={() => { setMenuOpen(false); setPartecipaOpen(false); }}
-                  >
-                    {t("nav.myEvents", "I miei eventi")}
-                  </NavLink>
-                  <NavLink
-                    to={routes.events.create}
-                    className="btn"
-                    onClick={() => { setMenuOpen(false); setPartecipaOpen(false); }}
-                  >
-                    {t("nav.createEvent", "Crea evento")}
-                  </NavLink>
-                </>
-              )}
-
+              {t("nav.needs")} {openMenu === "needs" ? "▴" : "▾"}
+            </button>
+            <div className="sfide-menu__list sito-mega">
+              {NEEDS_MENU.map((col) => (
+                <div className="sito-mega__col" key={col.key}>
+                  <p className="sito-mega__title">{t(`nav.columns.${col.key}`)}</p>
+                  {col.items.map((item) => <MenuItem key={item.key} item={item} />)}
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Learning Paths */}
-          <NavLink
-            to={routes.dashboard.learningPaths}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t("nav.learningPaths")}
+          <NavLink to={routes.site.howItWorks} className="nav-link" onClick={closeAll}>
+            {t("nav.howItWorks")}
           </NavLink>
 
-          {/* ── IMPATTO — voce standalone, pubblica ──────────────────── */}
-          {/* Pagina narrativa pubblica: funnel verso adozione alberi.
-              Visibile a tutti, autenticati e non. Posizionata tra Corsi
-              e Community per massima visibilità senza rompere il flusso. */}
-          <NavLink
-            to={routes.impact.page}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t("nav.impact", "Impatto")}
-          </NavLink>
-
-          {/* Community dropdown */}
-          <div
-            className={`sfide-menu ${communityOpen ? "open" : ""}`}
-            onMouseEnter={() => { if (!isMobile) setCommunityOpen(true); }}
-            onMouseLeave={() => { if (!isMobile) setCommunityOpen(false); }}
-          >
-            <span
-              className="nav-link"
-              onClick={() => { if (isMobile) setCommunityOpen((prev) => !prev); }}
+          {/* Eventi e sfide */}
+          <div className={`sfide-menu sito-menu ${openMenu === "events" ? "open" : ""}`} {...hoverProps("events")}>
+            <button
+              type="button"
+              className="nav-link sito-menu__trigger"
+              aria-expanded={openMenu === "events"}
+              aria-haspopup="true"
+              onClick={() => toggle("events")}
             >
-              {t("nav.community")} ▾
-            </span>
+              {t("nav.eventsChallenges")} {openMenu === "events" ? "▴" : "▾"}
+            </button>
             <div className="sfide-menu__list">
-              <NavLink
-                to={routes.joinHelpLab}
-                className="btn"
-                onClick={() => { setMenuOpen(false); setCommunityOpen(false); }}
-              >
-                {t("nav.join")}
-              </NavLink>
-              <NavLink
-                to={routes.info}
-                className="btn"
-                onClick={() => { setMenuOpen(false); setCommunityOpen(false); }}
-              >
-                {t("nav.info")}
-              </NavLink>
-              <NavLink
-                to={routes.community.sponsors}
-                className="btn"
-                onClick={() => { setMenuOpen(false); setCommunityOpen(false); }}
-              >
-                {t("nav.sponsors")}
-              </NavLink>
+              {EVENTS_MENU.map((it) => (
+                <NavLink key={it.key} to={it.to} className="btn" onClick={closeAll}>
+                  {t(`nav.events.${it.key}`)}
+                </NavLink>
+              ))}
             </div>
           </div>
 
-          {/* Business */}
-          <NavLink
-            to={routes.business.packages}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t("nav.business")}
-          </NavLink>
-
-          {/* Roadmap */}
-          <NavLink
-            to={routes.roadmap}
-            className="nav-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t("nav.roadmap")}
-          </NavLink>
-
-          {/* Menu giudice (solo se ruolo judge) */}
+          {/* Area giudice (solo ruolo judge), come prima */}
           {user?.role === "judge" && (
             <>
-              <NavLink
-                to="/judge"
-                className="nav-link"
-                onClick={() => setMenuOpen(false)}
-              >
+              <NavLink to={routes.judge.dashboard} className="nav-link" onClick={closeAll}>
                 {t("nav.judge")}
               </NavLink>
-              <NavLink
-                to={routes.judge.marketplace}
-                className="nav-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                Marketplace
+              <NavLink to={routes.judge.marketplace} className="nav-link" onClick={closeAll}>
+                {t("nav.marketplace")}
               </NavLink>
             </>
           )}
 
-          {/* ── Auth actions MOBILE ──────────────────────────────────── */}
+          {/* Impatto misurato: ultima voce a destra (decisione del 22/12) */}
+          <NavLink to={routes.impact.page} className="nav-link sito-nav__impact" onClick={closeAll}>
+            {t("nav.impact")}
+          </NavLink>
+
+          {/* ── Azioni dell'account, MOBILE (dentro il burger) ───────────── */}
           <div className="nav-auth-actions">
             {isAuthenticated ? (
               <>
                 {isAdminUser && (
                   <div className="admin-menu">
-                    <button
-                      className="btn btn-ghost"
-                      onClick={() => setAdminOpen((prev) => !prev)}
-                    >
-                      {t("auth.admin.label")} {adminOpen ? "▴" : "▾"}
+                    <button className="btn btn-ghost" onClick={() => toggle("admin")}>
+                      {t("auth.admin.label")} {openMenu === "admin" ? "▴" : "▾"}
                     </button>
-                    {adminOpen && (
-                      <div className="admin-menu__list">
-                        <NavLink
-                          to={routes.admin.proposals}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.proposals")}
-                        </NavLink>
-                        <NavLink
-                          to={routes.admin.coverage}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          Copertura giudici
-                        </NavLink>
-                        <NavLink
-                          to={routes.admin.audit}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          Audit qualità
-                        </NavLink>
-                        {/* Correzione punti (PM-4, 2/10/2026): l'override in due clic */}
-                        <NavLink
-                          to={routes.admin.pointsCorrection}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          Correzione punti
-                        </NavLink>
-                        {/* Gestione eventi */}
-                        <NavLink
-                          to={routes.admin.events}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("nav.title.adminEvents", "Gestione eventi")}
-                        </NavLink>
-                        {/* Gestione corsi */}
-                        <NavLink
-                          to={routes.admin.learningPaths}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.learningPaths", "Gestione corsi")}
-                        </NavLink>
-                        {/* Gestione sponsorizzazioni */}
-                        <NavLink
-                          to={routes.admin.sponsorships}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.sponsorships", "Gestione sponsorizzazioni")}
-                        </NavLink>
-                        {/* Gestione enti (8a) */}
-                        <NavLink
-                          to={routes.admin.organizations}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.organizations", "Gestione organizzazioni")}
-                        </NavLink>
-                        {/* Consensi di una persona (8a, passo 5) */}
-                        <NavLink
-                          to={routes.admin.consents}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.consents", "Consensi di una persona")}
-                        </NavLink>
-                        {/* Cancellazione di un account (8a, passo 10) */}
-                        <NavLink
-                          to={routes.admin.accountDeletion}
-                          className="btn btn-ghost"
-                          onClick={() => { setMenuOpen(false); setAdminOpen(false); }}
-                        >
-                          {t("auth.admin.accountDeletion", "Cancellazione di un account")}
-                        </NavLink>
-                      </div>
-                    )}
+                    {openMenu === "admin" && <AdminList />}
                   </div>
                 )}
-                <NavLink
-                  to={routes.dashboard.challengeCreate}
-                  className="btn btn-ghost"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t("auth.actions.createChallenge")}
-                </NavLink>
-                <NavLink
-                  to={routes.dashboard.userProfile}
-                  className="btn btn-ghost"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {t("auth.actions.profile")}
-                </NavLink>
-                <LogoutButton onAfterLogout={() => setMenuOpen(false)} />
+                <p className="sito-mega__title">{t("user.label")}</p>
+                <UserList className="sito-user-mobile" />
               </>
             ) : (
               <>
-                <NavLink
-                  to={routes.auth.login}
-                  className="btn btn-ghost"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMenuOpen(false);
-                    startTransition(() => { navigate(routes.auth.login); });
-                  }}
-                >
+                <NavLink to={routes.auth.login} className="btn btn-ghost" onClick={goLogin}>
                   {t("auth.actions.login")}
                 </NavLink>
-                <NavLink
-                  to={routes.auth.register}
-                  className="btn btn-outline"
-                  onClick={() => setMenuOpen(false)}
-                >
+                <NavLink to={routes.auth.register} className="btn btn-outline" onClick={closeAll}>
                   {t("auth.actions.register")}
                 </NavLink>
               </>
@@ -462,121 +300,38 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* ── Auth actions DESKTOP ─────────────────────────────────────── */}
+        {/* ── Azioni dell'account, DESKTOP ──────────────────────────────── */}
         <div className="nav-auth-actions desktop-only">
           {isAuthenticated ? (
             <>
               {isAdminUser && (
-                <div className="admin-menu" ref={adminMenuRef}>
+                <div className="admin-menu">
                   <button
                     className="btn btn-ghost"
-                    onClick={() => setAdminDesktopOpen((prev) => !prev)}
-                    aria-expanded={adminDesktopOpen}
+                    onClick={() => toggle("admin")}
+                    aria-expanded={openMenu === "admin"}
                     aria-haspopup="true"
                   >
-                    {t("auth.admin.label")} {adminDesktopOpen ? "▴" : "▾"}
+                    {t("auth.admin.label")} {openMenu === "admin" ? "▴" : "▾"}
                   </button>
-                  {adminDesktopOpen && (
-                    <div className="admin-menu__list">
-                      <NavLink
-                        to={routes.admin.proposals}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.proposals")}
-                      </NavLink>
-                      <NavLink
-                        to={routes.admin.coverage}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        Copertura giudici
-                      </NavLink>
-                      <NavLink
-                        to={routes.admin.audit}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        Audit qualità
-                      </NavLink>
-                      {/* Correzione punti (PM-4, 2/10/2026): l'override in due clic */}
-                      <NavLink
-                        to={routes.admin.pointsCorrection}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        Correzione punti
-                      </NavLink>
-                      {/* Gestione eventi */}
-                      <NavLink
-                        to={routes.admin.events}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.events", "Gestione eventi")}
-                      </NavLink>
-                      {/* Gestione corsi */}
-                      <NavLink
-                        to={routes.admin.learningPaths}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.learningPaths", "Gestione corsi")}
-                      </NavLink>
-                      {/* Gestione sponsorizzazioni */}
-                      <NavLink
-                        to={routes.admin.sponsorships}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.sponsorships", "Gestione sponsorizzazioni")}
-                      </NavLink>
-                      {/* Gestione enti (8a) */}
-                      <NavLink
-                        to={routes.admin.organizations}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.organizations", "Gestione organizzazioni")}
-                      </NavLink>
-                      {/* Consensi di una persona (8a, passo 5) */}
-                      <NavLink
-                        to={routes.admin.consents}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.consents", "Consensi di una persona")}
-                      </NavLink>
-                      {/* Cancellazione di un account (8a, passo 10) */}
-                      <NavLink
-                        to={routes.admin.accountDeletion}
-                        className="btn btn-ghost"
-                        onClick={() => setAdminDesktopOpen(false)}
-                      >
-                        {t("auth.admin.accountDeletion", "Cancellazione di un account")}
-                      </NavLink>
-                    </div>
-                  )}
+                  {openMenu === "admin" && <AdminList />}
                 </div>
               )}
-              <NavLink to={routes.dashboard.challengeCreate} className="btn btn-ghost">
-                {t("auth.actions.createChallenge")}
-              </NavLink>
-              <NavLink to={routes.dashboard.userProfile} className="btn btn-ghost">
-                {t("auth.actions.profile")}
-              </NavLink>
-              <LogoutButton />
+              <div className="admin-menu">
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => toggle("user")}
+                  aria-expanded={openMenu === "user"}
+                  aria-haspopup="true"
+                >
+                  {t("user.label")} {openMenu === "user" ? "▴" : "▾"}
+                </button>
+                {openMenu === "user" && <UserList className="admin-menu__list" />}
+              </div>
             </>
           ) : (
             <>
-              <NavLink
-                to={routes.auth.login}
-                className="btn btn-ghost"
-                onClick={(e) => {
-                  e.preventDefault();
-                  startTransition(() => { navigate(routes.auth.login); });
-                }}
-              >
+              <NavLink to={routes.auth.login} className="btn btn-ghost" onClick={goLogin}>
                 {t("auth.actions.login")}
               </NavLink>
               <NavLink to={routes.auth.register} className="btn btn-outline">
@@ -590,26 +345,3 @@ export default function Header() {
     </header>
   );
 }
-
-/*
- * ── NOTE PER L'AGENTE TRADUZIONI ─────────────────────────────────────────────
- *
- * Chiavi NUOVE da aggiungere al namespace "components/common/header":
- *
- *   nav.impact             → "Impatto"          (IT) / "Impact"         (EN)
- *
- * Chiavi già presenti (invariate):
- *   nav.participate        → "Partecipa"         (IT) / "Get involved"   (EN)
- *   nav.events             → "Eventi"            (IT) / "Events"         (EN)
- *   nav.title.adminEvents  → "Gestione eventi"   (IT) / "Manage events"  (EN)
- *   auth.admin.events      → "Gestione eventi"   (IT) / "Manage events"  (EN)
- *   auth.admin.learningPaths  → "Gestione corsi"            (IT) / "Manage courses"       (EN)
- *   auth.admin.sponsorships   → "Gestione sponsorizzazioni" (IT) / "Manage sponsorships"  (EN)
- *   auth.admin.organizations  → "Gestione enti"             (IT) / "Manage organizations" (EN)
- *   auth.admin.consents       → "Consensi di una persona"   (IT) / "A person's consents" (EN)
- *   auth.admin.accountDeletion → "Cancellazione di un account" (IT) / "Account deletion" (EN)
- *
- * Le chiavi con fallback hardcodato (secondo parametro di t()) funzionano
- * già senza aggiornare i file di traduzione — l'aggiornamento è comunque
- * necessario per coerenza e per la versione EN.
- * ─────────────────────────────────────────────────────────────────────────── */

@@ -1,0 +1,27 @@
+{
+  "_comment": "/src/components/site/ContactForm.jsx (FE 2.1)",
+  "title": "Prenota una consulenza gratuita",
+  "lead": "Raccontaci in due righe cosa ti serve. Ti ricontattiamo per fissare la consulenza.",
+  "fields": {
+    "name": "Nome",
+    "email": "Email",
+    "target": "Chi sei",
+    "message": "Cosa ti serve",
+    "messagePlaceholder": "Per esempio: un evento a maggio, vorremmo misurare rifiuti raccolti e spostamenti."
+  },
+  "targets": {
+    "choose": "Scegli",
+    "associazione": "Associazione, cooperativa sociale o altra organizzazione no profit",
+    "impresa": "Azienda o PMI",
+    "pa": "Pubblica amministrazione",
+    "singolo": "Singolo",
+    "altro": "Altro"
+  },
+  "privacy": "Usiamo questi dati solo per risponderti. Come li trattiamo è nella",
+  "privacyLink": "Privacy Policy",
+  "submit": "Prenota la consulenza gratuita",
+  "sending": "Invio in corso…",
+  "ok": "Grazie, abbiamo ricevuto la tua richiesta. Ti scriviamo per fissare la consulenza.",
+  "error": "Invio non riuscito. Riprova tra poco.",
+  "required": "Scrivi nome ed email."
+}

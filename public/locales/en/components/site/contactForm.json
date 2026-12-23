@@ -1,0 +1,27 @@
+{
+  "_comment": "/src/components/site/ContactForm.jsx (FE 2.1)",
+  "title": "Book a free consultation",
+  "lead": "Tell us in a couple of lines what you need. We will get back to you to set up the consultation.",
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "target": "Who you are",
+    "message": "What you need",
+    "messagePlaceholder": "For example: an event in May, we would like to measure waste collected and travel."
+  },
+  "targets": {
+    "choose": "Choose",
+    "associazione": "Association, social cooperative or other non-profit organisation",
+    "impresa": "Company or SME",
+    "pa": "Public administration",
+    "singolo": "Individual",
+    "altro": "Other"
+  },
+  "privacy": "We use these details only to reply to you. How we handle them is in the",
+  "privacyLink": "Privacy Policy",
+  "submit": "Book the free consultation",
+  "sending": "Sending…",
+  "ok": "Thank you, we have received your request. We will write to you to set up the consultation.",
+  "error": "Sending failed. Please try again shortly.",
+  "required": "Please enter your name and email."
+}

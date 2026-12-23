@@ -1,0 +1,107 @@
+{
+  "_comment": "/src/pages/site/Business.jsx · pagina per ruolo, da /business/packages (FE 2.1). Tolte, da verificare prima di ripubblicarle: deducibilità delle donazioni, volontariato aziendale strutturato, consulenza strategica ESG (domanda aperta 3 del 22/12).",
+  "hero": {
+    "crumb": "Dimostrare cosa fa la tua impresa",
+    "title": "Dimostra cosa fa la tua impresa per il territorio",
+    "lead": "La banca, i clienti e la filiera ti chiedono come sei messo. Con HelpLab il tuo contributo diventa un dato verificato, non una dichiarazione.",
+    "secondary": {
+      "label": "Sponsorizza una sfida",
+      "to": "community.sponsorGuide"
+    }
+  },
+  "today": {
+    "items": [
+      {
+        "title": "Sponsorizzi una sfida",
+        "text": "Scegli le sfide da sostenere, anche dentro un evento. Il tuo marchio compare sulle iniziative che sostieni.",
+        "link": {
+          "label": "Come si sponsorizza →",
+          "to": "community.sponsorGuide"
+        }
+      },
+      {
+        "title": "Sponsorizzi un intero evento",
+        "text": "Con il consenso dell'organizzazione che lo promuove."
+      },
+      {
+        "title": "Report e attestato d'impatto",
+        "text": "CO₂ evitata ed emessa, rifiuti raccolti, riuso, ore di volontariato. Azioni convalidate da chi non è parte in causa, con le fonti dei coefficienti."
+      },
+      {
+        "title": "Formazione su richiesta",
+        "text": "Corsi, webinar e workshop per i tuoi team."
+      },
+      {
+        "title": "Codice aperto",
+        "text": "Il codice del sito è pubblico e non ci sono costi di licenza."
+      }
+    ]
+  },
+  "steps": {
+    "title": "Dall'investimento al dato",
+    "items": [
+      {
+        "title": "Individua l'impatto",
+        "text": "Scegli una sfida già attiva o progetta con noi un intervento su misura."
+      },
+      {
+        "title": "Attiva la partecipazione",
+        "text": "Metti a disposizione le risorse. HelpLab le collega a chi agisce sul territorio."
+      },
+      {
+        "title": "Ricevi un dato verificabile",
+        "text": "Segui l'avanzamento mentre accade. A fine percorso hai valori ricostruibili, con le fonti dichiarate."
+      }
+    ],
+    "note": "Un documento che si usa: dice cosa è stato fatto, chi lo ha verificato e cosa non è stato misurato."
+  },
+  "sections": [
+    {
+      "id": "dipendenti",
+      "tag": "soon",
+      "title": "Far partecipare i tuoi dipendenti",
+      "lead": "Sfide riservate alla tua organizzazione, aperte solo ai tuoi dipendenti. È nella direzione del prodotto e non c'è ancora. Oggi i tuoi dipendenti possono partecipare alle sfide aperte. Scrivici: ti diciamo a che punto siamo.",
+      "links": [
+        {
+          "label": "Scrivici",
+          "to": "/imprese?chi=impresa#consulenza"
+        },
+        {
+          "label": "Le sfide aperte",
+          "to": "dashboard.challenges"
+        }
+      ]
+    },
+    {
+      "id": "sostenere",
+      "title": "Chi sostiene già",
+      "lead": "Gli sponsor di oggi e le sfide che hanno sostenuto.",
+      "links": [
+        {
+          "label": "Gli sponsor",
+          "to": "community.sponsors"
+        },
+        {
+          "label": "Le sfide aperte",
+          "to": "dashboard.challenges"
+        }
+      ]
+    }
+  ],
+  "soon": {
+    "items": [
+      {
+        "title": "Report sugli standard ESRS e VSME",
+        "text": "I dati del report mappati sugli standard europei."
+      },
+      {
+        "title": "Calcolo SROI completo",
+        "text": "Il ritorno sociale dell'investimento, oltre al valore delle ore di volontariato."
+      },
+      {
+        "title": "Il tuo marchio e le API",
+        "text": "La piattaforma con i tuoi colori e il collegamento ai tuoi gestionali."
+      }
+    ]
+  }
+}

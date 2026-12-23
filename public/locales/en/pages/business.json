@@ -1,0 +1,107 @@
+{
+  "_comment": "/src/pages/site/Business.jsx · role page, from /business/packages (FE 2.1)",
+  "hero": {
+    "crumb": "Show what your company does",
+    "title": "Show what your company does for its area",
+    "lead": "Your bank, customers and supply chain ask how you are doing. With HelpLab your contribution becomes verified data, not a statement.",
+    "secondary": {
+      "label": "Sponsor a challenge",
+      "to": "community.sponsorGuide"
+    }
+  },
+  "today": {
+    "items": [
+      {
+        "title": "You sponsor a challenge",
+        "text": "Choose the challenges to support, also within an event. Your brand appears on the initiatives you support.",
+        "link": {
+          "label": "How sponsoring works →",
+          "to": "community.sponsorGuide"
+        }
+      },
+      {
+        "title": "You sponsor a whole event",
+        "text": "With the consent of the organisation that runs it."
+      },
+      {
+        "title": "Impact report and certificate",
+        "text": "CO₂ avoided and emitted, waste collected, reuse, volunteer hours. Actions validated by people with no stake, with the sources of the coefficients."
+      },
+      {
+        "title": "Training on request",
+        "text": "Courses, webinars and workshops for your teams."
+      },
+      {
+        "title": "Open code",
+        "text": "The website code is public and there are no licence fees."
+      }
+    ]
+  },
+  "steps": {
+    "title": "From investment to data",
+    "items": [
+      {
+        "title": "Identify the impact",
+        "text": "Choose an active challenge or design a tailored intervention with us."
+      },
+      {
+        "title": "Activate participation",
+        "text": "Provide the resources. HelpLab connects them to the people acting locally."
+      },
+      {
+        "title": "Receive verifiable data",
+        "text": "Follow progress as it happens. At the end you have reconstructable values, with declared sources."
+      }
+    ],
+    "note": "A document you actually use: it says what was done, who verified it and what was not measured."
+  },
+  "sections": [
+    {
+      "id": "dipendenti",
+      "tag": "soon",
+      "title": "Involve your employees",
+      "lead": "Challenges reserved for your organisation, open only to your employees. It is where the product is heading and it is not available yet. Today your employees can join the open challenges. Write to us: we will tell you where we are.",
+      "links": [
+        {
+          "label": "Write to us",
+          "to": "/imprese?chi=impresa#consulenza"
+        },
+        {
+          "label": "Open challenges",
+          "to": "dashboard.challenges"
+        }
+      ]
+    },
+    {
+      "id": "sostenere",
+      "title": "Who already supports",
+      "lead": "Today's sponsors and the challenges they have supported.",
+      "links": [
+        {
+          "label": "Sponsors",
+          "to": "community.sponsors"
+        },
+        {
+          "label": "Open challenges",
+          "to": "dashboard.challenges"
+        }
+      ]
+    }
+  ],
+  "soon": {
+    "items": [
+      {
+        "title": "Reports on the ESRS and VSME standards",
+        "text": "Report data mapped onto the European standards."
+      },
+      {
+        "title": "Full SROI calculation",
+        "text": "The social return on investment, beyond the value of volunteer hours."
+      },
+      {
+        "title": "Your brand and APIs",
+        "text": "The platform in your colours and connected to your management software."
+      }
+    ]
+  }
+}

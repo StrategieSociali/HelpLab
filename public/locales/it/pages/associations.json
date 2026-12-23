@@ -1,0 +1,59 @@
+{
+  "_comment": "/src/pages/site/Associations.jsx · pagina per ruolo, testi provvisori dal mockup del 22/12/2026 (FE 2.1)",
+  "hero": {
+    "crumb": "Misurare un evento",
+    "title": "Dimostra il lavoro che fai, senza ricostruirlo a fine anno",
+    "lead": "Per associazioni, cooperative sociali ed enti del terzo settore che organizzano eventi e attività e devono rendere conto a sponsor, finanziatori, Comune o banca."
+  },
+  "today": {
+    "items": [
+      {
+        "title": "Le azioni registrate",
+        "text": "Chi partecipa registra quello che fa, durante l'evento."
+      },
+      {
+        "title": "La convalida di terzi",
+        "text": "Giudici che non sono parte in causa confermano le azioni."
+      },
+      {
+        "title": "I calcoli con le fonti",
+        "text": "Rifiuti, riuso, mobilità e valore sociale, con il metodo dichiarato."
+      },
+      {
+        "title": "Il report dell'evento",
+        "text": "Da mostrare a chi ti sostiene o ti finanzia."
+      },
+      {
+        "title": "Lo spazio della tua organizzazione",
+        "text": "Membri, report, contatti e sponsor propri.",
+        "link": {
+          "label": "Registra la tua organizzazione →",
+          "to": "organizations.request"
+        }
+      }
+    ],
+    "note": {
+      "text": "Se quello che vuoi misurare non c'è ancora, si costruisce insieme.",
+      "link": {
+        "label": "Come si fa →",
+        "to": "/come-funziona#su-misura"
+      }
+    }
+  },
+  "steps": {
+    "items": [
+      "Crei l'evento e scegli cosa misurare",
+      "Porti il link dell'evento ai partecipanti, anche con un QR stampato",
+      "I partecipanti agiscono, i giudici convalidano",
+      "Stampi il report o lo salvi in PDF"
+    ]
+  },
+  "soon": {
+    "items": [
+      {
+        "title": "Il modulo per le cooperative sociali",
+        "text": "È nella direzione del prodotto. Si riempie quando la funzione arriva."
+      }
+    ]
+  }
+}

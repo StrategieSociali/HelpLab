@@ -1,184 +1,77 @@
 {
-  "_comment": "/src/pages/HomeStatic.jsx",
+  "_comment": "/src/pages/HomepageStatic.jsx · landing della struttura approvata il 22/12/2026 (FE 2.1). Testi provvisori dal mockup, da riscrivere con Ester.",
   "hero": {
-    "title": "L’infrastruttura per la partecipazione che genera valore.",
-    "subtitle": "HelpLab connette cittadini, imprese e istituzioni per trasformare l'impegno civico in dati misurabili e risorse reali per il territorio. Diamo forma alla partecipazione occasionale.",
-    "cta": {
-      "launch": "Usa HelpLab nel tuo progetto",
-      "join": "Partecipa a una sfida",
-      "launchTitle": "Per amministrazioni, associazioni e imprese che organizzano attività sul territorio",
-      "joinTitle": "Trova le sfide aperte vicino a te"
+    "title": "Rendi dimostrabile quello che fai per il territorio",
+    "lead": "Azioni registrate, verificate da terzi, numeri con le fonti dichiarate."
+  },
+  "tags": {
+    "today": "Oggi",
+    "soon": "In arrivo"
+  },
+  "doors": {
+    "title": "Cosa vuoi fare?",
+    "lead": "Scegli il tuo bisogno. Sotto ogni porta trovi per chi è pensata.",
+    "items": {
+      "event": {
+        "title": "Misurare e raccontare un evento",
+        "text": "Dimostra il lavoro che fai, senza ricostruirlo a fine anno.",
+        "for": "Per associazioni, cooperative sociali e altre organizzazioni no profit"
+      },
+      "company": {
+        "title": "Dimostrare cosa fa la tua impresa",
+        "text": "Dati verificati da portare a banca, clienti e filiera, senza vanti non provati.",
+        "for": "Per aziende e PMI"
+      },
+      "support": {
+        "title": "Sostenere un progetto del territorio",
+        "text": "Sponsorizza una sfida e ricevi report e attestato dell'impatto.",
+        "for": "Per aziende e sostenitori"
+      },
+      "employees": {
+        "title": "Far partecipare i tuoi dipendenti",
+        "text": "Sfide riservate alla tua organizzazione. È nella direzione del prodotto: oggi ti spieghiamo a che punto siamo.",
+        "for": "Per aziende e altre organizzazioni"
+      },
+      "pa": {
+        "title": "Rendicontare un percorso partecipativo",
+        "text": "La prova di cosa è successo davvero, con dati che restano all'amministrazione.",
+        "for": "Per le pubbliche amministrazioni"
+      }
+    },
+    "other": {
+      "title": "Non trovi il tuo caso?",
+      "text": "Banche, fondazioni, scuole o altro: raccontaci cosa ti serve.",
+      "go": "Scrivici"
     }
   },
-  "businessBenefits": {
-    "title": "Un ecosistema, tre protagonisti, un unico impatto",
-    "items": [
-      {
-        "title": "Per i Cittadini",
-        "highlight": "Quello che hai fatto viene riconosciuto",
-        "tagline": "Una traccia che puoi mostrare",
-        "text": "Il tuo impegno non finisce con la giornata. Ogni azione resta registrata, la convalida qualcuno che non sei tu, e diventa un risultato che puoi mostrare a chi organizza e a chi lo sostiene."
-      },
-      {
-        "title": "Per le Imprese",
-        "highlight": "Dati che reggono una domanda",
-        "tagline": "Quando te li chiedono, li hai già",
-        "text": "L'obbligo di rendicontare è stato ridotto, la richiesta no: oggi sono la banca, i clienti e la filiera a chiederti come sei messo. Con HelpLab il tuo contributo al territorio diventa un dato provato, non una dichiarazione."
-      },
-      {
-        "title": "Per la Pubblica Amministrazione",
-        "highlight": "Dati verificati",
-        "tagline": "Governance basata su evidenze",
-        "text": "Attiva nuove risorse private e dai all'energia civile una forma documentata. Governa il territorio con dati verificati."
-      }
-    ]
+  "strip": {
+    "label": "Da singolo:",
+    "event": "Partecipa a un evento vicino a te",
+    "idea": "Hai un'idea per il tuo quartiere?",
+    "learn": "Vuoi capirne di più?"
   },
-  "organizers": {
-    "title": "Hai un percorso partecipativo o un evento da realizzare?",
-    "subtitle": "Se hai un progetto finanziato, una scadenza e una rendicontazione da consegnare, HelpLab documenta quello che le persone fanno davvero e ti lascia i dati quando il percorso è finito.",
-    "items": [
-      {
-        "title": "Prova di quello che è successo",
-        "text": "Ogni azione viene registrata con luogo, ora e prova fotografica. Chi ha finanziato il progetto legge cosa è stato fatto, non un resoconto di intenzioni."
-      },
-      {
-        "title": "Verifica di chi non è parte in causa",
-        "text": "I contributi vengono validati da verificatori indipendenti dall'organizzazione, con controlli a campione anche su quelli approvati in automatico."
-      },
-      {
-        "title": "I dati restano a chi promuove il percorso",
-        "text": "A fine progetto restano all'amministrazione o all'associazione che lo ha promosso: riutilizzabili per la programmazione, per la comunicazione e per il bando successivo."
-      }
-    ],
-    "custom": {
-      "title": "Se quello che vuoi misurare non c'è ancora, si costruisce",
-      "text": "Oggi la piattaforma misura mobilità, rifiuti raccolti, riuso e il valore sociale delle ore di volontariato. Ogni modello di calcolo è un modulo a sé: quando un progetto ha bisogno di misurare altro, o di un modello più preciso per il proprio caso, definiamo insieme il metodo e le fonti, poi lo portiamo in piattaforma. Il caso di chi lo chiede diventa lo strumento."
-    },
-    "cta": {
-      "talk": "Parliamone",
-      "how": "Come si collabora",
-      "email": "info@helplab.space",
-      "subject": "HelpLab per un percorso partecipativo",
-      "body": "Descrivi il progetto, il territorio e i tempi previsti. Lascia un recapito per fissare una call di mezz'ora."
-    }
-  },
-  "scope": {
-    "title": "Quello che HelpLab fa, e quello che non fa",
-    "does": {
-      "title": "Quello che fa",
-      "text": "Misura le azioni delle persone, le fa verificare da chi non ha interesse nel risultato e restituisce numeri ricostruibili, con le fonti dei coefficienti dichiarate."
-    },
-    "doesnt": {
-      "title": "Quello che non fa",
-      "text": "Non porta le persone. La partecipazione nasce dal lavoro di relazione di chi organizza. La nostra esperienza sul campo ci ha insegnato una cosa: dove l'organizzazione chiede alle persone di partecipare lo strumento funziona, dove resta a disposizione di un pubblico venuto per altro non basta annunciarlo."
-    },
-    "note": "La partecipazione la costruisce chi organizza. HelpLab la rende dimostrabile."
-  },
-  "testimonials": {
-    "title": "Un ecosistema dove il valore genera valore.",
-    "items": [
-      {
-        "title": "Perché funziona",
-        "quote": "HelpLab non si basa sulla semplice buona volontà, ma su un equilibrio studiato di interessi. Quando il cittadino agisce, l'impresa investe e il territorio migliora."
-      },
-      {
-        "title": "Nessun impegno disperso",
-        "quote": "Ogni sfida è progettata per durare nel tempo: lavoriamo perché l'energia dei cittadini possa trovare più facilmente un supporto tecnico e finanziario."
-      },
-      {
-        "title": "Impatto verificabile",
-        "quote": "HelpLab trasforma piccoli gesti in dati verificabili, utili per la pianificazione territoriale e la rendicontazione ESG."
-      }
-    ]
-  },
-  "citizens": {
-    "hero": {
-      "title": "Il tuo tempo è prezioso. Dagli una forma!",
-      "subtitle": "Non serve essere un attivista a tempo pieno per cambiare il tuo quartiere. Con HelpLab, ogni piccolo gesto diventa parte di una sfida collettiva, che può essere sostenuta da imprese e istituzioni.",
-      "cta": {
-        "join": "Scopri le sfide vicino a te",
-        "register": "Iscriviti ora"
-      }
-    }
-  },
-  "finalCta": {
-    "title": "Dalla partecipazione occasionale all'impatto dimostrabile",
-    "subtitle": "La rendicontazione ambientale e sociale è una domanda diffusa e arriva dalla banca, dai clienti, da chi ti sceglie come fornitore. HelpLab dà forma, dati e risorse al civismo del tuo territorio, e lascia a te la prova.",
-    "contact": {
-      "label": "Inizia ora",
-      "email": "info@helplab.space",
-      "subject": "Vorrei maggiori informazioni sulle proposte HelpLab per le imprese",
-      "body": "Descrivi la tua azienda, il settore di intervento e lascia un contatto per ricevere una risposta rapida."
-    },
-    "packages": "Scopri i pacchetti per le imprese"
-  },
-  "howItWorks": {
-    "title": "Dall’investimento al dato: cosa puoi dimostrare quando te lo chiedono.",
+  "how": {
+    "title": "Come funziona",
     "steps": [
-      {
-        "title": "Individua l’impatto",
-        "text": "Scegli una sfida territoriale già attiva o co-progetta un intervento su misura, allineato ai tuoi obiettivi di sostenibilità."
-      },
-      {
-        "title": "Attiva la partecipazione",
-        "text": "Metti a disposizione le risorse necessarie. HelpLab connette il tuo investimento all’energia dei cittadini."
-      },
-      {
-        "title": "Ricevi un dato verificabile",
-        "text": "Segui l’avanzamento mentre accade. A fine percorso hai valori ricostruibili, con la verifica indipendente e le fonti dei coefficienti dichiarate."
-      }
+      "Crei l'evento o la sfida",
+      "Le persone agiscono e registrano",
+      "Chi non è parte in causa convalida",
+      "HelpLab calcola, con le fonti",
+      "Ricevi il report"
     ],
-    "note": "Un documento che si usa, non ottanta pagine da archiviare: dice cosa è stato fatto, chi lo ha verificato e cosa non è stato misurato."
+    "note": "Non certifica e non porta le persone: misura quello che fanno le persone che coinvolgi.",
+    "method": "Il metodo"
   },
-  "membership": {
-    "title": "Chi fa cosa sulla piattaforma",
-    "plans": [
-      "Cittadini",
-      "Imprese",
-      "Amministrazioni e associazioni"
-    ],
-    "features": [
-      {
-        "label": "Account gratuito",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Spazio dell'organizzazione: membri, report e contatti",
-        "values": [
-          "—",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Sostenere una sfida",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Report di impatto verificabile",
-        "values": [
-          "—",
-          "✔︎",
-          "✔︎"
-        ]
-      },
-      {
-        "label": "Dashboard pubblica dell'impatto",
-        "values": [
-          "✔︎",
-          "✔︎",
-          "✔︎"
-        ]
-      }
-    ],
-    "note": "L'uso della piattaforma non ha costi di licenza. Accompagnamento, formazione e report su misura si definiscono con un accordo dedicato."
+  "numbers": {
+    "title": "I numeri di oggi",
+    "items": {
+      "validated": "Azioni convalidate",
+      "people": "Persone che hanno partecipato",
+      "co2Saved": "CO₂ evitata",
+      "co2Emitted": "CO₂ emessa, mai sottratta"
+    },
+    "note": "Letti in tempo reale dalla pagina Impatto.",
+    "all": "Vedi tutti i numeri",
+    "error": "I numeri non si caricano in questo momento."
   }
 }
