@@ -65,6 +65,15 @@
           "p": "Base giuridica: consenso. Puoi cancellarti in ogni momento dal collegamento in fondo a ogni email."
         },
         {
+          "h": "La richiesta di consulenza"
+        },
+        {
+          "p": "Se compili il modulo per prenotare una consulenza: nome, email e chi sei (organizzazione no profit, impresa, pubblica amministrazione, singolo o altro). Li usiamo solo per risponderti e organizzare la consulenza: non ti iscriviamo alla newsletter."
+        },
+        {
+          "p": "Base giuridica: misure richieste da te prima di un eventuale contratto (art. 6, par. 1, lett. b)."
+        },
+        {
           "h": "I dati tecnici"
         },
         {
@@ -110,6 +119,7 @@
             "**Dopo la cancellazione dell'account**: per 5 anni conserviamo la data di iscrizione, l'accettazione dell'informativa e un'**impronta cifrata** della tua email. L'email non si può leggere: serve solo a ritrovare le tue prove se ce le chiedi. Poi si cancella anche questa.",
             "**Dati d'impatto**: restano, perché sono la base dei risultati pubblicati, ma senza email, nickname, foto e testi scritti da te.",
             "**Community e newsletter**: se per un anno non apri le email e non usi i collegamenti, cancelliamo tutti i tuoi dati, con un avviso 30 giorni prima. Se ti cancelli tu, non ti scriviamo più ed eliminiamo i tuoi dati entro 30 giorni.",
+            "**Richieste di consulenza**: se per un anno non ci sentiamo più, cancelliamo i tuoi dati, con un avviso 30 giorni prima. Puoi chiederne la cancellazione prima, in ogni momento.",
             "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 7 giorni."
           ]
         }
@@ -142,7 +152,7 @@
           ]
         },
         {
-          "p": "La community e la newsletter usano Mautic, installato sul nostro server: i dati non passano ad altri."
+          "p": "La community, la newsletter e le richieste di consulenza usano Mautic, installato sul nostro server: i dati non passano ad altri."
         }
       ]
     },

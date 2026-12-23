@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pagine pubbliche di HelpLab (FE 2.1, feat/struttura-sito). Si aggiorna a mano quando
+     si aggiunge o toglie una pagina pubblica. Esclusi: aree con accesso (robots.txt),
+     pagine non più linkate dal menu (/benvenuto, /leaderboard), /adotta-albero
+     (ancora «in arrivo»), i dettagli di eventi e sfide (cambiano con i dati). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://helplab.space/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://helplab.space/associazioni</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://helplab.space/imprese</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://helplab.space/partecipa</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helplab.space/come-funziona</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helplab.space/impact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helplab.space/eventi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helplab.space/challenges</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helplab.space/sponsorizza</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://helplab.space/sponsors</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://helplab.space/learning-paths</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://helplab.space/roadmap</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://helplab.space/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

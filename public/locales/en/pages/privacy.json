@@ -65,6 +65,15 @@
           "p": "Legal basis: consent. You can unsubscribe at any time from the link at the bottom of every email."
         },
         {
+          "h": "Consultation requests"
+        },
+        {
+          "p": "If you fill in the form to book a consultation: your name, email and who you are (non-profit organisation, business, public administration, individual or other). We use them only to reply to you and arrange the consultation: we do not subscribe you to the newsletter."
+        },
+        {
+          "p": "Legal basis: steps taken at your request before entering into a possible contract (Art. 6(1)(b))."
+        },
+        {
           "h": "Technical data"
         },
         {
@@ -110,6 +119,7 @@
             "**After the account is deleted**: for 5 years we keep the date you signed up, your acceptance of this policy and an **encrypted fingerprint** of your email. The email cannot be read: the fingerprint is used only to find your records if you ask us for them. Then it is deleted too.",
             "**Impact data**: it stays, because it is the basis of the published results, but without your email, nickname, photos and the texts you wrote.",
             "**Community and newsletter**: if for one year you do not open our emails or use their links, we delete all your data, with a notice 30 days before. If you unsubscribe, we stop writing to you and delete your data within 30 days.",
+            "**Consultation requests**: if we have had no further contact for one year, we delete your data, with a notice 30 days in advance. You can ask us to delete them earlier, at any time.",
             "**Backups**: what we delete also disappears from the backups within 7 days."
           ]
         }
@@ -142,7 +152,7 @@
           ]
         },
         {
-          "p": "The community and the newsletter use Mautic, installed on our own server: the data is not passed on to anyone else."
+          "p": "The community, the newsletter and consultation requests use Mautic, installed on our own server: the data is not passed on to anyone else."
         }
       ]
     },

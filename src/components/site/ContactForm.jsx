@@ -17,14 +17,18 @@
  * menu per le pubbliche amministrazioni).
  *
  * Invio: Mautic con mode "no-cors", come il modulo della community: la risposta
- * non si legge, quindi «inviato» vuol dire che la richiesta è partita. Dove va,
- * e cosa manca finché il modulo «contatto» non esiste, è in config/contactForm.js.
+ * non si legge, quindi «inviato» vuol dire che la richiesta è partita. Per questo
+ * i campi obbligatori su Mautic (nome, email, chi sei) si controllano qui prima
+ * dell'invio: un rifiuto di Mautic non lo vedremmo. Si mandano solo i campi che
+ * il modulo ha (CONTACT_FORM.fields in config/contactForm.js).
  */
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { routes } from "@/routes";
-import { MAUTIC_BASE, CONTACT_FORM, COMMUNITY_FORM, TARGETS } from "@/config/contactForm";
+import { MAUTIC_BASE, CONTACT_FORM, CHI_SEI_MAUTIC, TARGETS } from "@/config/contactForm";
+
+const HAS = (field) => CONTACT_FORM.fields.includes(field);
 
 export default function ContactForm({
   id = "consulenza",
@@ -50,24 +54,21 @@ export default function ContactForm({
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim()) {
+    if (!form.name.trim() || !form.email.trim() || !form.target) {
       setState("required");
       return;
     }
     setState("sending");
-    const target = CONTACT_FORM.id ? CONTACT_FORM : COMMUNITY_FORM;
     const data = new FormData();
-    data.append("mauticform[formId]", String(target.id));
-    data.append("mauticform[formName]", target.name);
+    data.append("mauticform[formId]", String(CONTACT_FORM.id));
+    data.append("mauticform[formName]", CONTACT_FORM.name);
     data.append("mauticform[nome]", form.name.trim());
     data.append("mauticform[email]", form.email.trim());
-    if (CONTACT_FORM.id) {
-      data.append("mauticform[chi_sei]", form.target);
-      data.append("mauticform[messaggio]", form.message.trim());
-      data.append("mauticform[pagina]", page);
-    }
+    data.append("mauticform[chi_sei]", CHI_SEI_MAUTIC[form.target]);
+    if (HAS("messaggio")) data.append("mauticform[messaggio]", form.message.trim());
+    if (HAS("pagina")) data.append("mauticform[pagina]", page);
     try {
-      await fetch(`${MAUTIC_BASE}/form/submit?formId=${target.id}`, {
+      await fetch(`${MAUTIC_BASE}/form/submit?formId=${CONTACT_FORM.id}`, {
         method: "POST",
         body: data,
         mode: "no-cors",
@@ -101,8 +102,8 @@ export default function ContactForm({
           </div>
 
           <div className="sito-form__field">
-            <label htmlFor={`${id}-target`}>{t("fields.target")}</label>
-            <select id={`${id}-target`} name="target" value={form.target} onChange={onChange}>
+            <label htmlFor={`${id}-target`}>{t("fields.target")} *</label>
+            <select id={`${id}-target`} name="target" value={form.target} onChange={onChange} required>
               <option value="">{t("targets.choose")}</option>
               {TARGETS.map((v) => (
                 <option key={v} value={v}>{t(`targets.${v}`)}</option>
@@ -110,11 +111,13 @@ export default function ContactForm({
             </select>
           </div>
 
-          <div className="sito-form__field">
-            <label htmlFor={`${id}-message`}>{t("fields.message")}</label>
-            <textarea id={`${id}-message`} name="message" placeholder={t("fields.messagePlaceholder")}
-              value={form.message} onChange={onChange} />
-          </div>
+          {HAS("messaggio") && (
+            <div className="sito-form__field">
+              <label htmlFor={`${id}-message`}>{t("fields.message")}</label>
+              <textarea id={`${id}-message`} name="message" placeholder={t("fields.messagePlaceholder")}
+                value={form.message} onChange={onChange} />
+            </div>
+          )}
 
           <p className="sito-form__privacy">
             {t("privacy")} <a href={routes.privacy} target="_blank" rel="noopener noreferrer">{t("privacyLink")}</a>.

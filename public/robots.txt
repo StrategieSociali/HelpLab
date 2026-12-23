@@ -4,3 +4,5 @@ User-agent: *
 Disallow: /dashboard
 Disallow: /me/
 Disallow: /judge
+
+Sitemap: https://helplab.space/sitemap.xml

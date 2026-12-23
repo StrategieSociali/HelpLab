@@ -1,7 +1,7 @@
 {
   "_comment": "/src/components/site/ContactForm.jsx (FE 2.1)",
   "title": "Prenota una consulenza gratuita",
-  "lead": "Raccontaci in due righe cosa ti serve. Ti ricontattiamo per fissare la consulenza.",
+  "lead": "Lasciaci nome ed email e dicci chi sei: ti scriviamo per fissare la consulenza.",
   "fields": {
     "name": "Nome",
     "email": "Email",
@@ -23,5 +23,5 @@
   "sending": "Invio in corso…",
   "ok": "Grazie, abbiamo ricevuto la tua richiesta. Ti scriviamo per fissare la consulenza.",
   "error": "Invio non riuscito. Riprova tra poco.",
-  "required": "Scrivi nome ed email."
+  "required": "Scrivi nome ed email e dicci chi sei."
 }
