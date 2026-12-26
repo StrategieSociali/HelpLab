@@ -23,6 +23,8 @@ export const EMPTY_CHALLENGE = {
   organizer_visibility: "public",
   terms_consent: false,
   organization_id: null,    // 8a, passo 3: null = proposta «a nome mio»
+  closed: false,            // 8b, passo 2a: porta chiusa (solo con un'organizzazione)
+  in_game: true,            // 8b, passo 2a: false = fuori dal gioco
 };
 
 // Una sfida può iniziare e finire lo stesso giorno (PM-1, 2/10/2026): è il caso di

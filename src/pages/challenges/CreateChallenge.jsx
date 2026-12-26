@@ -77,14 +77,32 @@ export default function CreateChallenge() {
     }
 
     const payload = buildPayload(draft);
+    const send = (body) => api.post(
+      "/v1/challenge-proposals",
+      body,
+      token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
+    );
 
     try {
-      const { data } = await api.post(
-        "/v1/challenge-proposals",
-        payload,
-        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
-      );
+      let data;
+      try {
+        ({ data } = await send(payload));
+      } catch (err) {
+        // 8b, passo 2a: chiusa e fuori dal gioco nasce subito, quindi gli avvisi del
+        // controllo li conferma chi propone (prima li confermava l'admin)
+        const server = err?.response?.data;
+        if (err?.response?.status !== 409 || server?.error !== "preflight_confirm_required") throw err;
+        const avvisi = (server?.preflight?.findings || []).map((f) => `• ${f.message || f.code}`).join("\n");
+        if (!window.confirm(`${server.message}\n\n${avvisi}\n\nConfermi e crei la sfida?`)) return;
+        ({ data } = await send({ ...payload, confirm_warnings: true }));
+      }
 
+      if (data?.status === "approved") {
+        alert("Sfida creata: è già aperta, a porte chiuse e fuori dal gioco. La trovi nell'area della tua organizzazione.");
+        resetDraft();
+        navigate(draft.organization_id ? `/dashboard/enti/${draft.organization_id}` : "/challenges");
+        return;
+      }
       alert("Proposta inviata! ID: " + (data?.proposalId || "—"));
       resetDraft();
       navigate("/challenges");

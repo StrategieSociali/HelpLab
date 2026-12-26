@@ -117,6 +117,16 @@ export async function getMyEvents() {
 }
 
 /**
+ * Pubblica un evento a porte chiuse: lo fa un referente dell'organizzazione, senza
+ * l'admin (8b, passo 2a). 409 preflight_confirm_required → si ripete con
+ * confirmWarnings = true dopo aver mostrato gli avvisi.
+ */
+export async function publishClosedEvent(id, confirmWarnings = false) {
+  const { data } = await api.patch(`/v1/events/${id}/publish`, confirmWarnings ? { confirm_warnings: true } : {});
+  return data;
+}
+
+/**
  * Modifica evento — solo se status === "draft" e sei il creatore (o admin).
  * @param {number} id
  * @param {Object} patch - stessi campi di createEvent, tutti opzionali

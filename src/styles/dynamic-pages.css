@@ -420,6 +420,14 @@
   color: rgb(148,163,184);
 }
 
+/* A porte chiuse (8b, passo 2a) - Azzurro, accanto allo stato */
+.status-badge--closed {
+  background: rgba(56,189,248,0.12);
+  border-color: rgba(56,189,248,0.35);
+  color: rgb(125,211,252);
+  margin-left: 6px;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    BIG COUNTER - Contatori live dashboard (leggibili da lontano)
    Pattern estratto da EventLiveDashboard.jsx

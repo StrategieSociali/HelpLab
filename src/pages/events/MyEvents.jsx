@@ -28,7 +28,8 @@
 
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getMyEvents } from "@/api/events.api";
+import { getMyEvents, publishClosedEvent } from "@/api/events.api";
+import { getMyOrganizations } from "@/api/organizations.api";
 import { routes } from "@/routes";
 import { useAuth } from "@/context/AuthContext";
 import "../../styles/dynamic-pages.css";
@@ -41,9 +42,9 @@ function formatDate(dateStr) {
 }
 
 // Badge stato con colori semantici
-function StatusBadge({ status }) {
+function StatusBadge({ status, closed = false }) {
   const map = {
-    draft:     "In attesa di approvazione",
+    draft:     closed ? "Bozza" : "In attesa di approvazione",
     published: "Pubblicato",
     rejected:  "Rifiutato",
     ended:     "Concluso",
@@ -61,6 +62,41 @@ export default function MyEvents() {
   const [loading, setLoading] = useState(true);
   const [error, setError]   = useState("");
   const { user } = useAuth();
+  // 8b, passo 2a: organizzazioni di cui sono referente, per «Pubblica» sugli eventi chiusi
+  const [referentOf, setReferentOf] = useState(new Set());
+  const [publishing, setPublishing] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    getMyOrganizations()
+      .then((orgs) => setReferentOf(new Set(orgs.filter((o) => o.my_role === "referent").map((o) => String(o.id)))))
+      .catch(() => setReferentOf(new Set()));
+  }, []);
+
+  const canPublish = (ev) =>
+    ev.closed && (ev.status === "draft" || ev.status === "rejected") &&
+    (user?.role === "admin" || referentOf.has(String(ev.organization_id ?? ev.organization?.id ?? "")));
+
+  async function publish(ev) {
+    setPublishing(ev.id);
+    setError("");
+    try {
+      try {
+        await publishClosedEvent(ev.id);
+      } catch (err) {
+        const d = err?.response?.data;
+        if (err?.response?.status !== 409 || d?.error !== "preflight_confirm_required") throw err;
+        const avvisi = (d?.preflight?.findings || []).map((f) => `• ${f.message}`).join("\n");
+        if (!window.confirm(`${d.message}\n\n${avvisi}\n\nPubblichi lo stesso?`)) return;
+        await publishClosedEvent(ev.id, true);
+      }
+      setReloadKey((k) => k + 1);
+    } catch (err) {
+      setError(err?.response?.data?.message || err?.response?.data?.error || "Pubblicazione non riuscita.");
+    } finally {
+      setPublishing(null);
+    }
+  }
 
   useEffect(() => {
     async function load() {
@@ -76,7 +112,7 @@ export default function MyEvents() {
       }
     }
     load();
-  }, []);
+  }, [reloadKey]);
 
   return (
     <section className="page-section page-bg page-text">
@@ -126,7 +162,8 @@ export default function MyEvents() {
                 <div style={{ fontWeight: 700, fontSize: "1.05rem", color: "#fff" }}>
                   {ev.name || "(senza nome)"}
                 </div>
-                <StatusBadge status={ev.status} />
+                <StatusBadge status={ev.status} closed={!!ev.closed} />
+                {ev.closed && <span className="status-badge status-badge--closed">A porte chiuse</span>}
               </div>
 
               {/* Ente (8a, passo 3) */}
@@ -224,10 +261,23 @@ export default function MyEvents() {
                   </button>
                 )}
 
+                {/* 8b, passo 2a: l'evento a porte chiuse lo pubblica il referente */}
+                {canPublish(ev) && (
+                  <button
+                    className="btn btn-primary"
+                    disabled={publishing === ev.id}
+                    onClick={() => publish(ev)}
+                  >
+                    {publishing === ev.id ? "Pubblicazione…" : "Pubblica"}
+                  </button>
+                )}
+
                 {/* Draft → messaggio di attesa */}
                 {ev.status === "draft" && (
                   <span className="muted small" style={{ alignSelf: "center", fontStyle: "italic" }}>
-                    In attesa di approvazione admin
+                    {ev.closed
+                      ? "A porte chiuse: lo pubblica un referente dell'organizzazione"
+                      : "In attesa di approvazione admin"}
                   </span>
                 )}
 

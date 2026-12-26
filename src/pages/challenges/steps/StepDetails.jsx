@@ -14,6 +14,7 @@
 import React from "react";
 import { challengeDatesOk } from "../schema";
 import OrganizationChoice from "@/components/organizations/OrganizationChoice";
+import AccessChoice from "@/components/organizations/AccessChoice";
 
 export default function StepDetails({ value = {}, onChange }) {
   const v = value || {};
@@ -41,6 +42,15 @@ export default function StepDetails({ value = {}, onChange }) {
           value={v.organization_id ?? null}
           onChange={(id) => set({ organization_id: id })}
           context="proposal"
+        />
+
+        {/* PORTA E GIOCO (8b, passo 2a) */}
+        <AccessChoice
+          kind="challenge"
+          orgId={v.organization_id ?? null}
+          closed={!!v.closed}
+          inGame={v.in_game !== false}
+          onChange={set}
         />
 
         {/* TITOLO */}

@@ -16,6 +16,7 @@
 
 import React from "react";
 import OrganizationChoice from "@/components/organizations/OrganizationChoice";
+import AccessChoice from "@/components/organizations/AccessChoice";
 
 // Soglie validazione (allineate con i requisiti BE — handoff §8)
 const NAME_MIN = 5;
@@ -55,6 +56,16 @@ export default function StepEventDetails({ value = {}, onChange }) {
           value={v.organization_id ?? null}
           onChange={(id) => set({ organization_id: id, challengeIds: [] })}
           context="event"
+        />
+
+        {/* PORTA (8b, passo 2a): solo alla creazione, e cambiarla toglie le sfide
+            scelte, perché un evento chiuso accetta solo sfide chiuse.
+            EditEvent non usa questo passo: in modifica la porta la cambia solo l'admin. */}
+        <AccessChoice
+          kind="event"
+          orgId={v.organization_id ?? null}
+          closed={!!v.closed}
+          onChange={(patch) => set({ ...patch, challengeIds: [] })}
         />
 
         {/* NOME */}

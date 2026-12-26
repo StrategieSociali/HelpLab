@@ -59,7 +59,10 @@ export default function StepEventChallenges({ value = {}, onChange, isAdmin = fa
         const { data } = await api.get(
           API_PATHS.challenges("?status=open&limit=50")
         );
-        const items = Array.isArray(data?.items) ? data.items : [];
+        // 8b, passo 2a: un evento chiuso prende solo sfide chiuse, uno aperto solo
+        // sfide aperte (regola del BE, che vale anche per l'admin)
+        const items = (Array.isArray(data?.items) ? data.items : [])
+          .filter((ch) => !!ch.closed === !!v.closed);
         setAvailable(
           isAdmin
             ? items
@@ -75,7 +78,7 @@ export default function StepEventChallenges({ value = {}, onChange, isAdmin = fa
     }
     if (linkLater) { setAvailable([]); return; }
     load();
-  }, [isAdmin, orgId, linkLater]);
+  }, [isAdmin, orgId, linkLater, v.closed]);
 
   // ── Aggiunge una riga vuota ─────────────────────────────────────────────
   function addRow() {
