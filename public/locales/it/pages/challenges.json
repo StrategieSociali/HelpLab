@@ -44,7 +44,8 @@
       "loginToJoin": "Accedi per partecipare",
       "liveDashboard": "Segui l'impatto live",
       "sponsor": "Sponsorizza questa sfida"
-    }
+    },
+    "closed": "A porte chiuse"
   },
   "pagination": {
     "loadMore": "Carica altri"

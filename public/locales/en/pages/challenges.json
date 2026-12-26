@@ -44,7 +44,8 @@
       "loginToJoin": "Log in to participate",
       "liveDashboard": "Follow the live impact",
       "sponsor": "Sponsor this challenge"
-    }
+    },
+    "closed": "Closed-door"
   },
   "pagination": {
     "loadMore": "Load more"

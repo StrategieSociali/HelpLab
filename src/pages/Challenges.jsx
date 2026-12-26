@@ -30,6 +30,7 @@ import { useNavigate } from "react-router-dom";
 import { api, API_PATHS } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
 import { isJudge } from "@/utils/roles";
+import "../styles/dynamic-pages.css";
 
 // --------------------------------------------------
 // Helper: visualizzazione robusta del nome del giudice
@@ -98,6 +99,8 @@ const normalizeChallengeItem = (c) => {
     scoreboard: c.scoreboard ?? [],
     updatedAt: c.updatedAt,
     sponsor_interest: c.sponsor_interest ?? false,
+    // 8b: la vedono solo chi sta dentro (e gli sponsor, se cerca uno sponsor)
+    closed: !!c.closed,
     // L'ente che organizza (8a): senza questa riga la normalizzazione lo scartava e
     // la riga «Organizza» della card non compariva mai (rilievo PM 18/12/2026)
     organization: c.organization ?? null,
@@ -294,6 +297,7 @@ export default function Challenges() {
                   {ch.status === 'open' ? t('card.statusOpen') : ch.status}
                 </div>
                 {ch.type && <div className="chip chip-type">{ch.type}</div>}
+                {ch.closed && <span className="status-badge status-badge--closed">{t('card.closed')}</span>}
               </div>
 
               <h3 className="card-title">{ch.title}</h3>

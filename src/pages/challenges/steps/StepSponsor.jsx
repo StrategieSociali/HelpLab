@@ -30,6 +30,17 @@ export default function StepSponsor({ value = {}, onChange }) {
         Cerco uno sponsor
       </label>
 
+      {/* 8b, passo 3 (scelta 4, regola del PM del 24/12/2026): una sfida chiusa che cerca
+          uno sponsor la vedono gli account sponsor, con titolo e descrizione */}
+      {v.closed && v.sponsor_interest && (
+        <div className="hint warn" role="note" style={{ marginTop: 8 }}>
+          La sfida è a porte chiuse: cercando uno sponsor, <strong>titolo e descrizione diventano
+          visibili agli account sponsor</strong> di HelpLab, per candidarsi. Non devono contenere nomi
+          o dati che permettano di riconoscere qualcuno (per una scuola: istituto, classe, studenti).
+          Compiti, contributi e classifiche restano visibili solo a chi partecipa.
+        </div>
+      )}
+
       {v.sponsor_interest && (
         <div className="form-grid" style={{ marginTop: 8 }}>
           <label>

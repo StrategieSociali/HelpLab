@@ -76,6 +76,7 @@ export default function EventCard({ event, onOpen }) {
     challenges = [],
     organization = null,  // censimento dell'8a, voce 3: chi organizza, anche sulla card
     coorganizers = [],
+    closed = false,       // 8b: lo vedono solo chi sta dentro
   } = event;
 
   // L'ente per primo, poi i co-organizzatori nell'ordine scelto (come EventDetail.jsx)
@@ -112,6 +113,7 @@ export default function EventCard({ event, onOpen }) {
         <span className={statusBadgeClass(status)} aria-label={`Stato: ${statusLabel(status)}`}>
           {statusLabel(status)}
         </span>
+        {closed && <span className="status-badge status-badge--closed">A porte chiuse</span>}
         {challenges.length > 0 && (
           <span className="chip chip-type">
             {challenges.length === 1 ? "1 sfida" : `${challenges.length} sfide`}
