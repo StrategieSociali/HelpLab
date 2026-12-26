@@ -219,6 +219,8 @@
     "add": "Aggiungi",
     "addAll": "Aggiungi tutti ({{count}})",
     "noCandidates": "Tutti i membri dell'organizzazione sono già nell'elenco.",
-    "loadError": "L'elenco non si è potuto caricare."
+    "loadError": "L'elenco non si è potuto caricare.",
+    "notFoundHint": "Non trovi una persona?",
+    "inviteLink": "Invitala dalla pagina dell'organizzazione"
   }
 }

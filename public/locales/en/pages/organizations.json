@@ -219,6 +219,8 @@
     "add": "Add",
     "addAll": "Add everyone ({{count}})",
     "noCandidates": "Every member of the organization is already on the list.",
-    "loadError": "The list could not be loaded."
+    "loadError": "The list could not be loaded.",
+    "notFoundHint": "Can't find someone?",
+    "inviteLink": "Invite them from the organization's page"
   }
 }

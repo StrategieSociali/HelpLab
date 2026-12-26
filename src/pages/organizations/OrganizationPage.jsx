@@ -124,6 +124,17 @@ export default function OrganizationPage() {
 
   useEffect(() => { load(); }, [load]);
 
+  // Dall'elenco dei partecipanti si arriva al modulo di invito (#invita). ScrollToHash
+  // cerca l'ancora per mezzo secondo, ma il modulo compare solo a organizzazione e membri
+  // caricati. `key` cambia a ogni clic: il collegamento funziona anche la seconda volta.
+  const { hash, key } = useLocation();
+  const inviteReady = ready && !!org && members.length > 0;
+  useEffect(() => {
+    if (hash === "#invita" && inviteReady) {
+      document.getElementById("invita")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [hash, key, inviteReady]);
+
   if (!ready) {
     return <section className="page-section page-text"><div className="container">…</div></section>;
   }
@@ -362,7 +373,7 @@ export default function OrganizationPage() {
           )}
 
           {isReferent && (
-            <form onSubmit={invite} style={{ marginTop: 20 }}>
+            <form id="invita" onSubmit={invite} style={{ marginTop: 20 }}>
               <h4 style={{ margin: "0 0 4px" }}>{t("detail.inviteTitle")}</h4>
               <p className="small muted" style={{ marginTop: 0 }}>{t("detail.inviteHelp")}</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -428,7 +439,7 @@ export default function OrganizationPage() {
                 </div>
                 {openList === ch.id && (
                   <div style={{ flexBasis: "100%" }}>
-                    <ParticipantsList kind="challenge" id={ch.id} bare />
+                    <ParticipantsList kind="challenge" id={ch.id} bare inviteOrgId={isReferent ? id : null} />
                   </div>
                 )}
               </li>

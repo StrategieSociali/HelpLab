@@ -18,16 +18,24 @@
  *   kind  {"event"|"challenge"}
  *   id    {number|string}
  *   bare  {boolean}  senza la card intorno (dentro un'altra card)
+ *   inviteOrgId {number|string|null}  organizzazione in cui chi guarda può invitare:
+ *         sotto il menu compare il collegamento al modulo di invito (rilievo PM
+ *         26/12/2026: chi cerca una persona di fuori nel menu non la trova e non sa
+ *         dove si invita). Null se chi guarda non può invitare.
+ *   inviteNewTab {boolean}  apre l'invito in una scheda nuova, per non perdere le
+ *         modifiche non salvate della pagina
  */
 import React, { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { routes } from "@/routes";
 import { getParticipants, addParticipant, removeParticipant } from "@/api/organizations.api";
 
 function beError(err) {
   return err?.response?.data?.error || null;
 }
 
-export default function ParticipantsList({ kind, id, bare = false }) {
+export default function ParticipantsList({ kind, id, bare = false, inviteOrgId = null, inviteNewTab = false }) {
   const { t, ready } = useTranslation("pages/organizations", { useSuspense: false });
   const [data, setData] = useState(null);
   const [loadError, setLoadError] = useState(false);
@@ -139,6 +147,17 @@ export default function ParticipantsList({ kind, id, bare = false }) {
                 )}
               </div>
             )
+          )}
+          {data.can_edit && inviteOrgId != null && (
+            <p className="small muted" style={{ margin: "8px 0 0" }}>
+              {t("participants.notFoundHint")}{" "}
+              <Link
+                to={`${routes.organizations.detail(inviteOrgId)}#invita`}
+                {...(inviteNewTab ? { target: "_blank", rel: "noopener" } : {})}
+              >
+                {t("participants.inviteLink")}
+              </Link>
+            </p>
           )}
           {error && <div className="callout error small" role="alert" style={{ marginTop: 8 }}>{error}</div>}
         </>

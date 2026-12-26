@@ -669,7 +669,7 @@ export default function EditEvent() {
 
             {/* ── Elenco dei partecipanti (porte chiuse, 8b passo 2b) ─── */}
             {event.closed && event.organization_id != null && (
-              <div style={{ marginTop: 20 }}><ParticipantsList kind="event" id={event.id} /></div>
+              <div style={{ marginTop: 20 }}><ParticipantsList kind="event" id={event.id} inviteOrgId={isAdminUser ? null : event.organization_id} inviteNewTab /></div>
             )}
           </>
         )}
