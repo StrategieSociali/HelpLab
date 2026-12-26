@@ -13,9 +13,12 @@
 
   "sessionExpired": "For your security, your session has expired: log in again to pick up where you left off.",
 
+  "passwordChanged": "Password saved. Log in with your new password: sessions opened with the old one have been closed.",
+
   "actions": {
     "login": "Login",
-    "loggingIn": "Logging in..."
+    "loggingIn": "Logging in...",
+    "forgotPassword": "Forgot your password?"
   },
 
   "errors": {

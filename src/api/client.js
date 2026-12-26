@@ -119,6 +119,9 @@ export const API_PATHS = {
   logout:   `/v1/auth/logout`,
   me:       `/v1/auth/me`,
   register: `/v1/auth/register`,
+  // 8b, passo 1: recupero della password
+  passwordForgot: `/v1/auth/password/forgot`,
+  passwordReset:  `/v1/auth/password/reset`,
   
   // sponsorship — sponsor
   sponsorshipRequests:            ()   => `/v1/sponsorship-requests`,

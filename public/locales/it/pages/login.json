@@ -13,9 +13,12 @@
 
   "sessionExpired": "Per sicurezza la sessione è scaduta: accedi di nuovo per continuare da dove eri.",
 
+  "passwordChanged": "Password salvata. Accedi con la nuova password: le sessioni aperte con la vecchia sono state chiuse.",
+
   "actions": {
     "login": "Accedi",
-    "loggingIn": "Accesso in corso..."
+    "loggingIn": "Accesso in corso...",
+    "forgotPassword": "Password dimenticata?"
   },
 
   "errors": {

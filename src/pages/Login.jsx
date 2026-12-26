@@ -7,10 +7,13 @@
  * - Sessione scaduta (dal 2/10/2026): se la sessione è finita da sola, un avviso lo
  *   dice al posto dell'errore tecnico; dopo il login si torna alla pagina da cui
  *   ProtectedRoute ha rimandato qui (`state.from`), altrimenti alle sfide.
+ * - Password dimenticata (8b, passo 1): collegamento alla pagina del recupero, e
+ *   avviso dopo che la password è stata cambiata (`state.passwordChanged`).
  */
 
 import React, { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import { routes } from "@/routes";
 import { useAuth } from "@/context/AuthContext";
 import FormNotice from "@/components/common/FormNotice.jsx";
 import { useTranslation } from "react-i18next";
@@ -24,6 +27,7 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from;
+  const passwordChanged = location.state?.passwordChanged === true;
   const backTo = from?.pathname ? `${from.pathname}${from.search || ""}` : "/challenges";
 
   const [form, setForm] = useState({ email: "", password: "" });
@@ -57,7 +61,13 @@ export default function Login() {
       <div className="container">
         <FormNotice />
 
-        {sessionExpired && (
+        {passwordChanged && (
+          <div className="notice notice--info" role="status" aria-live="polite">
+            <div className="notice__content">{t("passwordChanged")}</div>
+          </div>
+        )}
+
+        {sessionExpired && !passwordChanged && (
           <div className="notice notice--info" role="status" aria-live="polite">
             <div className="notice__content">{t("sessionExpired")}</div>
           </div>
@@ -112,6 +122,10 @@ export default function Login() {
           >
             {submitting ? t("actions.loggingIn") : t("actions.login")}
           </button>
+
+          <p style={{ marginTop: "1rem", textAlign: "center" }}>
+            <Link to={routes.auth.forgotPassword}>{t("actions.forgotPassword")}</Link>
+          </p>
         </form>
       </div>
     </section>

@@ -19,6 +19,8 @@ import Participate from './pages/site/Participate';
 import HowItWorks from './pages/site/HowItWorks';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ChoosePassword from './pages/ChoosePassword';
 import NotFound from './pages/NotFound';
 import WelcomeInfo from './pages/WelcomeInfo';
 
@@ -103,6 +105,9 @@ export default function App() {
               <Route path={routes.home}          element={<HomepageStatic />} />
               <Route path={routes.auth.login}    element={<Login />} />
               <Route path={routes.auth.register} element={<Register />} />
+              {/* 8b, passo 1: recupero della password, anche dal link dell'email */}
+              <Route path={routes.auth.forgotPassword} element={<ForgotPassword />} />
+              <Route path={routes.auth.choosePassword} element={<ChoosePassword />} />
               {/* Struttura del sito (FE 2.1, 23/12/2026) */}
               <Route path={routes.site.associations} element={<Associations />} />
               <Route path={routes.site.business}     element={<Business />} />

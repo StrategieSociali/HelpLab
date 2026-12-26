@@ -6,6 +6,9 @@ export const routes = {
   auth: {
     login: '/login',
     register: '/register',
+    // 8b, passo 1: recupero della password e collegamento dell'email
+    forgotPassword: '/password-dimenticata',
+    choosePassword: '/scegli-password',
   },
 
   /* ======================

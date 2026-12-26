@@ -4,5 +4,7 @@ User-agent: *
 Disallow: /dashboard
 Disallow: /me/
 Disallow: /judge
+Disallow: /scegli-password
+Disallow: /password-dimenticata
 
 Sitemap: https://helplab.space/sitemap.xml
