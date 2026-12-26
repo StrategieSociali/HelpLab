@@ -5,7 +5,8 @@
     "genericError": "Something went wrong. Please try again shortly.",
     "roles": {
       "referent": "Coordinator",
-      "member": "Member"
+      "member": "Member",
+      "participant": "Participant"
     },
     "statuses": {
       "invited": "Invitation pending",
@@ -51,7 +52,9 @@
     "decline": "Decline",
     "declineConfirm": "Decline the invitation to join «{{name}}»?",
     "requestLink": "Register an organization",
-    "loadError": "Your organizations could not be loaded."
+    "loadError": "Your organizations could not be loaded.",
+    "invitedAs": "Invited as {{role}}",
+    "participantNote": "As a participant you play the closed-door events and challenges you are put in; you don't see the organization's area."
   },
   "detail": {
     "notFound": "Organization not found, or you are not a member.",
@@ -123,7 +126,17 @@
     "adminAssigned": "Assigned to «{{name}}».",
     "adminUnassign": "Remove from the organization",
     "adminUnassignConfirm": "Remove «{{title}}» from the organization? The challenge stays, without organization.",
-    "adminListsError": "I can't load the challenges and events to assign."
+    "adminListsError": "I can't load the challenges and events to assign.",
+    "inviteRoleLabel": "Joins as",
+    "inviteRoleMember": "Member: manages the organization's events and challenges",
+    "inviteRoleParticipant": "Participant: only plays closed-door events and challenges, manages nothing",
+    "makeParticipant": "Make participant",
+    "makeMemberFromParticipant": "Make member",
+    "challengeClosed": "Closed-door",
+    "challengeOutOfGame": "Outside the game",
+    "challengeParticipants": "Participants",
+    "challengeParticipantsHide": "Close the list",
+    "challengeInEvent": "The participant list is the event's one"
   },
   "choice": {
     "label": "On behalf of",
@@ -192,5 +205,20 @@
       "rejectedByAdmin": "Not approved by HelpLab",
       "withdrawn": "Withdrawn by the sponsor"
     }
+  },
+  "participants": {
+    "title": "Who takes part",
+    "intro": "Only the people on this list can see and play what is closed-door. Only members of the organization can be added: invite the others first, also as participants.",
+    "introReadOnly": "Only the people on this list can see and play what is closed-door. A coordinator changes the list.",
+    "empty": "Nobody on the list.",
+    "notCounting": "No longer in the organization: does not count",
+    "remove": "Remove",
+    "removeConfirm": "Remove {{name}} from the list?",
+    "addLabel": "Add a person",
+    "addPlaceholder": "Choose among the organization's members…",
+    "add": "Add",
+    "addAll": "Add everyone ({{count}})",
+    "noCandidates": "Every member of the organization is already on the list.",
+    "loadError": "The list could not be loaded."
   }
 }

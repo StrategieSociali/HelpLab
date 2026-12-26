@@ -5,7 +5,8 @@
     "genericError": "Si è verificato un errore. Riprova tra poco.",
     "roles": {
       "referent": "Referente",
-      "member": "Membro"
+      "member": "Membro",
+      "participant": "Partecipante"
     },
     "statuses": {
       "invited": "Invito in attesa",
@@ -51,7 +52,9 @@
     "decline": "Rifiuta",
     "declineConfirm": "Rifiutare l'invito a entrare in «{{name}}»?",
     "requestLink": "Registra un'organizzazione",
-    "loadError": "Non riesco a caricare le tue organizzazioni."
+    "loadError": "Non riesco a caricare le tue organizzazioni.",
+    "invitedAs": "Invito come {{role}}",
+    "participantNote": "Come partecipante giochi gli eventi e le sfide a porte chiuse in cui ti mettono; non vedi l'area dell'organizzazione."
   },
   "detail": {
     "notFound": "Organizzazione non trovata, oppure non ne fai parte.",
@@ -123,7 +126,17 @@
     "adminAssigned": "Assegnato a «{{name}}».",
     "adminUnassign": "Togli dall'organizzazione",
     "adminUnassignConfirm": "Togliere «{{title}}» dall'organizzazione? La sfida resta, senza organizzazione.",
-    "adminListsError": "Non riesco a caricare sfide ed eventi da assegnare."
+    "adminListsError": "Non riesco a caricare sfide ed eventi da assegnare.",
+    "inviteRoleLabel": "Come entra",
+    "inviteRoleMember": "Membro: gestisce eventi e sfide dell'organizzazione",
+    "inviteRoleParticipant": "Partecipante: gioca solo eventi e sfide a porte chiuse, non gestisce nulla",
+    "makeParticipant": "Rendi partecipante",
+    "makeMemberFromParticipant": "Rendi membro",
+    "challengeClosed": "A porte chiuse",
+    "challengeOutOfGame": "Fuori dal gioco",
+    "challengeParticipants": "Partecipanti",
+    "challengeParticipantsHide": "Chiudi l'elenco",
+    "challengeInEvent": "L'elenco dei partecipanti è quello dell'evento"
   },
   "choice": {
     "label": "A nome di",
@@ -192,5 +205,20 @@
       "rejectedByAdmin": "Non approvata da HelpLab",
       "withdrawn": "Ritirata dallo sponsor"
     }
+  },
+  "participants": {
+    "title": "Chi partecipa",
+    "intro": "Solo le persone in questo elenco possono vedere e giocare ciò che è a porte chiuse. Entra solo chi fa parte dell'organizzazione: per gli altri, prima l'invito, anche come partecipante.",
+    "introReadOnly": "Solo le persone in questo elenco possono vedere e giocare ciò che è a porte chiuse. L'elenco lo cambia un referente.",
+    "empty": "Nessuno nell'elenco.",
+    "notCounting": "Non fa più parte dell'organizzazione: non conta",
+    "remove": "Togli",
+    "removeConfirm": "Togliere {{name}} dall'elenco?",
+    "addLabel": "Aggiungi una persona",
+    "addPlaceholder": "Scegli tra i membri dell'organizzazione…",
+    "add": "Aggiungi",
+    "addAll": "Aggiungi tutti ({{count}})",
+    "noCandidates": "Tutti i membri dell'organizzazione sono già nell'elenco.",
+    "loadError": "L'elenco non si è potuto caricare."
   }
 }

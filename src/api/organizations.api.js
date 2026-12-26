@@ -69,9 +69,13 @@ export async function getOrganizationMembers(id) {
   return res.data?.items ?? [];
 }
 
-/** @param {string} identifier email o nickname di un utente registrato */
-export async function inviteMember(id, identifier) {
-  const res = await api.post(API_PATHS.organizationInvites(id), { identifier });
+/**
+ * @param {string} identifier email o nickname di un utente registrato
+ * @param {"member"|"participant"} [role] partecipante: entra solo per giocare
+ *   sfide ed eventi a porte chiuse, non gestisce nulla (8b, passo 2b)
+ */
+export async function inviteMember(id, identifier, role = "member") {
+  const res = await api.post(API_PATHS.organizationInvites(id), { identifier, role });
   return res.data;
 }
 
@@ -81,7 +85,7 @@ export async function removeMember(id, memberId) {
   return res.data;
 }
 
-/** @param {"referent"|"member"} role */
+/** @param {"referent"|"member"|"participant"} role */
 export async function changeMemberRole(id, memberId, role) {
   const res = await api.patch(API_PATHS.organizationMember(id, memberId), { role });
   return res.data;
@@ -171,5 +175,29 @@ export async function lookupPrivacyContact(token) {
 /** Conferma: { organization, email, confirmed: true }. */
 export async function confirmPrivacyContact(token) {
   const res = await api.post(`/v1/privacy-contact/confirm`, { token });
+  return res.data;
+}
+
+// ---------------------------------------------------------------------------
+// Elenchi dei partecipanti (8b, passo 2b; docs/contesto/porte-chiuse-8b.md)
+// ---------------------------------------------------------------------------
+// Esistono solo per eventi e sfide a porte chiuse (409 altrimenti). Li legge chi
+// gestisce l'ente, li cambia il referente (e l'admin). Entra solo un membro attivo.
+// Una sfida chiusa dentro un evento usa l'elenco dell'evento.
+
+/** @param {"event"|"challenge"} kind
+ *  @returns {{ items: {user_id,name,role,counts,added_at}[], candidates: {user_id,name,role}[], can_edit: boolean }} */
+export async function getParticipants(kind, id) {
+  const res = await api.get(API_PATHS.participants(kind, id));
+  return res.data;
+}
+
+export async function addParticipant(kind, id, userId) {
+  const res = await api.post(API_PATHS.participants(kind, id), { user_id: userId });
+  return res.data;
+}
+
+export async function removeParticipant(kind, id, userId) {
+  const res = await api.delete(API_PATHS.participant(kind, id, userId));
   return res.data;
 }

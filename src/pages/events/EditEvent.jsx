@@ -33,6 +33,9 @@
  *   - le sfide da collegare vengono da GET /events/:id/linkable-challenges, cioè
  *     quelle che il BE accetterebbe; chi non è admin collega e scollega solo in bozza
  *
+ * PORTE CHIUSE (8b, passo 2b): un evento chiuso ha l'elenco dei partecipanti
+ *   (ParticipantsList), che vale anche per le sfide collegate. Lo cambia il referente.
+ *
  * UX NOTE:
  *   - Caricamento iniziale: mostra spinner, poi form già compilato
  *   - Salvataggio: feedback inline (nessun navigate) — l'utente resta sulla pagina
@@ -49,6 +52,7 @@ import { isAdmin } from "@/utils/roles";
 import { updateEvent, linkChallengeToEvent, unlinkChallengeFromEvent, getLinkableChallenges } from "@/api/events.api";
 import { adminGetOrganizations } from "@/api/organizations.api";
 import OrganizationChoice from "@/components/organizations/OrganizationChoice";
+import ParticipantsList from "@/components/organizations/ParticipantsList";
 import { routes } from "@/routes";
 import { apiErrorMessage } from "@/utils/apiError";
 
@@ -662,6 +666,11 @@ export default function EditEvent() {
               )}
               </>}
             </div>
+
+            {/* ── Elenco dei partecipanti (porte chiuse, 8b passo 2b) ─── */}
+            {event.closed && event.organization_id != null && (
+              <div style={{ marginTop: 20 }}><ParticipantsList kind="event" id={event.id} /></div>
+            )}
           </>
         )}
 

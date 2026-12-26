@@ -76,6 +76,11 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
                 <div>
                   <strong>{inv.organization_name}</strong>
                   {inv.invited_by && <div className="small muted">{t("card.invitedBy", { name: inv.invited_by })}</div>}
+                  {inv.role === "participant" && (
+                    <div className="small muted">
+                      {t("card.invitedAs", { role: t("common.roles.participant").toLowerCase() })}. {t("card.participantNote")}
+                    </div>
+                  )}
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button className="btn btn-primary btn-small" disabled={busy === inv.member_id} onClick={() => answer(inv, "accept")}>
