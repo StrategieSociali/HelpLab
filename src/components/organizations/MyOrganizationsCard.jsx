@@ -15,11 +15,13 @@ import {
   answerOrganizationInvite,
   getMyOrganizationInvites,
   getMyOrganizations,
+  getMyWork,
 } from "@/api/organizations.api";
 
 export default function MyOrganizationsCard({ isAdmin = false }) {
   const { t, ready } = useTranslation("pages/organizations", { useSuspense: false });
   const [orgs, setOrgs] = useState([]);
+  const [work, setWork] = useState([]); // enti di cui sono operatore (8b, passo 4a)
   const [invites, setInvites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null); // { key } da tradurre, oppure { message } dal BE
@@ -28,9 +30,10 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const [o, i] = await Promise.all([getMyOrganizations(), getMyOrganizationInvites()]);
+      const [o, i, w] = await Promise.all([getMyOrganizations(), getMyOrganizationInvites(), getMyWork()]);
       setOrgs(o);
       setInvites(i);
+      setWork(w);
     } catch {
       setError({ key: "card.loadError" });
     } finally {
@@ -76,9 +79,9 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
                 <div>
                   <strong>{inv.organization_name}</strong>
                   {inv.invited_by && <div className="small muted">{t("card.invitedBy", { name: inv.invited_by })}</div>}
-                  {inv.role === "participant" && (
+                  {(inv.role === "participant" || inv.role === "operator") && (
                     <div className="small muted">
-                      {t("card.invitedAs", { role: t("common.roles.participant").toLowerCase() })}. {t("card.participantNote")}
+                      {t("card.invitedAs", { role: t(`common.roles.${inv.role}`).toLowerCase() })}. {t(`card.${inv.role}Note`)}
                     </div>
                   )}
                 </div>
@@ -98,8 +101,8 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
 
       {!loading && (
         <>
-          <p className="muted">{orgs.length === 0 ? t("card.empty") : t("card.intro")}</p>
-          {orgs.length > 0 && (
+          <p className="muted">{orgs.length + work.length === 0 ? t("card.empty") : t("card.intro")}</p>
+          {orgs.length + work.length > 0 && (
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 12px", display: "grid", gap: 8 }}>
               {orgs.map((o) => (
                 <li key={o.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -109,6 +112,17 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
                   </span>
                   <Link className="btn btn-outline btn-small" to={routes.organizations.detail(o.id)}>
                     {t("card.open")}
+                  </Link>
+                </li>
+              ))}
+              {work.map((o) => (
+                <li key={`op-${o.id}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span>
+                    <strong>{o.name}</strong>{" "}
+                    <span className="chip chip-role">{t("common.roles.operator")}</span>
+                  </span>
+                  <Link className="btn btn-outline btn-small" to={routes.organizations.work(o.id)}>
+                    {t("work.open")}
                   </Link>
                 </li>
               ))}

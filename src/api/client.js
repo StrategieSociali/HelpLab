@@ -167,6 +167,8 @@ export const API_PATHS = {
   organizationMembers:       (id)           => `/v1/organizations/${id}/members`,
   organizationInvites:       (id)           => `/v1/organizations/${id}/invites`,
   organizationMember:        (id, memberId) => `/v1/organizations/${id}/members/${memberId}`,
+  // 8b, passo 4a: i progetti in cui lavoro come operatore
+  myWork:                    ()             => `/v1/me/work`,
   myOrganizationInvites:     ()             => `/v1/me/organization-invites`,
   myOrganizationInviteAnswer: (memberId, action) => `/v1/me/organization-invites/${memberId}/${action}`,
   adminOrganizations:        ()             => `/v1/admin/organizations`,

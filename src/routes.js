@@ -104,6 +104,9 @@ export const routes = {
   organizations: {
     request: '/dashboard/enti/richiesta',
     detail:  (id = ':id') => `/dashboard/enti/${id}`,
+    // 8b, passo 4a: i progetti in cui lavora un operatore, e i contributi di una sfida chiusa
+    work:    (id = ':id') => `/dashboard/enti/${id}/progetti`,
+    challengeContributions: (id = ':id', challengeId = ':challengeId') => `/dashboard/enti/${id}/sfide/${challengeId}/contributi`,
     // 8a, passo 3: i testi di una sfida dell'ente (referenti e admin)
     challengeEdit: (id = ':id', challengeId = ':challengeId') => `/dashboard/enti/${id}/sfide/${challengeId}/modifica`,
   },

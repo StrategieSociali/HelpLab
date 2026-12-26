@@ -52,6 +52,22 @@ export async function getMyOrganizations() {
   return res.data?.items ?? [];
 }
 
+/**
+ * Enti di cui sono operatore, con gli eventi e le sfide chiuse in cui lavoro (8b, passo
+ * 4a). Non stanno in getMyOrganizations: quelli sono gli enti a nome dei quali si agisce.
+ * [{ id, name, logo_url, events: [{ id, name, status, ..., challenges }], challenges }]
+ */
+export async function getMyWork() {
+  const res = await api.get(API_PATHS.myWork());
+  return res.data?.items ?? [];
+}
+
+/** Contributi di una sfida, a pagine. Per una sfida chiusa: solo a chi sta dentro. */
+export async function getChallengeContributions(challengeId, cursor = null) {
+  const res = await api.get(API_PATHS.challengeSubmissions(challengeId), { params: { limit: 20, ...(cursor ? { cursor } : {}) } });
+  return { items: res.data?.items ?? [], nextCursor: res.data?.nextCursor ?? null };
+}
+
 export async function getOrganization(id) {
   const res = await api.get(API_PATHS.organization(id));
   return res.data;
@@ -71,7 +87,8 @@ export async function getOrganizationMembers(id) {
 
 /**
  * @param {string} identifier email o nickname di un utente registrato
- * @param {"member"|"participant"} [role] partecipante: entra solo per giocare
+ * @param {"member"|"participant"|"operator"} [role] operatore: lavora solo nei progetti
+ *   chiusi in cui lo mette il referente (8b, passo 4a); partecipante: entra solo per giocare
  *   sfide ed eventi a porte chiuse, non gestisce nulla (8b, passo 2b)
  */
 export async function inviteMember(id, identifier, role = "member") {
@@ -85,7 +102,7 @@ export async function removeMember(id, memberId) {
   return res.data;
 }
 
-/** @param {"referent"|"member"|"participant"} role */
+/** @param {"referent"|"member"|"participant"|"operator"} role */
 export async function changeMemberRole(id, memberId, role) {
   const res = await api.patch(API_PATHS.organizationMember(id, memberId), { role });
   return res.data;

@@ -8,7 +8,8 @@
  *   Il referente invita (email o nickname di un utente registrato), annulla un
  *   invito, toglie un membro, cambia i ruoli. Ogni membro può uscire da solo.
  *   Si invita come membro o come partecipante (8b, passo 2b): il partecipante
- *   gioca solo eventi e sfide a porte chiuse e questa pagina non la vede.
+ *   gioca solo eventi e sfide a porte chiuse e questa pagina non la vede. L'operatore
+ *   (passo 4a) nemmeno: la sua è OperatorWorkPage, con i soli progetti in cui lavora.
  * - Sfide chiuse che stanno da sole: il loro elenco dei partecipanti (ParticipantsList).
  *   L'ultimo referente non si toglie e non si declassa: la regola la fa il BE,
  *   qui si nasconde solo il pulsante che darebbe un rifiuto certo.
@@ -49,6 +50,13 @@ import {
 } from "@/api/sponsorship.api";
 import Modal from "@/components/UI/Modal";
 import "../../styles/dynamic-pages.css";
+
+// Come si entra in un'organizzazione su invito, con la spiegazione del ruolo
+const INVITE_ROLES = [
+  ["member", "detail.inviteRoleMember"],
+  ["operator", "detail.inviteRoleOperator"],
+  ["participant", "detail.inviteRoleParticipant"],
+];
 
 const beError = (err) => err?.response?.data?.error || null;
 
@@ -219,7 +227,7 @@ export default function OrganizationPage() {
     setBusyMember(m.member_id);
     setNotice(null);
     try {
-      if (kind === "referent" || kind === "member" || kind === "participant" || kind === "stepDown") {
+      if (kind === "referent" || kind === "member" || kind === "participant" || kind === "operator" || kind === "stepDown") {
         await changeMemberRole(id, m.member_id, kind === "stepDown" ? "member" : kind);
         if (kind === "stepDown") {
           // non più referente: cambiano i pulsanti che vedo, si rilegge anche l'ente
@@ -343,7 +351,13 @@ export default function OrganizationPage() {
                     {isReferent && m.status === "active" && m.role === "member" && (
                       <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "participant")}>{t("detail.makeParticipant")}</button>
                     )}
-                    {isReferent && m.status === "active" && m.role === "participant" && (
+                    {isReferent && m.status === "active" && m.role === "operator" && (
+                      <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "participant")}>{t("detail.makeParticipant")}</button>
+                    )}
+                    {isReferent && m.status === "active" && (m.role === "member" || m.role === "participant") && (
+                      <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "operator")}>{t("detail.makeOperator")}</button>
+                    )}
+                    {isReferent && m.status === "active" && (m.role === "participant" || m.role === "operator") && (
                       <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "member")}>{t("detail.makeMemberFromParticipant")}</button>
                     )}
                     {isReferent && m.status === "active" && m.role === "referent" && !lastReferent && !m.is_me && (
@@ -394,10 +408,10 @@ export default function OrganizationPage() {
               </div>
               <fieldset style={{ border: 0, padding: 0, margin: "10px 0 0" }} disabled={inviting}>
                 <legend className="small" style={{ padding: 0 }}>{t("detail.inviteRoleLabel")}</legend>
-                {["member", "participant"].map((r) => (
+                {INVITE_ROLES.map(([r, label]) => (
                   <label key={r} className="small" style={{ display: "flex", gap: 6, alignItems: "flex-start", marginTop: 4 }}>
                     <input type="radio" name="invite-role" value={r} checked={inviteRole === r} onChange={() => setInviteRole(r)} />
-                    <span>{t(r === "member" ? "detail.inviteRoleMember" : "detail.inviteRoleParticipant")}</span>
+                    <span>{t(label)}</span>
                   </label>
                 ))}
               </fieldset>
@@ -429,6 +443,9 @@ export default function OrganizationPage() {
                     <button type="button" className="btn btn-ghost btn-small" aria-expanded={openList === ch.id} onClick={() => setOpenList(openList === ch.id ? null : ch.id)}>
                       {openList === ch.id ? t("detail.challengeParticipantsHide") : t("detail.challengeParticipants")}
                     </button>
+                  )}
+                  {ch.closed && (
+                    <Link className="btn btn-ghost btn-small" to={routes.organizations.challengeContributions(id, ch.id)}>{t("contributions.open")}</Link>
                   )}
                   {ch.can_edit_texts && (
                     <Link className="btn btn-outline btn-small" to={routes.organizations.challengeEdit(id, ch.id)}>{t("detail.challengeEdit")}</Link>

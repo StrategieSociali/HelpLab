@@ -6,7 +6,8 @@
     "roles": {
       "referent": "Coordinator",
       "member": "Member",
-      "participant": "Participant"
+      "participant": "Participant",
+      "operator": "Operator"
     },
     "statuses": {
       "invited": "Invitation pending",
@@ -54,7 +55,8 @@
     "requestLink": "Register an organization",
     "loadError": "Your organizations could not be loaded.",
     "invitedAs": "Invited as {{role}}",
-    "participantNote": "As a participant you play the closed-door events and challenges you are put in; you don't see the organization's area."
+    "participantNote": "As a participant you play the closed-door events and challenges you are put in; you don't see the organization's area.",
+    "operatorNote": "As an operator you support people in the closed-door events and challenges the coordinator puts you in; you don't see the other projects or the organization's area."
   },
   "detail": {
     "notFound": "Organization not found, or you are not a member.",
@@ -136,7 +138,9 @@
     "challengeOutOfGame": "Outside the game",
     "challengeParticipants": "Participants",
     "challengeParticipantsHide": "Close the list",
-    "challengeInEvent": "The participant list is the event's one"
+    "challengeInEvent": "The participant list is the event's one",
+    "inviteRoleOperator": "Operator: supports people only in the closed-door projects you put them in, manages their participant list and sees their contributions",
+    "makeOperator": "Make operator"
   },
   "choice": {
     "label": "On behalf of",
@@ -217,10 +221,42 @@
     "addLabel": "Add a person",
     "addPlaceholder": "Choose among the organization's members…",
     "add": "Add",
-    "addAll": "Add everyone ({{count}})",
+    "addAll": "Add all participants ({{count}})",
     "noCandidates": "Every member of the organization is already on the list.",
     "loadError": "The list could not be loaded.",
     "notFoundHint": "Can't find someone?",
-    "inviteLink": "Invite them from the organization's page"
+    "inviteLink": "Invite them from the organization's page",
+    "introOperator": "Only the people on this list can see and play what is closed-door. You can add and remove participants; a coordinator adds operators and members.",
+    "noCandidatesOperator": "Every participant of the organization is already on the list. To invite others, ask a coordinator."
+  },
+  "work": {
+    "open": "Your projects",
+    "title": "Your projects in «{{name}}»",
+    "intro": "The closed-door events and challenges you work on as an operator.",
+    "empty": "You are not in any project yet: a coordinator of the organization puts you in.",
+    "notFound": "Organization not found, or you are not an operator there.",
+    "events": "Events",
+    "challenges": "Stand-alone challenges",
+    "view": "View",
+    "submit": "Send a contribution",
+    "draft": "In preparation: not published yet",
+    "participants": "Participants",
+    "participantsHide": "Close the list",
+    "noChallenges": "No linked challenges."
+  },
+  "contributions": {
+    "open": "Contributions",
+    "back": "Back",
+    "title": "Contributions",
+    "intro": "The contributions sent to this closed-door challenge. You can only read them here.",
+    "empty": "No contributions yet.",
+    "notFound": "Challenge not found, or you are not part of it.",
+    "task": "Task: {{title}}",
+    "more": "Load more",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
   }
 }

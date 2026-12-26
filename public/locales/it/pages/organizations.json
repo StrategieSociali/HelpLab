@@ -6,7 +6,8 @@
     "roles": {
       "referent": "Referente",
       "member": "Membro",
-      "participant": "Partecipante"
+      "participant": "Partecipante",
+      "operator": "Operatore"
     },
     "statuses": {
       "invited": "Invito in attesa",
@@ -54,7 +55,8 @@
     "requestLink": "Registra un'organizzazione",
     "loadError": "Non riesco a caricare le tue organizzazioni.",
     "invitedAs": "Invito come {{role}}",
-    "participantNote": "Come partecipante giochi gli eventi e le sfide a porte chiuse in cui ti mettono; non vedi l'area dell'organizzazione."
+    "participantNote": "Come partecipante giochi gli eventi e le sfide a porte chiuse in cui ti mettono; non vedi l'area dell'organizzazione.",
+    "operatorNote": "Come operatore segui le persone negli eventi e nelle sfide a porte chiuse in cui ti mette il referente; non vedi gli altri progetti né l'area dell'organizzazione."
   },
   "detail": {
     "notFound": "Organizzazione non trovata, oppure non ne fai parte.",
@@ -136,7 +138,9 @@
     "challengeOutOfGame": "Fuori dal gioco",
     "challengeParticipants": "Partecipanti",
     "challengeParticipantsHide": "Chiudi l'elenco",
-    "challengeInEvent": "L'elenco dei partecipanti è quello dell'evento"
+    "challengeInEvent": "L'elenco dei partecipanti è quello dell'evento",
+    "inviteRoleOperator": "Operatore: segue le persone nei soli progetti a porte chiuse in cui lo metti, ne gestisce l'elenco dei partecipanti e ne vede i contributi",
+    "makeOperator": "Rendi operatore"
   },
   "choice": {
     "label": "A nome di",
@@ -217,10 +221,42 @@
     "addLabel": "Aggiungi una persona",
     "addPlaceholder": "Scegli tra i membri dell'organizzazione…",
     "add": "Aggiungi",
-    "addAll": "Aggiungi tutti ({{count}})",
+    "addAll": "Aggiungi tutti i partecipanti ({{count}})",
     "noCandidates": "Tutti i membri dell'organizzazione sono già nell'elenco.",
     "loadError": "L'elenco non si è potuto caricare.",
     "notFoundHint": "Non trovi una persona?",
-    "inviteLink": "Invitala dalla pagina dell'organizzazione"
+    "inviteLink": "Invitala dalla pagina dell'organizzazione",
+    "introOperator": "Solo le persone in questo elenco possono vedere e giocare ciò che è a porte chiuse. Puoi aggiungere e togliere i partecipanti; operatori e membri li mette un referente.",
+    "noCandidatesOperator": "Tutti i partecipanti dell'organizzazione sono già nell'elenco. Per invitarne altri, chiedi a un referente."
+  },
+  "work": {
+    "open": "I tuoi progetti",
+    "title": "I tuoi progetti in «{{name}}»",
+    "intro": "Gli eventi e le sfide a porte chiuse in cui lavori come operatore.",
+    "empty": "Non sei ancora in nessun progetto: ti ci mette un referente dell'organizzazione.",
+    "notFound": "Organizzazione non trovata, oppure non ne sei operatore.",
+    "events": "Eventi",
+    "challenges": "Sfide che stanno da sole",
+    "view": "Visualizza",
+    "submit": "Invia un contributo",
+    "draft": "In preparazione: non è ancora pubblicato",
+    "participants": "Partecipanti",
+    "participantsHide": "Chiudi l'elenco",
+    "noChallenges": "Nessuna sfida collegata."
+  },
+  "contributions": {
+    "open": "Contributi",
+    "back": "Indietro",
+    "title": "Contributi",
+    "intro": "I contributi inviati a questa sfida a porte chiuse. Qui si leggono soltanto.",
+    "empty": "Nessun contributo, per ora.",
+    "notFound": "Sfida non trovata, oppure non ne fai parte.",
+    "task": "Compito: {{title}}",
+    "more": "Carica altri",
+    "status": {
+      "pending": "In attesa",
+      "approved": "Approvato",
+      "rejected": "Rifiutato"
+    }
   }
 }

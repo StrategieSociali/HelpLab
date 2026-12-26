@@ -58,6 +58,8 @@ import AdminConsents from "./pages/admin/AdminConsents";
 import AdminAccountDeletion from "./pages/admin/AdminAccountDeletion";
 import OrganizerRequest from "./pages/organizations/OrganizerRequest";
 import OrganizationPage from "./pages/organizations/OrganizationPage";
+import OperatorWorkPage from "./pages/organizations/OperatorWorkPage";
+import ChallengeContributions from "./pages/organizations/ChallengeContributions";
 import EditOrganizationChallenge from "./pages/organizations/EditOrganizationChallenge";
 
 // ──  EVENTI (sprint events v1.1) ──────────────────────────────────────────
@@ -234,6 +236,22 @@ export default function App() {
                 element={
                   <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
                     <OrganizationPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path={routes.organizations.work()}
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'sponsor']}>
+                    <OperatorWorkPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path={routes.organizations.challengeContributions()}
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                    <ChallengeContributions />
                   </ProtectedRoute>
                 }
               />

@@ -22,6 +22,7 @@
  *         sotto il menu compare il collegamento al modulo di invito (rilievo PM
  *         26/12/2026: chi cerca una persona di fuori nel menu non la trova e non sa
  *         dove si invita). Null se chi guarda non può invitare.
+ *   asOperator {boolean}  chi guarda è un operatore: aggiunge solo i partecipanti
  *   inviteNewTab {boolean}  apre l'invito in una scheda nuova, per non perdere le
  *         modifiche non salvate della pagina
  */
@@ -35,7 +36,7 @@ function beError(err) {
   return err?.response?.data?.error || null;
 }
 
-export default function ParticipantsList({ kind, id, bare = false, inviteOrgId = null, inviteNewTab = false }) {
+export default function ParticipantsList({ kind, id, bare = false, inviteOrgId = null, inviteNewTab = false, asOperator = false }) {
   const { t, ready } = useTranslation("pages/organizations", { useSuspense: false });
   const [data, setData] = useState(null);
   const [loadError, setLoadError] = useState(false);
@@ -72,10 +73,14 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
     setSelected("");
   });
 
+  // Solo i partecipanti: «Aggiungi tutti» non deve aprire il progetto agli operatori e
+  // agli altri membri, che si aggiungono uno per uno (8b, passo 4a)
+  const allParticipants = (data?.candidates ?? []).filter((c) => c.role === "participant");
+
   // Una classe intera: uno alla volta, così un rifiuto non blocca gli altri
   // e l'errore dice quale riga non è entrata
   const addAll = () => run(async () => {
-    for (const c of data.candidates) await addParticipant(kind, id, c.user_id);
+    for (const c of allParticipants) await addParticipant(kind, id, c.user_id);
   });
 
   const remove = (p) => {
@@ -92,7 +97,7 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
       {data && (
         <>
           <p className="small muted" style={{ marginTop: 0 }}>
-            {data.can_edit ? t("participants.intro") : t("participants.introReadOnly")}
+            {data.can_edit ? t(asOperator ? "participants.introOperator" : "participants.intro") : t("participants.introReadOnly")}
           </p>
 
           {data.items.length === 0 ? (
@@ -107,7 +112,8 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
                       ? <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>{t(`common.roles.${p.role}`, p.role)}</span>
                       : <span className="small muted">({t("participants.notCounting")})</span>}
                   </div>
-                  {data.can_edit && (
+                  {/* L'operatore toglie solo i partecipanti: lo dice il BE */}
+                  {data.can_edit && p.can_remove !== false && (
                     <button type="button" className="btn btn-ghost btn-small" disabled={busy} onClick={() => remove(p)}>
                       {t("participants.remove")}
                     </button>
@@ -119,7 +125,7 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
 
           {data.can_edit && (
             data.candidates.length === 0 ? (
-              <p className="small muted">{t("participants.noCandidates")}</p>
+              <p className="small muted">{t(asOperator ? "participants.noCandidatesOperator" : "participants.noCandidates")}</p>
             ) : (
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                 <select
@@ -140,9 +146,9 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
                 <button type="button" className="btn btn-outline btn-small" disabled={busy || !selected} onClick={add}>
                   {t("participants.add")}
                 </button>
-                {data.candidates.length > 1 && (
+                {allParticipants.length > 1 && (
                   <button type="button" className="btn btn-ghost btn-small" disabled={busy} onClick={addAll}>
-                    {t("participants.addAll", { count: data.candidates.length })}
+                    {t("participants.addAll", { count: allParticipants.length })}
                   </button>
                 )}
               </div>
