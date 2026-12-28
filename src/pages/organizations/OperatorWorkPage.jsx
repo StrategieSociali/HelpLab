@@ -9,6 +9,9 @@
  * - Per ogni progetto: l'elenco dei partecipanti, che può cambiare solo per le persone
  *   col ruolo di partecipante, e i contributi in sola lettura.
  * - Nelle sfide fuori dal gioco può anche inviare contributi (un registro lo compila lui).
+ * - Con i permessi accesi dall'admin (passo 4b): crea un evento chiuso e modifica quelli
+ *   in cui lavora; legge il loro rapporto d'impatto, a evento pubblicato o concluso.
+ *   Pubblica sempre il referente.
  * - Una sfida dentro un evento usa l'elenco dell'evento: il pulsante è uno solo.
  */
 import React, { useCallback, useEffect, useState } from "react";
@@ -80,6 +83,9 @@ export default function OperatorWorkPage() {
           <>
             <h2 className="dynamic-title" style={{ margin: "12px 0 4px" }}>{t("work.title", { name: org.name })}</h2>
             <p className="muted">{t("work.intro")}</p>
+            {org.can_edit_events && (
+              <Link className="btn btn-primary" style={{ margin: "8px 0 20px" }} to={`${routes.events.create}?org=${org.id}`}>{t("work.newEvent")}</Link>
+            )}
 
             {org.events.length + org.challenges.length === 0 && <div className="callout neutral">{t("work.empty")}</div>}
 
@@ -97,6 +103,12 @@ export default function OperatorWorkPage() {
                     </div>
                     <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {listButton(key)}
+                      {org.can_edit_events && ev.status !== "ended" && (
+                        <Link className="btn btn-outline btn-small" to={routes.events.edit(ev.id)}>{t("work.edit")}</Link>
+                      )}
+                      {org.can_read_reports && visible && (
+                        <Link className="btn btn-ghost btn-small" to={routes.events.report(ev.id)}>{t("work.report")}</Link>
+                      )}
                       {visible && <Link className="btn btn-ghost btn-small" to={routes.events.detail(ev.slug || ev.id)}>{t("work.view")}</Link>}
                     </div>
                   </div>

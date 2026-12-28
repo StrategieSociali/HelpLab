@@ -55,7 +55,8 @@ export async function getMyOrganizations() {
 /**
  * Enti di cui sono operatore, con gli eventi e le sfide chiuse in cui lavoro (8b, passo
  * 4a). Non stanno in getMyOrganizations: quelli sono gli enti a nome dei quali si agisce.
- * [{ id, name, logo_url, events: [{ id, name, status, ..., challenges }], challenges }]
+ * `can_edit_events` e `can_read_reports`: i permessi accesi dall'admin (passo 4b).
+ * [{ id, name, logo_url, can_edit_events, can_read_reports, events: [{ id, name, status, ..., challenges }], challenges }]
  */
 export async function getMyWork() {
   const res = await api.get(API_PATHS.myWork());
@@ -135,6 +136,16 @@ export async function adminGetOrganizations() {
 /** @param {{ name?: string, sponsor_id?: number|null }} body */
 export async function adminUpdateOrganization(id, body) {
   const res = await api.patch(API_PATHS.adminOrganization(id), body);
+  return res.data;
+}
+
+/**
+ * Permessi di un operatore (8b, passo 4b): li cambia solo l'admin, il referente li vede
+ * nell'elenco dei membri (`permissions`). Tornano spenti se cambia ruolo o esce.
+ * @param {{ can_edit_events?: boolean, can_read_reports?: boolean }} body
+ */
+export async function adminSetOperatorPermissions(id, memberId, body) {
+  const res = await api.patch(API_PATHS.adminOperatorPermissions(id, memberId), body);
   return res.data;
 }
 

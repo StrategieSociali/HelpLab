@@ -18,15 +18,20 @@
  * - L'event.id viene salvato in stato prima di qualsiasi chiamata step 2,
  *   così il retry chiama solo POST /events/:id/challenges senza ricreare.
  *
+ * OPERATORE (8b, passo 4b): arriva da «I tuoi progetti» con ?org=<id>. Se in quella
+ * organizzazione può creare eventi, l'evento è suo di partenza e sempre a porte chiuse: non
+ * c'è nulla da scegliere. Alla fine torna ai suoi progetti, dove trova la bozza.
+ *
  * ROUTE: /dashboard/eventi/crea
  * ACCESSO: qualsiasi utente autenticato (BE crea in draft, admin approva)
  */
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { isAdmin } from "@/utils/roles";
 import { createEvent, linkChallengeToEvent } from "@/api/events.api";
+import { getMyWork } from "@/api/organizations.api";
 import { apiErrorMessage } from "@/utils/apiError";
 import { routes } from "@/routes";
 import StepEventDetails from "./steps/StepEventDetails";
@@ -52,8 +57,16 @@ export default function CreateEvent() {
   const { user }    = useAuth();
   const isAdminUser = isAdmin(user?.role);
 
-  // Dopo la creazione: admin → gestione eventi, utente → i miei eventi
-  const postCreateRoute = isAdminUser ? routes.admin.events : routes.events.mine;
+  // 8b, passo 4b: l'organizzazione in cui chi crea è operatore, se arriva dai suoi progetti
+  const [params] = useSearchParams();
+  const orgParam = params.get("org");
+  // undefined: sto controllando; null: non è un operatore; altrimenti { id, name }
+  const [operatorOrg, setOperatorOrg] = useState(orgParam ? undefined : null);
+
+  // Dopo la creazione: operatore → i suoi progetti, admin → gestione eventi, utente → i miei eventi
+  const postCreateRoute = operatorOrg
+    ? routes.organizations.work(operatorOrg.id)
+    : isAdminUser ? routes.admin.events : routes.events.mine;
 
   const [step, setStep]   = useState(1);
   const [draft, setDraft] = useState({ ...EMPTY_DRAFT });
@@ -68,6 +81,20 @@ export default function CreateEvent() {
   const [createdEventSlug, setCreatedEventSlug] = useState(null);
   // Challenge che non è stato possibile collegare (per retry selettivo)
   const [failedChallengeIds, setFailedChallengeIds] = useState([]);
+
+  useEffect(() => {
+    if (!orgParam) return undefined;
+    let alive = true;
+    getMyWork()
+      .then((items) => {
+        if (!alive) return;
+        const org = items.find((o) => String(o.id) === orgParam && o.can_edit_events) ?? null;
+        setOperatorOrg(org);
+        if (org) setDraft((d) => ({ ...d, organization_id: org.id, closed: true }));
+      })
+      .catch(() => { if (alive) setOperatorOrg(null); });
+    return () => { alive = false; };
+  }, [orgParam]);
 
   const set  = (patch) => setDraft((d) => ({ ...d, ...patch }));
   const next = () => setStep((s) => Math.min(TOTAL_STEPS, s + 1));
@@ -178,6 +205,10 @@ export default function CreateEvent() {
   }
 
   // ── Render ────────────────────────────────────────────────────────────
+  if (operatorOrg === undefined) {
+    return <section className="page-section page-text"><div className="container">Caricamento…</div></section>;
+  }
+
   return (
     <section className="page-section page-text">
       <div className="container">
@@ -209,8 +240,8 @@ export default function CreateEvent() {
 
         {/* Contenuto step */}
         <div className="card" style={{ padding: "20px 24px" }}>
-          {step === 1 && <StepEventDetails value={draft} onChange={set} />}
-          {step === 2 && <StepEventChallenges value={draft} onChange={set} isAdmin={isAdminUser} />}
+          {step === 1 && <StepEventDetails value={draft} onChange={set} operatorOrg={operatorOrg} />}
+          {step === 2 && <StepEventChallenges value={draft} onChange={set} isAdmin={isAdminUser} asOperator={!!operatorOrg} />}
         </div>
 
         {/* Errore submit */}

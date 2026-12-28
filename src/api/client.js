@@ -173,6 +173,8 @@ export const API_PATHS = {
   myOrganizationInviteAnswer: (memberId, action) => `/v1/me/organization-invites/${memberId}/${action}`,
   adminOrganizations:        ()             => `/v1/admin/organizations`,
   adminOrganization:         (id)           => `/v1/admin/organizations/${id}`,
+  // 8b, passo 4b: permessi di un operatore
+  adminOperatorPermissions:  (id, memberId) => `/v1/admin/organizations/${id}/members/${memberId}/permissions`,
   // 8b, passo 2b: elenchi dei partecipanti di eventi e sfide a porte chiuse
   participants:              (kind, id)     => `/v1/${kind === "event" ? "events" : "challenges"}/${id}/participants`,
   participant:               (kind, id, userId) => `/v1/${kind === "event" ? "events" : "challenges"}/${id}/participants/${userId}`,

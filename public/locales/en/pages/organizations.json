@@ -140,7 +140,13 @@
     "challengeParticipantsHide": "Close the list",
     "challengeInEvent": "The participant list is the event's one",
     "inviteRoleOperator": "Operator: supports people only in the closed-door projects you put them in, manages their participant list and sees their contributions",
-    "makeOperator": "Make operator"
+    "makeOperator": "Make operator",
+    "permissionsAdmin": "Extra permissions, only in the projects they work on:",
+    "permissionsReadOnly": "Extra permissions, only in the projects they work on (changed by HelpLab):",
+    "permissions": {
+      "can_edit_events": "Creates and edits closed-door events (a coordinator publishes them)",
+      "can_read_reports": "Reads the impact reports of the events"
+    }
   },
   "choice": {
     "label": "On behalf of",
@@ -242,7 +248,10 @@
     "draft": "In preparation: not published yet",
     "participants": "Participants",
     "participantsHide": "Close the list",
-    "noChallenges": "No linked challenges."
+    "noChallenges": "No linked challenges.",
+    "newEvent": "+ New event",
+    "edit": "Edit",
+    "report": "Impact report"
   },
   "contributions": {
     "open": "Contributions",

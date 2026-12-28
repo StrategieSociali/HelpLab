@@ -50,7 +50,7 @@ import { api } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
 import { isAdmin } from "@/utils/roles";
 import { updateEvent, linkChallengeToEvent, unlinkChallengeFromEvent, getLinkableChallenges } from "@/api/events.api";
-import { adminGetOrganizations } from "@/api/organizations.api";
+import { adminGetOrganizations, getMyWork } from "@/api/organizations.api";
 import OrganizationChoice from "@/components/organizations/OrganizationChoice";
 import ParticipantsList from "@/components/organizations/ParticipantsList";
 import { routes } from "@/routes";
@@ -111,6 +111,24 @@ export default function EditEvent() {
   const [selectedToAdd, setSelectedToAdd] = useState(""); // id challenge da aggiungere
   const [challengeBusy, setChallengeBusy] = useState({}); // { [challengeId]: bool }
   const [challengeError, setChallengeError] = useState("");
+
+  // ── Operatore (8b, passo 4b): l'organizzazione in cui lavora a questo evento ──
+  // Cambia da dove torna, cosa può scegliere e l'elenco dei partecipanti.
+  const [operatorOrgId, setOperatorOrgId] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    getMyWork()
+      .then((items) => {
+        const org = items.find((o) => o.events.some((e) => String(e.id) === String(id)));
+        if (alive) setOperatorOrgId(org?.id ?? null);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [id]);
+  const asOperator = operatorOrgId != null;
+  const backRoute = asOperator
+    ? routes.organizations.work(operatorOrgId)
+    : isAdminUser ? routes.admin.events : routes.events.mine;
 
   // ── Co-organizzatori (8a, passo 3) ───────────────────────────────────
   const [coorgs, setCoorgs] = useState([]);
@@ -174,7 +192,7 @@ export default function EditEvent() {
   // Collegare e scollegare: chi non è admin solo in bozza (regola del BE)
   const canLink = event && (isAdminUser || event.status === "draft");
   // Ente: chi non è admin lo cambia solo in bozza; l'admin anche dopo
-  const canChangeOrg = event && canEdit && (isAdminUser || inDraft);
+  const canChangeOrg = event && canEdit && !asOperator && (isAdminUser || inDraft);
   // Toglierlo («a nome mio») solo chi ha creato l'evento, o l'admin
   const isCreator = event && user && String(event.created_by) === String(user.id);
   const canCoorg = event && canEdit && (isAdminUser || inDraft);
@@ -293,7 +311,7 @@ export default function EditEvent() {
         <div className="container">
           <div className="callout error">{loadError}</div>
           <Link
-            to={isAdminUser ? routes.admin.events : routes.events.mine}
+            to={backRoute}
             className="btn btn-outline"
             style={{ marginTop: 16, display: "inline-block" }}
           >
@@ -312,7 +330,7 @@ export default function EditEvent() {
         {/* Header */}
         <div style={{ marginBottom: 20 }}>
           <Link
-            to={isAdminUser ? routes.admin.events : routes.events.mine}
+            to={backRoute}
             className="muted small"
             style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 4, marginBottom: 10 }}
           >
@@ -373,8 +391,8 @@ export default function EditEvent() {
                   />
                 ) : event.organization ? (
                   <div className="muted small">
-                    A nome dell'organizzazione <strong>{event.organization.name}</strong>. L'organizzazione si
-                    cambia solo finché l'evento è in bozza.
+                    A nome dell'organizzazione <strong>{event.organization.name}</strong>.
+                    {!asOperator && " L'organizzazione si cambia solo finché l'evento è in bozza."}
                   </div>
                 ) : null}
 
@@ -566,7 +584,9 @@ export default function EditEvent() {
               <p className="muted small" style={{ marginBottom: 16 }}>
                 Le sfide collegate sono visibili ai partecipanti nella pagina evento.
                 {canLink
-                  ? event.organization_id != null && !isAdminUser
+                  ? asOperator
+                    ? " Qui trovi solo le sfide a porte chiuse in cui lavori già: le altre le collega un referente. Se togli una sfida che stava solo in questo evento, per rimetterla serve un referente."
+                    : event.organization_id != null && !isAdminUser
                     ? " Qui trovi le sfide aperte dell'organizzazione: le altre le collega l'admin."
                     : !isAdminUser
                     ? " Qui trovi le sfide aperte che hai proposto tu: le altre le collega l'admin."
@@ -669,7 +689,7 @@ export default function EditEvent() {
 
             {/* ── Elenco dei partecipanti (porte chiuse, 8b passo 2b) ─── */}
             {event.closed && event.organization_id != null && (
-              <div style={{ marginTop: 20 }}><ParticipantsList kind="event" id={event.id} inviteOrgId={isAdminUser ? null : event.organization_id} inviteNewTab /></div>
+              <div style={{ marginTop: 20 }}><ParticipantsList kind="event" id={event.id} inviteOrgId={isAdminUser || asOperator ? null : event.organization_id} inviteNewTab asOperator={asOperator} /></div>
             )}
           </>
         )}

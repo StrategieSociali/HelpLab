@@ -10,6 +10,9 @@
  *   Si invita come membro o come partecipante (8b, passo 2b): il partecipante
  *   gioca solo eventi e sfide a porte chiuse e questa pagina non la vede. L'operatore
  *   (passo 4a) nemmeno: la sua è OperatorWorkPage, con i soli progetti in cui lavora.
+ * - Permessi dell'operatore (8b, passo 4b): crea e modifica eventi, legge i report. Li
+ *   accende solo l'admin, da qui; il referente li vede, un membro semplice no (il BE non
+ *   glieli manda).
  * - Sfide chiuse che stanno da sole: il loro elenco dei partecipanti (ParticipantsList).
  *   L'ultimo referente non si toglie e non si declassa: la regola la fa il BE,
  *   qui si nasconde solo il pulsante che darebbe un rifiuto certo.
@@ -41,6 +44,7 @@ import {
   updateOrganization,
   getOrganizationChallenges,
   adminSetChallengeOrganization,
+  adminSetOperatorPermissions,
 } from "@/api/organizations.api";
 import { getAdminEvents, updateEvent } from "@/api/events.api";
 import { api, API_PATHS } from "@/api/client";
@@ -250,6 +254,20 @@ export default function OrganizationPage() {
     }
   };
 
+  // 8b, passo 4b: un permesso alla volta, si salva subito
+  const setPermission = async (m, key, value) => {
+    setBusyMember(m.member_id);
+    setNotice(null);
+    try {
+      await adminSetOperatorPermissions(id, m.member_id, { [key]: value });
+    } catch (err) {
+      setNotice({ type: "error", text: beError(err) || t("common.genericError") });
+    } finally {
+      await loadMembers();
+      setBusyMember(null);
+    }
+  };
+
   return (
     <section className="page-section page-text">
       <div className="container" style={{ maxWidth: 860 }}>
@@ -342,6 +360,24 @@ export default function OrganizationPage() {
                       ? <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>{t(`common.roles.${m.role}`)}</span>
                       : <span className="chip chip-warning" style={{ whiteSpace: "nowrap" }}>{t("common.statuses.invited")}</span>}
                     {m.invited_by && <div className="small muted">{t("detail.invitedBy", { name: m.invited_by })}</div>}
+                    {m.permissions && (
+                      <fieldset style={{ border: 0, padding: 0, margin: "8px 0 0" }}>
+                        <legend className="small muted" style={{ padding: 0 }}>
+                          {user?.role === "admin" ? t("detail.permissionsAdmin") : t("detail.permissionsReadOnly")}
+                        </legend>
+                        {["can_edit_events", "can_read_reports"].map((key) => (
+                          <label key={key} className="small" style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 4 }}>
+                            <input
+                              type="checkbox"
+                              checked={!!m.permissions[key]}
+                              disabled={user?.role !== "admin" || busy}
+                              onChange={(e) => setPermission(m, key, e.target.checked)}
+                            />
+                            <span>{t(`detail.permissions.${key}`)}</span>
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
                   </div>
 
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>

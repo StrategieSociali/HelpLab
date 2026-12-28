@@ -25,7 +25,7 @@ const NAME_MIN = 5;
 // e produceva un 400 apparentemente immotivato (B20, 6/8).
 const DESCRIPTION_MIN = 20;
 
-export default function StepEventDetails({ value = {}, onChange }) {
+export default function StepEventDetails({ value = {}, onChange, operatorOrg = null }) {
   const v   = value || {};
   const set = (patch) => onChange(patch);
 
@@ -52,21 +52,27 @@ export default function StepEventDetails({ value = {}, onChange }) {
         {/* A NOME DI CHI (8a, passo 3): compare solo a chi è membro di un ente.
             Cambiare ente toglie le sfide scelte al passo 2: quelle collegabili
             dipendono dall'ente dell'evento. */}
-        <OrganizationChoice
+        {operatorOrg && (
+          <div className="callout neutral">
+            Evento a porte chiuse dell'organizzazione <strong>{operatorOrg.name}</strong>. Nasce in bozza e
+            sei già nel suo elenco; lo pubblica un referente.
+          </div>
+        )}
+        {!operatorOrg && <OrganizationChoice
           value={v.organization_id ?? null}
           onChange={(id) => set({ organization_id: id, challengeIds: [] })}
           context="event"
-        />
+        />}
 
         {/* PORTA (8b, passo 2a): solo alla creazione, e cambiarla toglie le sfide
             scelte, perché un evento chiuso accetta solo sfide chiuse.
             EditEvent non usa questo passo: in modifica la porta la cambia solo l'admin. */}
-        <AccessChoice
+        {!operatorOrg && <AccessChoice
           kind="event"
           orgId={v.organization_id ?? null}
           closed={!!v.closed}
           onChange={(patch) => set({ ...patch, challengeIds: [] })}
-        />
+        />}
 
         {/* NOME */}
         <label>

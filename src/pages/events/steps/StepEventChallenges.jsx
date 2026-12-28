@@ -34,7 +34,7 @@
 import React, { useEffect, useState } from "react";
 import { api, API_PATHS } from "@/api/client";
 
-export default function StepEventChallenges({ value = {}, onChange, isAdmin = false }) {
+export default function StepEventChallenges({ value = {}, onChange, isAdmin = false, asOperator = false }) {
   const v   = value || {};
   const set = (patch) => onChange(patch);
   const orgId = v.organization_id ?? null;
@@ -124,8 +124,9 @@ export default function StepEventChallenges({ value = {}, onChange, isAdmin = fa
 
       {!linkLater && orgId != null && (
         <p className="muted small" style={{ marginBottom: 12 }}>
-          A un evento dell'organizzazione si collegano solo le sfide aperte dell'organizzazione. Le altre
-          le collega l'admin.
+          {asOperator
+            ? "Trovi solo le sfide a porte chiuse in cui lavori già. Le altre dell'organizzazione le collega un referente."
+            : "A un evento dell'organizzazione si collegano solo le sfide aperte dell'organizzazione. Le altre le collega l'admin."}
         </p>
       )}
 
