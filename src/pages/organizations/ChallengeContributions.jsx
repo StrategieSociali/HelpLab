@@ -30,6 +30,7 @@ export default function ChallengeContributions() {
   const [error, setError] = useState(null); // chiave da tradurre
   const [comuniById, setComuniById] = useState(null);
   const [canEvaluate, setCanEvaluate] = useState(false);
+  const [inGame, setInGame] = useState(true);
   const [notes, setNotes] = useState({}); // { [id]: nota }
   const [deciding, setDeciding] = useState(null); // id in corso
   const [rowError, setRowError] = useState(null); // { id, text }
@@ -44,6 +45,7 @@ export default function ChallengeContributions() {
       .then(([detail, page]) => {
         if (!alive) return;
         setTitle(detail.data?.title ?? "");
+        setInGame(detail.data?.in_game !== false);
         setItems(page.items);
         setCursor(page.nextCursor);
         setCanEvaluate(page.canEvaluate);
@@ -97,7 +99,7 @@ export default function ChallengeContributions() {
         {items && (
           <>
             <p className="muted" style={{ marginBottom: 16 }}>{t(canEvaluate ? "contributions.introEvaluate" : "contributions.intro")}</p>
-            {items.length === 0 && <div className="callout neutral">{t("contributions.empty")}</div>}
+            {items.length === 0 && <div className="callout neutral">{t(canEvaluate ? "contributions.empty" : inGame ? "contributions.emptyVisible" : "contributions.emptyVisibleOutOfGame")}</div>}
             <div style={{ display: "grid", gap: 12 }}>
               {items.map((s) => (
                 <div key={s.id} className="card" style={{ padding: 16 }}>

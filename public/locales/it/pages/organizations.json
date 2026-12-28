@@ -267,6 +267,8 @@
     "reject": "Rifiuta",
     "alreadyDecided": "Questo contributo è già stato valutato, o non puoi più farlo. Ricarica la pagina.",
     "empty": "Nessun contributo, per ora.",
+    "emptyVisible": "Nessun contributo che tu possa vedere. Quelli privati li vedono solo il giudice assegnato e l'admin.",
+    "emptyVisibleOutOfGame": "Nessun contributo che tu possa vedere. Quelli privati li vede solo chi valuta.",
     "notFound": "Sfida non trovata, oppure non ne fai parte.",
     "task": "Compito: {{title}}",
     "more": "Carica altri",

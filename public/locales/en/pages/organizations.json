@@ -267,6 +267,8 @@
     "reject": "Reject",
     "alreadyDecided": "This contribution has already been reviewed, or you can no longer do it. Reload the page.",
     "empty": "No contributions yet.",
+    "emptyVisible": "No contributions you can see. Only the assigned judge and the admin see private ones.",
+    "emptyVisibleOutOfGame": "No contributions you can see. Only those who review them see private ones.",
     "notFound": "Challenge not found, or you are not part of it.",
     "task": "Task: {{title}}",
     "more": "Load more",
