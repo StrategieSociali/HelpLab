@@ -365,7 +365,7 @@ export default function OrganizationPage() {
                         <legend className="small muted" style={{ padding: 0 }}>
                           {user?.role === "admin" ? t("detail.permissionsAdmin") : t("detail.permissionsReadOnly")}
                         </legend>
-                        {["can_edit_events", "can_read_reports"].map((key) => (
+                        {["can_edit_events", "can_read_reports", "can_evaluate"].map((key) => (
                           <label key={key} className="small" style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 4 }}>
                             <input
                               type="checkbox"
@@ -481,7 +481,7 @@ export default function OrganizationPage() {
                       {openList === ch.id ? t("detail.challengeParticipantsHide") : t("detail.challengeParticipants")}
                     </button>
                   )}
-                  {ch.closed && (
+                  {(ch.closed || ch.in_game === false) && (
                     <Link className="btn btn-ghost btn-small" to={routes.organizations.challengeContributions(id, ch.id)}>{t("contributions.open")}</Link>
                   )}
                   {ch.can_edit_texts && (

@@ -146,7 +146,8 @@
     "permissionsReadOnly": "Permessi in più, solo nei progetti in cui lavora (li cambia HelpLab):",
     "permissions": {
       "can_edit_events": "Crea e modifica eventi a porte chiuse (li pubblica un referente)",
-      "can_read_reports": "Legge i rapporti d'impatto degli eventi"
+      "can_read_reports": "Legge i rapporti d'impatto degli eventi",
+      "can_evaluate": "Valuta i contributi nelle sfide fuori dal gioco, mai i propri"
     }
   },
   "choice": {
@@ -258,7 +259,13 @@
     "open": "Contributi",
     "back": "Indietro",
     "title": "Contributi",
-    "intro": "I contributi inviati a questa sfida a porte chiuse. Qui si leggono soltanto.",
+    "intro": "I contributi inviati a questa sfida. Qui si leggono soltanto.",
+    "introEvaluate": "I contributi inviati a questa sfida, fuori dal gioco. Approva o rifiuta quelli in attesa: non danno punti e non entrano nei totali di HelpLab.",
+    "own": "È un tuo contributo: lo valuta un'altra persona.",
+    "note": "Nota (facoltativa)",
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "alreadyDecided": "Questo contributo è già stato valutato, o non puoi più farlo. Ricarica la pagina.",
     "empty": "Nessun contributo, per ora.",
     "notFound": "Sfida non trovata, oppure non ne fai parte.",
     "task": "Compito: {{title}}",

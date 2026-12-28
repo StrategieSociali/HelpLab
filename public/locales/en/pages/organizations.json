@@ -146,7 +146,8 @@
     "permissionsReadOnly": "Extra permissions, only in the projects they work on (changed by HelpLab):",
     "permissions": {
       "can_edit_events": "Creates and edits closed-door events (a coordinator publishes them)",
-      "can_read_reports": "Reads the impact reports of the events"
+      "can_read_reports": "Reads the impact reports of the events",
+      "can_evaluate": "Reviews contributions in challenges outside the game, never their own"
     }
   },
   "choice": {
@@ -258,7 +259,13 @@
     "open": "Contributions",
     "back": "Back",
     "title": "Contributions",
-    "intro": "The contributions sent to this closed-door challenge. You can only read them here.",
+    "intro": "The contributions sent to this challenge. You can only read them here.",
+    "introEvaluate": "The contributions sent to this challenge, outside the game. Approve or reject the pending ones: they give no points and do not count in HelpLab's totals.",
+    "own": "This is your own contribution: someone else reviews it.",
+    "note": "Note (optional)",
+    "approve": "Approve",
+    "reject": "Reject",
+    "alreadyDecided": "This contribution has already been reviewed, or you can no longer do it. Reload the page.",
     "empty": "No contributions yet.",
     "notFound": "Challenge not found, or you are not part of it.",
     "task": "Task: {{title}}",

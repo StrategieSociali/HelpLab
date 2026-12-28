@@ -55,7 +55,7 @@ export async function getMyOrganizations() {
 /**
  * Enti di cui sono operatore, con gli eventi e le sfide chiuse in cui lavoro (8b, passo
  * 4a). Non stanno in getMyOrganizations: quelli sono gli enti a nome dei quali si agisce.
- * `can_edit_events` e `can_read_reports`: i permessi accesi dall'admin (passo 4b).
+ * `can_edit_events`, `can_read_reports` (passo 4b) e `can_evaluate` (5b): i permessi accesi dall'admin.
  * [{ id, name, logo_url, can_edit_events, can_read_reports, events: [{ id, name, status, ..., challenges }], challenges }]
  */
 export async function getMyWork() {
@@ -63,10 +63,19 @@ export async function getMyWork() {
   return res.data?.items ?? [];
 }
 
-/** Contributi di una sfida, a pagine. Per una sfida chiusa: solo a chi sta dentro. */
+/**
+ * Contributi di una sfida, a pagine. Per una sfida chiusa: solo a chi sta dentro.
+ * `canEvaluate`: chi legge può valutarli (fuori dal gioco; 8b, passo 5b).
+ */
 export async function getChallengeContributions(challengeId, cursor = null) {
   const res = await api.get(API_PATHS.challengeSubmissions(challengeId), { params: { limit: 20, ...(cursor ? { cursor } : {}) } });
-  return { items: res.data?.items ?? [], nextCursor: res.data?.nextCursor ?? null };
+  return { items: res.data?.items ?? [], nextCursor: res.data?.nextCursor ?? null, canEvaluate: !!res.data?.can_evaluate };
+}
+
+/** Approva o rifiuta un contributo fuori dal gioco (8b, passo 5b). */
+export async function evaluateContribution(submissionId, decision, note) {
+  const res = await api.post(API_PATHS.submitReview(submissionId), { decision, ...(note ? { note } : {}) });
+  return res.data;
 }
 
 export async function getOrganization(id) {
@@ -142,7 +151,7 @@ export async function adminUpdateOrganization(id, body) {
 /**
  * Permessi di un operatore (8b, passo 4b): li cambia solo l'admin, il referente li vede
  * nell'elenco dei membri (`permissions`). Tornano spenti se cambia ruolo o esce.
- * @param {{ can_edit_events?: boolean, can_read_reports?: boolean }} body
+ * @param {{ can_edit_events?: boolean, can_read_reports?: boolean, can_evaluate?: boolean }} body
  */
 export async function adminSetOperatorPermissions(id, memberId, body) {
   const res = await api.patch(API_PATHS.adminOperatorPermissions(id, memberId), body);
