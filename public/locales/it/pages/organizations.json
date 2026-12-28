@@ -139,6 +139,7 @@
     "challengeParticipants": "Partecipanti",
     "challengeParticipantsHide": "Chiudi l'elenco",
     "challengeInEvent": "L'elenco dei partecipanti è quello dell'evento",
+    "challengeJudgeMissing": "Manca il giudice: lo assegna HelpLab. Le persone possono già partecipare; i contributi da valutare restano in attesa.",
     "inviteRoleOperator": "Operatore: segue le persone nei soli progetti a porte chiuse in cui lo metti, ne gestisce l'elenco dei partecipanti e ne vede i contributi",
     "makeOperator": "Rendi operatore",
     "permissionsAdmin": "Permessi in più, solo nei progetti in cui lavora:",

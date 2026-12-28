@@ -325,6 +325,7 @@ export interface CoverageChallenge {
   coverageCap: number;
   missing: number;
   pendingOffers: number;
+  closed?: boolean; // a porte chiuse: un solo giudice, lo assegna l'admin (8b, passo 5a)
 }
 
 export interface CoverageEvent {
@@ -335,11 +336,27 @@ export interface CoverageEvent {
   coverageCap: number;
   missing: number;
   pendingOffers: number;
+  closed?: boolean; // a porte chiuse: un solo giudice, lo assegna l'admin (8b, passo 5a)
 }
 
 export interface AdminCoverageResponse {
   challenges: CoverageChallenge[];
   events: CoverageEvent[];
+  /** Sfide chiuse in gioco, su fiducia e senza evento: il ricontrollo non le raggiunge. */
+  noRecheck?: { id: number; title: string | null }[];
+}
+
+export interface JudgeGrant {
+  kind: "challenge" | "event";
+  id: number;
+  title: string | null;
+  closed: boolean;
+  inGame: boolean;
+  userId: number;
+  name: string;
+  source: string; // 'admin' | 'opt_in' | 'round_robin' | 'migrated'
+  grantedAt: string | null;
+  valid: boolean; // false = non conta: candidatura su una chiusa, o conflitto
 }
 
 export interface AdminJudge {
@@ -366,13 +383,32 @@ export async function getAdminCoverage(
   return data;
 }
 
-/** GET /api/v1/admin/judges — elenco giudici per l'assegnazione (prima pagina). */
+/** GET /api/v1/admin/judge-grants — incarichi attivi, per toglierli (8b, passo 5a). */
+export async function getJudgeGrants(token: string): Promise<JudgeGrant[]> {
+  const { data } = await api.get<{ items: JudgeGrant[] }>(
+    `${API_BASE}/admin/judge-grants`,
+    { headers: authHeaders(token) }
+  );
+  return data.items || [];
+}
+
+/** DELETE /api/v1/{challenges|events}/:id/judges/:userId — toglie un incarico. */
+export async function revokeJudgeGrant(token: string, grant: JudgeGrant) {
+  const base = grant.kind === "challenge" ? "challenges" : "events";
+  const { data } = await api.delete(
+    `${API_BASE}/${base}/${grant.id}/judges/${grant.userId}`,
+    { headers: authHeaders(token) }
+  );
+  return data;
+}
+
+/** GET /api/v1/admin/judges — giudici e admin per l'assegnazione (prima pagina). */
 export async function getAdminJudges(
   token: string,
   q = ""
 ): Promise<AdminJudge[]> {
   const { data } = await api.get<{ items: AdminJudge[] }>(
-    `${API_BASE}/admin/judges${q ? `?q=${encodeURIComponent(q)}` : ""}`,
+    `${API_BASE}/admin/judges?includeAdmins=true&limit=50${q ? `&q=${encodeURIComponent(q)}` : ""}`,
     { headers: authHeaders(token) }
   );
   return data.items || [];

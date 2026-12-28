@@ -139,6 +139,7 @@
     "challengeParticipants": "Participants",
     "challengeParticipantsHide": "Close the list",
     "challengeInEvent": "The participant list is the event's one",
+    "challengeJudgeMissing": "No judge yet: HelpLab assigns one. People can already take part; contributions that need a review stay pending.",
     "inviteRoleOperator": "Operator: supports people only in the closed-door projects you put them in, manages their participant list and sees their contributions",
     "makeOperator": "Make operator",
     "permissionsAdmin": "Extra permissions, only in the projects they work on:",

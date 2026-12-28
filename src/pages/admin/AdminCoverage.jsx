@@ -18,6 +18,12 @@
  * - POST /api/v1/admin/judge-offers/sweep    → avanza il round-robin
  * - POST /api/v1/challenges/:id/assign-judge → grant su sfida (409 se ha già un giudice)
  * - POST /api/v1/events/:id/assign-judge     → grant su evento (upsert)
+ * - GET  /api/v1/admin/judge-grants          → incarichi attivi (8b, passo 5a)
+ * - DELETE /api/v1/{challenges|events}/:id/judges/:userId → toglie un incarico
+ *
+ * PORTE CHIUSE (8b, passo 5a)
+ * Una sfida chiusa in gioco vuole un giudice assegnato da qui, sulla sfida o sul suo
+ * evento: i giudici esterni non la vedono. La tendina comprende gli admin.
  *
  * NOTA
  * - Tre stati UI (loading/errore/vuoto). "Vuoto" = tutto coperto (messaggio positivo).
@@ -36,15 +42,25 @@ import {
   assignChallengeJudge,
   assignEventJudge,
   getOpenChallenges,
+  getJudgeGrants,
+  revokeJudgeGrant,
 } from "@/api/judge.api";
 import { routes } from "@/routes";
 import "../../styles/dynamic-pages.css";
+
+// Da dove viene un incarico, a parole.
+const ORIGINE = {
+  admin: "assegnato dall'admin",
+  opt_in: "si è candidato",
+  round_robin: "offerta a giro accettata",
+  migrated: "incarico precedente",
+};
 
 export default function AdminCoverage() {
   const { token } = useAuth();
   const navigate = useNavigate();
 
-  const [data, setData] = useState({ challenges: [], events: [] });
+  const [data, setData] = useState({ challenges: [], events: [], noRecheck: [] });
   const [judges, setJudges] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -55,6 +71,35 @@ export default function AdminCoverage() {
   // Tutte le sfide aperte: ingresso admin per aprire QUALSIASI overview
   // (override/force-release), indipendente dai buchi di copertura.
   const [openChallenges, setOpenChallenges] = useState([]);
+
+  // Incarichi attivi: chi giudica cosa, con il comando per toglierlo.
+  const [grants, setGrants] = useState([]);
+  const [grantsError, setGrantsError] = useState("");
+  const [revoking, setRevoking] = useState("");
+
+  const loadGrants = async () => {
+    setGrantsError("");
+    try {
+      setGrants(await getJudgeGrants(token));
+    } catch (e) {
+      setGrantsError("Impossibile caricare gli incarichi.");
+    }
+  };
+
+  const doRevoke = async (g) => {
+    const dove = g.kind === "event" ? `l'evento «${g.title}» e le sue sfide` : `la sfida «${g.title}»`;
+    if (!window.confirm(`Togliere a ${g.name} l'incarico per ${dove}? Le decisioni già prese restano. Potrai riassegnarlo da questa pagina.`)) return;
+    const key = `${g.kind}:${g.id}:${g.userId}`;
+    setRevoking(key);
+    try {
+      await revokeJudgeGrant(token, g);
+      await Promise.all([loadGrants(), loadCoverage()]);
+    } catch (e) {
+      setGrantsError(e?.response?.data?.error || "Incarico non tolto. Riprova.");
+    } finally {
+      setRevoking("");
+    }
+  };
 
   // stato per riga: { [`c:id`|`e:id`]: { userId, busy, msg, err } }
   const [rowState, setRowState] = useState({});
@@ -67,7 +112,7 @@ export default function AdminCoverage() {
     setError("");
     try {
       const res = await getAdminCoverage(token);
-      setData({ challenges: res.challenges || [], events: res.events || [] });
+      setData({ challenges: res.challenges || [], events: res.events || [], noRecheck: res.noRecheck || [] });
     } catch (e) {
       setError("Impossibile caricare la copertura.");
     } finally {
@@ -80,6 +125,7 @@ export default function AdminCoverage() {
     // giudici + sfide aperte caricati una volta (selettori di assegnazione e
     // ingresso "apri qualsiasi sfida")
     if (token) {
+      loadGrants();
       getAdminJudges(token)
         .then(setJudges)
         .catch(() => setJudges([]));
@@ -119,7 +165,7 @@ export default function AdminCoverage() {
       if (kind === "c") await assignChallengeJudge(token, id, Number(userId));
       else await assignEventJudge(token, id, Number(userId));
       setRow(key, { busy: false, msg: "Giudice assegnato." });
-      await loadCoverage();
+      await Promise.all([loadGrants(), loadCoverage()]);
     } catch (e) {
       const status = e?.response?.status;
       const beErr = e?.response?.data?.error;
@@ -170,7 +216,7 @@ export default function AdminCoverage() {
         <option value="">Scegli giudice…</option>
         {selectable.map((j) => (
           <option key={j.id} value={j.id}>
-            {j.username}
+            {j.username}{j.role === "admin" ? " (admin)" : ""}
           </option>
         ))}
       </select>
@@ -197,6 +243,7 @@ export default function AdminCoverage() {
             </button>
             <span className="muted small">
               Genera offerte per le sfide scoperte oltre la finestra, verso i giudici disponibili.
+              Le sfide a porte chiuse e quelle fuori dal gioco non si offrono mai.
             </span>
           </div>
           {sweepMsg && (
@@ -236,9 +283,12 @@ export default function AdminCoverage() {
                         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                           <div>
                             <strong>{c.title || `Sfida #${c.id}`}</strong>
+                            {c.closed && <> <span className="status-badge status-badge--closed">A porte chiuse</span></>}
                             <div className="muted small">
-                              giudici {c.coverage}/{c.coverageCap} · mancano {c.missing}
-                              {c.pendingOffers > 0 ? ` · ${c.pendingOffers} offerte in volo` : ""}
+                              {c.closed
+                                ? "Nessun giudice assegnato: i contributi da valutare restano in attesa. Assegnalo qui, o all'evento se la sfida è in un evento."
+                                : <>giudici {c.coverage}/{c.coverageCap} · mancano {c.missing}
+                                    {c.pendingOffers > 0 ? ` · ${c.pendingOffers} offerte in volo` : ""}</>}
                             </div>
                           </div>
                           <button
@@ -276,9 +326,12 @@ export default function AdminCoverage() {
                       <div key={key} className="card-info neutral">
                         <div>
                           <strong>{ev.name || `Evento #${ev.id}`}</strong>
+                          {ev.closed && <> <span className="status-badge status-badge--closed">A porte chiuse</span></>}
                           <div className="muted small">
-                            giudici {ev.coverage}/{ev.coverageCap} · mancano {ev.missing}
-                            {ev.pendingOffers > 0 ? ` · ${ev.pendingOffers} offerte in volo` : ""}
+                            {ev.closed
+                              ? "Almeno una sua sfida è senza giudice. Un giudice assegnato all'evento vale per tutte le sue sfide."
+                              : <>giudici {ev.coverage}/{ev.coverageCap} · mancano {ev.missing}
+                                  {ev.pendingOffers > 0 ? ` · ${ev.pendingOffers} offerte in volo` : ""}</>}
                           </div>
                         </div>
 
@@ -298,6 +351,61 @@ export default function AdminCoverage() {
               </div>
             )}
           </>
+        )}
+
+        {/* Il ricontrollo a campione parte dall'evento: queste restano fuori. */}
+        {!loading && !error && data.noRecheck.length > 0 && (
+          <div className="card" style={{ padding: 16, marginTop: 20 }}>
+            <h2 className="dynamic-title">Sfide senza ricontrollo ({data.noRecheck.length})</h2>
+            <p className="muted small" style={{ marginTop: 4 }}>
+              Sfide a porte chiuse con attività approvate su fiducia, non collegate a un
+              evento. Il ricontrollo a campione parte dall'evento, quindi qui non arriva:
+              per averlo, l'organizzazione collega la sfida a un evento.
+            </p>
+            <ul style={{ margin: "10px 0 0", paddingLeft: 20 }}>
+              {data.noRecheck.map((c) => <li key={c.id}>{c.title || `Sfida #${c.id}`}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {/* Incarichi attivi: da qui l'admin li toglie (8b, passo 5a). */}
+        {!loading && !error && (
+          <div className="card" style={{ padding: 16, marginTop: 20 }}>
+            <h2 className="dynamic-title">Incarichi dei giudici ({grants.length})</h2>
+            <p className="muted small" style={{ marginTop: 4 }}>
+              Chi giudica cosa, nelle sfide e negli eventi ancora in corso. Chi perde
+              un incarico non può ricandidarsi da solo.
+            </p>
+            {grantsError && <div className="callout error" role="alert" style={{ marginTop: 8 }}>{grantsError}</div>}
+            {!grantsError && grants.length === 0 && <TextBlock>Nessun incarico attivo.</TextBlock>}
+            <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
+              {grants.map((g) => {
+                const key = `${g.kind}:${g.id}:${g.userId}`;
+                return (
+                  <div
+                    key={key}
+                    className="card-info neutral"
+                    style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}
+                  >
+                    <div>
+                      <strong>{g.name}</strong>
+                      {" · "}{g.kind === "event" ? "evento" : "sfida"} «{g.title}»
+                      {g.closed && <> <span className="status-badge status-badge--closed">A porte chiuse</span></>}
+                      <div className="muted small">
+                        {ORIGINE[g.source] || g.source}
+                        {!g.valid && (g.closed && g.source !== "admin"
+                          ? " · non vale: a porte chiuse conta solo l'incarico dell'admin"
+                          : " · non vale: conflitto di interessi")}
+                      </div>
+                    </div>
+                    <button className="btn btn-outline" disabled={revoking === key} onClick={() => doRevoke(g)}>
+                      {revoking === key ? "…" : "Togli incarico"}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {/* Ingresso admin a QUALSIASI sfida aperta: override (§7.4) e force-release

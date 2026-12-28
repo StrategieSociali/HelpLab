@@ -473,6 +473,7 @@ export default function OrganizationPage() {
                     {[ch.location, ch.deadline && t("detail.challengeDeadline", { date: new Date(ch.deadline).toLocaleDateString() })].filter(Boolean).join(" · ")}
                   </div>
                   {ch.closed && ch.in_event && <div className="small muted">{t("detail.challengeInEvent")}</div>}
+                  {ch.judge_missing && <div className="small" style={{ color: "var(--warning, #d29922)" }}>{t("detail.challengeJudgeMissing")}</div>}
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                   {ch.closed && !ch.in_event && (
