@@ -16,7 +16,7 @@ import { api } from "@/api/client";
 import "../../styles/dynamic-pages.css";
 
 export default function SponsorRatingsForm({ sponsorId, onSuccess }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   const [rating, setRating] = useState(5);
   const [feedback, setFeedback] = useState("");
@@ -60,6 +60,9 @@ export default function SponsorRatingsForm({ sponsorId, onSuccess }) {
       setLoading(false);
     }
   }
+
+  // 8b, passo 6b: un account creato dall'organizzazione non vota gli sponsor
+  if (user?.managed_by) return null;
 
   return (
     <div className="card" style={{ marginTop: 32 }}>

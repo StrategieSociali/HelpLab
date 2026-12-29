@@ -378,7 +378,7 @@ export default function SponsorGuide() {
   const [showForm, setShowForm] = useState(false);         // forza nuovo form dopo reject
   const [activationError, setActivationError] = useState(null);
 
-  const isUser = isAuthenticated && user?.role === "user";
+  const isUser = isAuthenticated && user?.role === "user" && !user?.managed_by; // 8b, passo 6b
   const isSponsor = isAuthenticated && user?.role === "sponsor";
   const isAdmin = isAuthenticated && user?.role === "admin";
 

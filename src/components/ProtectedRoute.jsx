@@ -2,6 +2,7 @@
 import React from 'react';
 import { Navigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import ManagedAccountNote from '@/components/organizations/ManagedAccountNote';
 
 /**
  * Guardia di rotta: verifica prima l'autenticazione, poi il RUOLO.
@@ -15,9 +16,12 @@ import { useAuth } from '@/context/AuthContext';
  * Sono accettate entrambe le firme presenti nel codice:
  *   <ProtectedRoute allowedRoles={['judge','admin']}>   (convenzione dominante)
  *   <ProtectedRoute role="admin">                       (solo EventReport)
+ *
+ * `closedToManaged` (8b, passo 6b): la pagina non vale per gli account creati
+ * dall'organizzazione, per esempio quelli degli studenti. Il BE rifiuta comunque.
  */
-function ProtectedRoute({ children, allowedRoles, role }) {
-  const { isAuthenticated, loading, role: userRole } = useAuth();
+function ProtectedRoute({ children, allowedRoles, role, closedToManaged = false }) {
+  const { isAuthenticated, loading, role: userRole, user } = useAuth();
   const location = useLocation();
 
   // Mentre verifichiamo la sessione (ripristino token / refresh)
@@ -67,6 +71,19 @@ function ProtectedRoute({ children, allowedRoles, role }) {
           </Link>
         </p>
       </div>
+    );
+  }
+
+  if (closedToManaged && user?.managed_by) {
+    return (
+      <section className="page-section page-text">
+        <div className="container" style={{ maxWidth: 640 }}>
+          <ManagedAccountNote textKey="page" />
+          <p style={{ marginTop: 16 }}>
+            <Link to="/" className="btn btn-outline">Torna alla home</Link>
+          </p>
+        </div>
+      </section>
     );
   }
 

@@ -31,6 +31,7 @@ import { useAuth } from "@/context/AuthContext";
 import { api } from "@/api/client";
 import { routes } from "@/routes";
 import { getConsentRequests } from "@/api/events.api";
+import ManagedAccountNote from "@/components/organizations/ManagedAccountNote";
 import ConsentRequestsModal from "@/components/events/ConsentRequestsModal";
 import "../../styles/dynamic-pages.css";
 
@@ -204,13 +205,19 @@ export default function ChallengeSubmitPage() {
   // 4/8/2026). Lo leggiamo PRIMA di mostrare il form: far compilare campi e
   // caricare foto per poi rifiutare l'invio sarebbe la frizione peggiore.
   const [challengeStatus, setChallengeStatus] = useState(null);
+  // 8b, passo 6b: falso solo per un account creato dall'organizzazione, dove non può contribuire
+  const [canContribute, setCanContribute] = useState(true);
 
   useEffect(() => {
     if (!challengeId) return;
     let alive = true;
     api
       .get(`/v1/challenges/${challengeId}`)
-      .then(({ data }) => { if (alive) setChallengeStatus(data?.status ?? null); })
+      .then(({ data }) => {
+        if (!alive) return;
+        setChallengeStatus(data?.status ?? null);
+        setCanContribute(data?.can_contribute !== false);
+      })
       .catch(() => { /* non blocchiamo il form: decide comunque il BE all'invio */ });
     return () => { alive = false; };
   }, [challengeId]);
@@ -496,7 +503,9 @@ export default function ChallengeSubmitPage() {
             CHIARO (pensato per pagine chiare) mentre `.card-info` è il vetro scuro
             delle pagine come questa. Stesso inciampo già corretto il 18/6 sul
             blocco "Configurazione mobilità". */}
-        {!challengeIsOpen && (
+        {!canContribute && <ManagedAccountNote textKey="challenge" />}
+
+        {canContribute && !challengeIsOpen && (
           <div className="card-info neutral">
             <p>{t("status.challengeClosed")}</p>
             {/* Pulsante e non link testuale: su sfondo scuro il colore di default
@@ -513,17 +522,17 @@ export default function ChallengeSubmitPage() {
           </div>
         )}
 
-        {challengeIsOpen && tasksLoading && (
+        {canContribute && challengeIsOpen && tasksLoading && (
           <div className="card-info neutral">
             {t("status.loadingTasks")}
           </div>
         )}
 
-        {challengeIsOpen && tasksError && !tasksLoading && (
+        {canContribute && challengeIsOpen && tasksError && !tasksLoading && (
           <div className="callout error">{tasksError}</div>
         )}
 
-        {challengeIsOpen && !tasksLoading && tasks.length > 0 && (
+        {canContribute && challengeIsOpen && !tasksLoading && tasks.length > 0 && (
           <form onSubmit={handleSubmit} noValidate>
             <div className="card">
               <div className="form-grid">

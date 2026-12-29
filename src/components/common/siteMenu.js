@@ -13,6 +13,7 @@
  *   soon   true = funzione in arrivo: la voce si vede, con l'etichetta, e non è
  *          un collegamento se non ha 'to'
  *   roles  solo per questi ruoli (menu dell'utente)
+ *   closedToManaged  non per gli account creati dall'organizzazione (8b, passo 6b)
  *
  * Fonte: mockup dell'approccio misto (canvas claude.ai 7oxE5smyTSausZRo8kSwQU),
  * riquadro «Menu aperto».
@@ -70,7 +71,7 @@ export const USER_MENU = [
   { key: "myEvents",        to: routes.events.mine },
   { key: "myChallenges",    to: routes.me.contributions },
   { key: "mySponsorships",  to: routes.community.mySponsorships, roles: ["sponsor"] },
-  { key: "createEvent",     to: routes.events.create },
-  { key: "createChallenge", to: routes.dashboard.challengeCreate },
+  { key: "createEvent",     to: routes.events.create, closedToManaged: true },
+  { key: "createChallenge", to: routes.dashboard.challengeCreate, closedToManaged: true },
   { key: "profile",         to: routes.dashboard.userProfile },
 ];

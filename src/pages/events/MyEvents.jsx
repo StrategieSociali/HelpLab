@@ -122,12 +122,14 @@ export default function MyEvents() {
         <div className="page-header">
           <h2 className="page-title">I miei eventi</h2>
           <div className="page-actions">
-            <button
-              className="btn btn-primary"
-              onClick={() => navigate(routes.events.create)}
-            >
-              + Nuovo evento
-            </button>
+            {!user?.managed_by && (
+              <button
+                className="btn btn-primary"
+                onClick={() => navigate(routes.events.create)}
+              >
+                + Nuovo evento
+              </button>
+            )}
           </div>
         </div>
 
@@ -142,13 +144,15 @@ export default function MyEvents() {
             <div className="dynamic-empty__text">
               Non hai ancora eventi, né tuoi né delle organizzazioni di cui fai parte.
             </div>
-            <button
-              className="btn btn-primary"
-              onClick={() => navigate(routes.events.create)}
-              style={{ marginTop: 16 }}
-            >
-              Crea il tuo primo evento
-            </button>
+            {!user?.managed_by && (
+              <button
+                className="btn btn-primary"
+                onClick={() => navigate(routes.events.create)}
+                style={{ marginTop: 16 }}
+              >
+                Crea il tuo primo evento
+              </button>
+            )}
           </div>
         )}
 

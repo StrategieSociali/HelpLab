@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { routes } from "@/routes";
+import ManagedAccountNote from "@/components/organizations/ManagedAccountNote";
 import {
   answerOrganizationInvite,
   getMyOrganizationInvites,
@@ -18,7 +19,7 @@ import {
   getMyWork,
 } from "@/api/organizations.api";
 
-export default function MyOrganizationsCard({ isAdmin = false }) {
+export default function MyOrganizationsCard({ isAdmin = false, managed = false }) {
   const { t, ready } = useTranslation("pages/organizations", { useSuspense: false });
   const [orgs, setOrgs] = useState([]);
   const [work, setWork] = useState([]); // enti di cui sono operatore (8b, passo 4a)
@@ -101,7 +102,9 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
 
       {!loading && (
         <>
-          <p className="muted">{orgs.length + work.length === 0 ? t("card.empty") : t("card.intro")}</p>
+          {managed
+            ? <ManagedAccountNote textKey="profile" />
+            : <p className="muted">{orgs.length + work.length === 0 ? t("card.empty") : t("card.intro")}</p>}
           {orgs.length + work.length > 0 && (
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 12px", display: "grid", gap: 8 }}>
               {orgs.map((o) => (
@@ -128,7 +131,7 @@ export default function MyOrganizationsCard({ isAdmin = false }) {
               ))}
             </ul>
           )}
-          {!isAdmin && (
+          {!isAdmin && !managed && (
             <Link className="btn btn-outline" to={routes.organizations.request}>
               {t("card.requestLink")}
             </Link>

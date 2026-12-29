@@ -157,7 +157,7 @@ useEffect(() => {
         </div>
 
         {/* Enti organizzatori (8a): enti di cui faccio parte e inviti in attesa */}
-        <MyOrganizationsCard isAdmin={user.role === "admin"} />
+        <MyOrganizationsCard isAdmin={user.role === "admin"} managed={!!user.managed_by} />
 
         {/* Area sponsor subito sotto gli enti (PM, 17/12/2026): stava in fondo,
             dopo l'elenco completo dei contributi, e con molti contributi non

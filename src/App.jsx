@@ -161,7 +161,7 @@ export default function App() {
               <Route
                 path={routes.events.create}
                 element={
-                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']} closedToManaged>
                     <CreateEvent />
                   </ProtectedRoute>
                 }
@@ -226,7 +226,7 @@ export default function App() {
               <Route
                 path={routes.organizations.request}
                 element={
-                  <ProtectedRoute allowedRoles={['user', 'judge', 'sponsor']}>
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'sponsor']} closedToManaged>
                     <OrganizerRequest />
                   </ProtectedRoute>
                 }
@@ -304,7 +304,7 @@ export default function App() {
                       Un giudice non giudica una sfida creata da lui, né una in cui
                       è volontario o di cui il suo ente è parte: lo decide il BE
                       (`conflitti.ts`, 8a passo 4, BE 1.0.0-alpha.4). */
-                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']} closedToManaged>
                     <CreateChallenge />
                   </ProtectedRoute>
                 }

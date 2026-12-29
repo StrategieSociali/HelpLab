@@ -404,13 +404,17 @@ export default function Challenges() {
                 <div style={ACTION_ROW}>
                   {isAuthenticated ? (
                     <>
-                      <button
-                        className="btn btn-primary"
-                        style={ACTION_BTN}
-                        onClick={() => navigate(`/challenges/${ch.id}/submit`)}
-                      >
-                        {t('card.cta.participate')}
-                      </button>
+                      {/* 8b, passo 6b: un account creato dall'organizzazione partecipa
+                          solo a porte chiuse */}
+                      {(!user?.managed_by || ch.closed) && (
+                        <button
+                          className="btn btn-primary"
+                          style={ACTION_BTN}
+                          onClick={() => navigate(`/challenges/${ch.id}/submit`)}
+                        >
+                          {t('card.cta.participate')}
+                        </button>
+                      )}
 
                       {!isJudgeUser && (
                         <button

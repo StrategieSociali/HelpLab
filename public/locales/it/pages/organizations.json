@@ -309,7 +309,7 @@
       "added": "aveva già un account dell'organizzazione: aggiunto all'elenco",
       "already_in": "è già nell'elenco",
       "normal_account": "ha già un account HelpLab suo: invitalo dalla pagina dell'organizzazione, come partecipante",
-      "left": "è uscito dall'organizzazione: scrivi a HelpLab",
+      "left": "è uscito dall'organizzazione: invitalo di nuovo dalla pagina dell'organizzazione, come partecipante",
       "wrong_domain": "non finisce con @{{domain}}",
       "invalid": "non è un'email valida",
       "error": "non è riuscito: riprova"
@@ -327,5 +327,11 @@
       "waiting": "In attesa di conferma",
       "verified": "Confermato"
     }
+  },
+  "managedAccount": {
+    "profile": "Il tuo account è stato creato da «{{name}}». Partecipi ai suoi eventi a porte chiuse in cui ti hanno messo: li trovi in «Eventi».",
+    "page": "Il tuo account è stato creato da «{{name}}» e serve per partecipare ai suoi progetti a porte chiuse: questa pagina non è prevista. Per una domanda, chiedi a chi ti segue.",
+    "challenge": "A questa sfida non puoi contribuire: il tuo account è stato creato da «{{name}}» e vale per le sfide dei suoi eventi a porte chiuse in cui sei nell'elenco. Per una domanda, chiedi a chi ti segue.",
+    "member": "Account creato dall'organizzazione: resta partecipante"
   }
 }

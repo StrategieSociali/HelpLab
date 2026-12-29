@@ -305,7 +305,7 @@
       "added": "already had an account from your organization: added to the list",
       "already_in": "already on the list",
       "normal_account": "already has a HelpLab account of their own: invite them from the organization page, as a participant",
-      "left": "has left the organization: write to HelpLab",
+      "left": "has left the organization: invite them again from the organization's page, as a participant",
       "wrong_domain": "does not end with @{{domain}}",
       "invalid": "is not a valid email",
       "error": "did not work: please try again"
@@ -323,5 +323,11 @@
       "waiting": "Waiting for confirmation",
       "verified": "Confirmed"
     }
+  },
+  "managedAccount": {
+    "profile": "Your account was created by «{{name}}». You take part in its closed-door events you have been added to: you find them under «Events».",
+    "page": "Your account was created by «{{name}}» and is for taking part in its closed-door projects: this page is not available. If you have a question, ask the person who supports you.",
+    "challenge": "You can't contribute to this challenge: your account was created by «{{name}}» and works for the challenges of its closed-door events you are listed in. If you have a question, ask the person who supports you.",
+    "member": "Account created by the organization: stays a participant"
   }
 }

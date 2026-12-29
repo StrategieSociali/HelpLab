@@ -360,6 +360,7 @@ export default function OrganizationPage() {
                     {m.status === "active"
                       ? <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>{t(`common.roles.${m.role}`)}</span>
                       : <span className="chip chip-warning" style={{ whiteSpace: "nowrap" }}>{t("common.statuses.invited")}</span>}
+                    {m.managed && <div className="small muted">{t("managedAccount.member")}</div>}
                     {m.invited_by && <div className="small muted">{t("detail.invitedBy", { name: m.invited_by })}</div>}
                     {m.permissions && (
                       <fieldset style={{ border: 0, padding: 0, margin: "8px 0 0" }}>
@@ -391,10 +392,10 @@ export default function OrganizationPage() {
                     {isReferent && m.status === "active" && m.role === "operator" && (
                       <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "participant")}>{t("detail.makeParticipant")}</button>
                     )}
-                    {isReferent && m.status === "active" && (m.role === "member" || m.role === "participant") && (
+                    {isReferent && m.status === "active" && !m.managed && (m.role === "member" || m.role === "participant") && (
                       <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "operator")}>{t("detail.makeOperator")}</button>
                     )}
-                    {isReferent && m.status === "active" && (m.role === "participant" || m.role === "operator") && (
+                    {isReferent && m.status === "active" && !m.managed && (m.role === "participant" || m.role === "operator") && (
                       <button className="btn btn-ghost btn-small" disabled={busy} onClick={() => act(m, "member")}>{t("detail.makeMemberFromParticipant")}</button>
                     )}
                     {isReferent && m.status === "active" && m.role === "referent" && !lastReferent && !m.is_me && (

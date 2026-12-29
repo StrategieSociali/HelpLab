@@ -31,6 +31,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { getEventDetail } from "@/api/events.api";
 import EventLeaderboard from "@/components/events/EventLeaderboard";
+import ManagedAccountNote from "@/components/organizations/ManagedAccountNote";
 import { useAuth } from "@/context/AuthContext";
 import { routes } from "@/routes";
 import EventContactsBox from "@/components/events/EventContactsBox";
@@ -138,6 +139,10 @@ export default function EventDetail() {
     return () => { alive = false; };
   }, [isAuthenticated, orgId, user?.role]);
 
+  // 8b, passo 6b: un account creato dall'organizzazione contribuisce solo alle sfide a
+  // porte chiuse dei suoi eventi a porte chiuse. Il BE lo controlla comunque.
+  const canPlay = (ch) => !user?.managed_by || (!!event?.closed && !!ch.closed);
+
   // ── Click su "Partecipa" ────────────────────────────────────────────────
   // Dall'8a passo 5 (decisione E, 26/11/2026) qui non si chiede più il consenso:
   // la domanda arriva all'apertura del modulo della sfida, che sa a quali eventi
@@ -150,7 +155,7 @@ export default function EventDetail() {
       return;
     }
     if (!event) return;
-    const openChallenges = (event.challenges ?? []).filter((ch) => ch.status === "open");
+    const openChallenges = (event.challenges ?? []).filter((ch) => ch.status === "open" && canPlay(ch));
     if (openChallenges.length === 1) {
       navigate(`/challenges/${openChallenges[0].id}/submit`);
     }
@@ -211,7 +216,7 @@ export default function EventDetail() {
       ? `https://www.openstreetmap.org/?mlat=${location_geo.lat}&mlon=${location_geo.lon}`
       : null;
 
-  const openChallenges = challenges.filter((ch) => ch.status === "open");
+  const openChallenges = challenges.filter((ch) => ch.status === "open" && canPlay(ch));
 
   // Chi sostiene l'evento e chi le singole sfide (8a, passo 7): lo dice il BE
   const sponsorsOfEvent = sponsors.filter((sp) => sp.for_event);
@@ -316,6 +321,8 @@ export default function EventDetail() {
               <div className="card-info neutral">
                 Questo evento si è concluso. Puoi ancora consultare i risultati.
               </div>
+            ) : isActive && challenges.some((ch) => ch.status === "open") ? (
+              <ManagedAccountNote textKey="challenge" />
             ) : (
               <div className="card-info neutral">
                 Nessuna sfida attiva al momento.
@@ -405,12 +412,14 @@ export default function EventDetail() {
                   )}
                   {ch.status === "open" && (
                     <div className="dynamic-actions" style={{ marginTop: 10 }}>
-                      <button
-                        className="btn btn-outline btn-small"
-                        onClick={() => navigate(`/challenges/${ch.id}/submit`)}
-                      >
-                        Vai alla sfida
-                      </button>
+                      {canPlay(ch) && (
+                        <button
+                          className="btn btn-outline btn-small"
+                          onClick={() => navigate(`/challenges/${ch.id}/submit`)}
+                        >
+                          Vai alla sfida
+                        </button>
+                      )}
                       <button
                         className="btn btn-ghost btn-small"
                         onClick={() => navigate(routes.dashboard.challengeLive(ch.id))}

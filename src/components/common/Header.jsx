@@ -130,7 +130,9 @@ export default function Header() {
           },
         };
 
-  const userItems = USER_MENU.filter((it) => !it.roles || it.roles.includes(user?.role));
+  const userItems = USER_MENU.filter(
+    (it) => (!it.roles || it.roles.includes(user?.role)) && !(it.closedToManaged && user?.managed_by)
+  );
 
   const goLogin = (e) => {
     e.preventDefault();
