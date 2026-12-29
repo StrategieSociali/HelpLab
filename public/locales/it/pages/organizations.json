@@ -148,6 +148,18 @@
       "can_edit_events": "Crea e modifica eventi a porte chiuse (li pubblica un referente)",
       "can_read_reports": "Legge i rapporti d'impatto degli eventi",
       "can_evaluate": "Valuta i contributi nelle sfide fuori dal gioco, mai i propri"
+    },
+    "kindLabel": "Tipo di organizzazione",
+    "noKind": "non indicato",
+    "kindPlaceholder": "— Scegli il tipo —",
+    "kindHelp": "Serve al titolo del report pubblico degli eventi a porte chiuse, per esempio «Progetto di una scuola, Rimini, 2026/27».",
+    "kinds": {
+      "school": "Scuola",
+      "association": "Associazione",
+      "cooperative": "Cooperativa",
+      "company": "Impresa",
+      "public_body": "Ente pubblico",
+      "other": "Altro"
     }
   },
   "choice": {

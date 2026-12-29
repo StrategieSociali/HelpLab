@@ -207,6 +207,8 @@ export default function ChallengeSubmitPage() {
   const [challengeStatus, setChallengeStatus] = useState(null);
   // 8b, passo 6b: falso solo per un account creato dall'organizzazione, dove non può contribuire
   const [canContribute, setCanContribute] = useState(true);
+  // 8b, passo 7a (scelta 8.1): a porte chiuse, sotto ogni testo libero, l'avviso sui dati di altri
+  const [isClosedDoor, setIsClosedDoor] = useState(false);
 
   useEffect(() => {
     if (!challengeId) return;
@@ -217,6 +219,7 @@ export default function ChallengeSubmitPage() {
         if (!alive) return;
         setChallengeStatus(data?.status ?? null);
         setCanContribute(data?.can_contribute !== false);
+        setIsClosedDoor(!!data?.closed);
       })
       .catch(() => { /* non blocchiamo il form: decide comunque il BE all'invio */ });
     return () => { alive = false; };
@@ -586,6 +589,7 @@ export default function ChallengeSubmitPage() {
                     onPhotoUploaded={handlePhotoUploaded}
                     onPhotoRemove={handlePhotoRemove}
                     onAddPhoto={handleAddPhoto}
+                    privacyNote={isClosedDoor}
                     t={t}
                   />
                 ))}
@@ -607,6 +611,7 @@ export default function ChallengeSubmitPage() {
                     />
 
                     <div className="hint">{t("activityDescription.hint")}</div>
+                    {isClosedDoor && <div className="hint warn">{t("closedDoor.noPersonalData")}</div>}
                   </div>
                 )}
               </div>
@@ -659,6 +664,7 @@ function DynamicField({
   onPhotoUploaded,
   onPhotoRemove,
   onAddPhoto,
+  privacyNote = false,
   t,
 }) {
   const label = fieldLabel(field, t);
@@ -881,6 +887,7 @@ function DynamicField({
         required={field.required}
         aria-required={field.required}
       />
+      {privacyNote && <div className="hint warn">{t("closedDoor.noPersonalData")}</div>}
     </div>
   );
 }

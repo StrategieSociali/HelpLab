@@ -17,6 +17,7 @@
 import React from "react";
 import OrganizationChoice from "@/components/organizations/OrganizationChoice";
 import AccessChoice from "@/components/organizations/AccessChoice";
+import ComuneField from "@/components/ComuneField";
 
 // Soglie validazione (allineate con i requisiti BE — handoff §8)
 const NAME_MIN = 5;
@@ -158,6 +159,17 @@ export default function StepEventDetails({ value = {}, onChange, operatorOrg = n
             L'indirizzo sarà mostrato ai partecipanti con link a OpenStreetMap.
           </div>
         </label>
+
+        {/* COMUNE (8b, passo 7a): solo a porte chiuse, l'unico luogo del report pubblico */}
+        {v.closed && (
+          <ComuneField
+            id="event_comune"
+            label="Comune"
+            value={v.location_istat ?? null}
+            onChange={(istat) => set({ location_istat: istat })}
+            hint="Serve al report pubblico: se l'organizzazione lo pubblicherà, il luogo sarà solo il comune, mai l'indirizzo."
+          />
+        )}
 
         {/* LOGO URL
             Il logo viene caricato su Cloudinary dal creatore e incollato qui.

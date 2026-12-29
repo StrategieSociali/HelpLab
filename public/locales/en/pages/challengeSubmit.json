@@ -118,5 +118,8 @@
     "continueWithout": "Continue without sharing my contact details",
     "acceptAndContinue": "I agree, continue",
     "confirmMixed": "Confirm my choices and continue"
+  },
+  "closedDoor": {
+    "noPersonalData": "Do not write names, addresses or other data about other people."
   }
 }

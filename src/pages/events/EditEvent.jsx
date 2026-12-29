@@ -45,6 +45,7 @@
  */
 
 import React, { useEffect, useState, useCallback } from "react";
+import ComuneField from "@/components/ComuneField";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { api } from "@/api/client";
 import { useAuth } from "@/context/AuthContext";
@@ -148,6 +149,7 @@ export default function EditEvent() {
         start_date:       data.start_date        ? data.start_date.slice(0, 10) : "",
         end_date:         data.end_date          ? data.end_date.slice(0, 10)   : "",
         location_address: data.location_address  || "",
+        location_istat:   data.location_istat    ?? null,
         logo_url:         data.logo_url          || "",
         organization_id:  data.organization_id   ?? null,
       });
@@ -212,6 +214,10 @@ export default function EditEvent() {
       if (form.end_date)                 payload.end_date         = form.end_date;
       if (form.location_address?.trim()) payload.location_address = form.location_address.trim();
       if (form.logo_url?.trim())         payload.logo_url         = form.logo_url.trim();
+      // Comune solo se cambiato: null lo toglie (8b, passo 7a)
+      if (event.closed && (form.location_istat ?? null) !== (event.location_istat ?? null)) {
+        payload.location_istat = form.location_istat ?? null;
+      }
       // Ente e co-organizzatori solo se cambiati: il BE ha regole sue per ciascuno,
       // e mandarli invariati darebbe un rifiuto a chi non può cambiarli
       // (confronto come testo: l'id può arrivare dal BE come stringa)
@@ -445,6 +451,16 @@ export default function EditEvent() {
                     onChange={(e) => setForm((f) => ({ ...f, location_address: e.target.value }))}
                   />
                 </label>
+
+                {event.closed && (
+                  <ComuneField
+                    id="event_comune"
+                    label="Comune"
+                    value={form.location_istat ?? null}
+                    onChange={(istat) => setForm((f) => ({ ...f, location_istat: istat }))}
+                    hint="Serve al report pubblico: se l'organizzazione lo pubblicherà, il luogo sarà solo il comune, mai l'indirizzo."
+                  />
+                )}
 
                 <label>
                   URL logo

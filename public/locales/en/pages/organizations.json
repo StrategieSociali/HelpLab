@@ -148,6 +148,18 @@
       "can_edit_events": "Creates and edits closed-door events (a coordinator publishes them)",
       "can_read_reports": "Reads the impact reports of the events",
       "can_evaluate": "Reviews contributions in challenges outside the game, never their own"
+    },
+    "kindLabel": "Type of organization",
+    "noKind": "not specified",
+    "kindPlaceholder": "— Choose the type —",
+    "kindHelp": "Used in the title of the public report of closed-door events, for example “A school project, Rimini, 2026/27”.",
+    "kinds": {
+      "school": "School",
+      "association": "Association",
+      "cooperative": "Cooperative",
+      "company": "Company",
+      "public_body": "Public body",
+      "other": "Other"
     }
   },
   "choice": {

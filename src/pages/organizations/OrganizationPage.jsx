@@ -79,6 +79,9 @@ function OrgLogo({ url, alt, size = 56 }) {
   );
 }
 
+// 8b, passo 7a: gli stessi valori di organization_kind nel BE
+const ORG_KINDS = ["school", "association", "cooperative", "company", "public_body", "other"];
+
 export default function OrganizationPage() {
   const { id } = useParams();
   const { t, ready } = useTranslation("pages/organizations", { useSuspense: false });
@@ -91,7 +94,7 @@ export default function OrganizationPage() {
   const [membersError, setMembersError] = useState(false);
 
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState({ website: "", description: "", logo_url: "" });
+  const [draft, setDraft] = useState({ website: "", description: "", logo_url: "", kind: "" });
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState(null); // { type: "success"|"error", text }
 
@@ -181,7 +184,7 @@ export default function OrganizationPage() {
   const me = members.find((m) => m.is_me && m.status === "active");
 
   const startEdit = () => {
-    setDraft({ website: org.website ?? "", description: org.description ?? "", logo_url: org.logo_url ?? "" });
+    setDraft({ website: org.website ?? "", description: org.description ?? "", logo_url: org.logo_url ?? "", kind: org.kind ?? "" });
     setNotice(null);
     setEditing(true);
   };
@@ -191,7 +194,7 @@ export default function OrganizationPage() {
     setSaving(true);
     setNotice(null);
     try {
-      const updated = await updateOrganization(id, draft);
+      const updated = await updateOrganization(id, { ...draft, kind: draft.kind || null });
       setOrg(updated);
       setEditing(false);
       setNotice({ type: "success", text: t("detail.saved") });
@@ -296,6 +299,10 @@ export default function OrganizationPage() {
           {!editing && (
             <div style={{ display: "grid", gap: 6, marginTop: 10 }}>
               <div>
+                <strong>{t("detail.kindLabel")}:</strong>{" "}
+                {org.kind ? t(`detail.kinds.${org.kind}`) : <span className="muted">{t("detail.noKind")}</span>}
+              </div>
+              <div>
                 <strong>{t("detail.websiteLabel")}:</strong>{" "}
                 {org.website
                   ? <a className="link-accent" href={org.website} target="_blank" rel="noopener noreferrer">{org.website}</a>
@@ -313,6 +320,15 @@ export default function OrganizationPage() {
           {editing && (
             <form onSubmit={save} className="registration-form" style={{ marginTop: 12 }}>
               <p className="small muted">{t("detail.nameNote")}</p>
+              <div className="form-group">
+                <label htmlFor="org_kind">{t("detail.kindLabel")}</label>
+                <select id="org_kind" className="control" value={draft.kind} disabled={saving}
+                  onChange={(e) => setDraft((d) => ({ ...d, kind: e.target.value }))} aria-describedby="org_kind_help">
+                  <option value="">{t("detail.kindPlaceholder")}</option>
+                  {ORG_KINDS.map((k) => <option key={k} value={k}>{t(`detail.kinds.${k}`)}</option>)}
+                </select>
+                <p id="org_kind_help" className="small muted" style={{ marginTop: 4 }}>{t("detail.kindHelp")}</p>
+              </div>
               <div className="form-group">
                 <label htmlFor="org_website">{t("detail.websiteLabel")}</label>
                 <input id="org_website" type="url" maxLength={255} placeholder="https://"

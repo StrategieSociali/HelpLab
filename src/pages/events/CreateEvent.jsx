@@ -46,6 +46,7 @@ const EMPTY_DRAFT = {
   start_date:       "",
   end_date:         "",
   location_address: "",
+  location_istat:   null, // 8b, passo 7a: comune, solo per gli eventi a porte chiuse
   logo_url:         "",
   organization_id:  null, // 8a, passo 3: null = evento «a nome mio»
   closed:           false, // 8b, passo 2a: porta chiusa, solo con un'organizzazione
@@ -332,7 +333,10 @@ function buildEventPayload(draft) {
   if (draft.location_address?.trim()) payload.location_address = draft.location_address.trim();
   if (draft.logo_url?.trim())         payload.logo_url         = draft.logo_url.trim();
   if (draft.organization_id != null)  payload.organization_id  = Number(draft.organization_id);
-  if (draft.closed && draft.organization_id != null) payload.closed = true;
+  if (draft.closed && draft.organization_id != null) {
+    payload.closed = true;
+    if (draft.location_istat) payload.location_istat = draft.location_istat;
+  }
 
   // challengeIds è solo interno al wizard — non va al BE
   // location_geo non è gestito in questo form (vedi decisione UX — opzione e)

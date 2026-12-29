@@ -119,5 +119,8 @@
     "continueWithout": "Continua senza condividere i contatti",
     "acceptAndContinue": "Acconsento e continua",
     "confirmMixed": "Conferma le scelte e continua"
+  },
+  "closedDoor": {
+    "noPersonalData": "Non scrivere nomi, indirizzi o altri dati di altre persone."
   }
 }
