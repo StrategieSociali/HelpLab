@@ -265,6 +265,17 @@ export default function MyEvents() {
                   </button>
                 )}
 
+                {/* 8b, passo 7b: report pubblico anonimizzato, a evento concluso */}
+                {ev.closed && ev.status === "ended" &&
+                  (user?.role === "admin" || referentOf.has(String(ev.organization_id ?? ev.organization?.id ?? ""))) && (
+                  <button
+                    className="btn btn-ghost"
+                    onClick={() => navigate(routes.events.publicReport(ev.id))}
+                  >
+                    Report pubblico
+                  </button>
+                )}
+
                 {/* 8b, passo 2a: l'evento a porte chiuse lo pubblica il referente */}
                 {canPublish(ev) && (
                   <button

@@ -1,0 +1,47 @@
+{
+  "loading": "Caricamento…",
+  "notFound": "Questo report non esiste, o l'organizzazione l'ha ritirato.",
+  "error": "Non è stato possibile aprire il report. Riprova.",
+  "print": "Stampa o salva in PDF",
+  "kicker": "Report d'impatto",
+  "publishedAt": "Pubblicato il {{date}}",
+  "title": {
+    "school": "Progetto di una scuola",
+    "association": "Progetto di un'associazione",
+    "cooperative": "Progetto di una cooperativa",
+    "company": "Progetto di un'impresa",
+    "public_body": "Progetto di un ente pubblico",
+    "other": "Progetto di un'organizzazione",
+    "noComune": "(comune da scegliere)"
+  },
+  "summary": "In sintesi",
+  "activities": "Le attività",
+  "participants": "Partecipanti",
+  "contributions": "Contributi approvati",
+  "sponsors": "Con il sostegno di",
+  "hidden": "non indicato",
+  "measures": {
+    "co2_saved_kg": "CO₂ evitata",
+    "co2_emitted_kg": "CO₂ emessa",
+    "km": "Chilometri percorsi",
+    "volunteer_hours": "Ore di volontariato",
+    "social_value_eur": "Valore sociale stimato",
+    "people_reached": "Persone coinvolte (dichiarate)"
+  },
+  "types": {
+    "mobility": "Mobilità",
+    "waste": "Rifiuti",
+    "reuse": "Riuso",
+    "social": "Sociale",
+    "other": "Altre attività"
+  },
+  "treesEquivalent_one": "La CO₂ evitata equivale a quanto assorbe un albero adulto in un anno.",
+  "treesEquivalent_other": "La CO₂ evitata equivale a quanto assorbono {{count}} alberi adulti in un anno.",
+  "treesToAbsorb_one": "Per assorbire in un anno la CO₂ emessa serve un albero adulto.",
+  "treesToAbsorb_other": "Per assorbire in un anno la CO₂ emessa servono {{count}} alberi adulti.",
+  "notes": {
+    "approved": "Il report comprende solo i contributi approvati. Un partecipante può avere preso parte a più attività.",
+    "threshold": "Per non far riconoscere nessuno, i gruppi con meno di {{n}} persone sono riuniti in «Altre attività» e le misure che riguardano meno di {{n}} persone non sono indicate. A volte non è indicata nemmeno un'altra misura, perché con il totale permetterebbe di ricavarle.",
+    "neutrality": "Questi dati descrivono il contributo all'iniziativa. Non attestano la neutralità climatica di prodotti o servizi."
+  }
+}

@@ -58,6 +58,9 @@ export const routes = {
     adoptTree: '/adotta-albero',
   },
 
+  // 8b, passo 7b: report pubblico di un evento a porte chiuse, dal collegamento condiviso
+  publicReport: (code = ':code') => `/rapporti/${code}`,
+
   /* ======================
    * EVENTI
    *
@@ -75,6 +78,8 @@ export const routes = {
     adminList: '/dashboard/admin/eventi',
     // 8a, passo 6: il report si apre per l'ente (membri) e per l'admin
     report:    (id = ':id') => `/dashboard/eventi/${id}/report`,
+    // 8b, passo 7b: anteprima, pubblicazione e ritiro del report pubblico (referenti e admin)
+    publicReport: (id = ':id') => `/dashboard/eventi/${id}/report-pubblico`,
     // 8a, passo 9: regole d'uso e scaricamento dei contatti (referenti e admin)
     contacts:  (id = ':id') => `/dashboard/eventi/${id}/contatti`,
   },

@@ -331,6 +331,15 @@ export default function AdminEvents() {
                       Visualizza
                     </button>
                   )}
+                  {ev.closed && ev.status === "ended" && (
+                    <button
+                      className="btn btn-ghost btn-small"
+                      onClick={() => navigate(routes.events.publicReport(ev.id))}
+                      title="Report pubblico anonimizzato: anteprima, stato e ritiro"
+                    >
+                      Report pubblico
+                    </button>
+                  )}
                   {(ev.status === "draft" || ev.status === "rejected") && (
                     <span
                       className="muted small"

@@ -1,0 +1,47 @@
+{
+  "loading": "Loading…",
+  "notFound": "This report does not exist, or the organization has withdrawn it.",
+  "error": "The report could not be opened. Please try again.",
+  "print": "Print or save as PDF",
+  "kicker": "Impact report",
+  "publishedAt": "Published on {{date}}",
+  "title": {
+    "school": "A school project",
+    "association": "An association's project",
+    "cooperative": "A cooperative's project",
+    "company": "A company project",
+    "public_body": "A public body's project",
+    "other": "An organization's project",
+    "noComune": "(municipality to be chosen)"
+  },
+  "summary": "Summary",
+  "activities": "Activities",
+  "participants": "Participants",
+  "contributions": "Approved contributions",
+  "sponsors": "With the support of",
+  "hidden": "not shown",
+  "measures": {
+    "co2_saved_kg": "CO₂ avoided",
+    "co2_emitted_kg": "CO₂ emitted",
+    "km": "Kilometres travelled",
+    "volunteer_hours": "Volunteer hours",
+    "social_value_eur": "Estimated social value",
+    "people_reached": "People involved (self-reported)"
+  },
+  "types": {
+    "mobility": "Mobility",
+    "waste": "Waste",
+    "reuse": "Reuse",
+    "social": "Social",
+    "other": "Other activities"
+  },
+  "treesEquivalent_one": "The CO₂ avoided equals what one adult tree absorbs in a year.",
+  "treesEquivalent_other": "The CO₂ avoided equals what {{count}} adult trees absorb in a year.",
+  "treesToAbsorb_one": "Absorbing the CO₂ emitted within a year takes one adult tree.",
+  "treesToAbsorb_other": "Absorbing the CO₂ emitted within a year takes {{count}} adult trees.",
+  "notes": {
+    "approved": "The report includes approved contributions only. A participant may have taken part in more than one activity.",
+    "threshold": "So that nobody can be recognised, groups of fewer than {{n}} people are combined under “Other activities”, and measures concerning fewer than {{n}} people are not shown. Sometimes another measure is not shown either, because together with the total it would reveal them.",
+    "neutrality": "These data describe the contribution to the initiative. They do not certify the climate neutrality of products or services."
+  }
+}

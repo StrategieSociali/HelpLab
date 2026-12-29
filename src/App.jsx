@@ -77,6 +77,8 @@ import Privacy from './pages/Privacy';
 
 // ── REPORT ──────────────────────────────────────────
 import EventReport from "./pages/admin/EventReport";
+import EventPublicReport from "./pages/events/EventPublicReport";
+import PublicReportPage from "./pages/reports/PublicReportPage";
 
 // L'indirizzo vecchio del report (solo admin) rimanda a quello comune (8a, passo 6).
 function RedirectReport() {
@@ -145,6 +147,7 @@ export default function App() {
               {/* ===== EVENTI (pubblici — nessun token richiesto) ===== */}
               <Route path={routes.events.list}     element={<EventsList />} />
               <Route path={routes.events.detail()} element={<EventDetail />} />
+              <Route path={routes.publicReport()} element={<PublicReportPage />} />
               <Route path={routes.events.live()}   element={<EventLiveDashboard />} />
 
               {/* ===== EVENTI — AREA PERSONALE ===== */}
@@ -443,6 +446,15 @@ export default function App() {
                 }
               />
               <Route path={routes.admin.eventReport()} element={<RedirectReport />} />
+              {/* Report pubblico (8b, passo 7b): chi lo gestisce lo decide il BE */}
+              <Route
+                path={routes.events.publicReport()}
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                    <EventPublicReport />
+                  </ProtectedRoute>
+                }
+              />
               {/* Contatti dell'evento (8a, passo 9): regole d'uso, contatto privacy e
                   scaricamento. Chi la apre lo decide il BE (referenti e admin). */}
               <Route

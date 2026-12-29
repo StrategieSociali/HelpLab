@@ -151,6 +151,9 @@ export const API_PATHS = {
   eventSummary:    (id) => `/v1/events/${id}/summary`,
   eventsMine:      () => `/v1/events/mine`,
   adminEvents:     (q = "") => `/v1/admin/events${q}`,
+  // 8b, passo 7b: report pubblico anonimizzato
+  eventPublicReport: (id) => `/v1/events/${id}/public-report`,
+  publicReport:    (code) => `/v1/public-reports/${code}`,
   eventConsent:    (id) => `/v1/events/${id}/consent`,
   eventChallenges: (id) => `/v1/events/${id}/challenges`,
   
