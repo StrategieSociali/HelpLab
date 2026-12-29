@@ -11,6 +11,9 @@
  * - Una sfida chiusa dentro un evento usa l'elenco dell'evento: chi monta il
  *   componente lo mostra solo per le sfide che stanno da sole.
  *
+ * - Account gestiti dall'organizzazione (passo 6a, solo eventi): chi cambia l'elenco vede
+ *   l'email accanto al nickname; chi li può creare ha il modulo sotto l'elenco.
+ *
  * Testi in pages/organizations (sezione participants): il componente si usa anche
  * nella modifica evento, che è solo in italiano, ma così la pagina dell'ente resta bilingue.
  *
@@ -30,7 +33,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { routes } from "@/routes";
-import { getParticipants, addParticipant, removeParticipant } from "@/api/organizations.api";
+import { getParticipants, addParticipant, removeParticipant, resendManagedInvites, cancelManagedAccount } from "@/api/organizations.api";
+import ManagedAccounts from "@/components/organizations/ManagedAccounts";
 
 function beError(err) {
   return err?.response?.data?.error || null;
@@ -43,6 +47,7 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
   const [selected, setSelected] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -58,6 +63,7 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
   const run = async (fn) => {
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
       await fn();
     } catch (err) {
@@ -88,6 +94,16 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
     run(() => removeParticipant(kind, id, p.user_id));
   };
 
+  const resend = (p) => run(async () => {
+    const r = await resendManagedInvites(id, [p.user_id]);
+    setNotice(r.sent ? t("managed.resentTo", { email: p.email }) : t("managed.tooSoon", { count: 1 }));
+  });
+
+  const cancel = (p) => {
+    if (!window.confirm(t("managed.cancelConfirm", { email: p.email }))) return;
+    run(() => cancelManagedAccount(id, p.user_id));
+  };
+
   if (!ready) return null;
 
   const body = (
@@ -106,14 +122,23 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 10px", display: "grid", gap: 6 }}>
               {data.items.map((p) => (
                 <li key={p.user_id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <div style={{ opacity: p.counts ? 1 : 0.6 }}>
+                  <div style={{ opacity: p.counts || p.pending ? 1 : 0.6, minWidth: 0, overflowWrap: "anywhere" }}>
                     <strong>{p.name}</strong>{" "}
-                    {p.counts
+                    {p.pending
+                      ? <span className="chip chip-warning" style={{ whiteSpace: "nowrap" }}>{t("managed.pending")}</span>
+                      : p.counts
                       ? <span className="chip chip-role" style={{ whiteSpace: "nowrap" }}>{t(`common.roles.${p.role}`, p.role)}</span>
                       : <span className="small muted">({t("participants.notCounting")})</span>}
+                    {p.email && <div className="small muted">{p.email}</div>}
                   </div>
+                  {p.pending && data.managed && (
+                    <span style={{ display: "inline-flex", gap: 6, flexWrap: "wrap" }}>
+                      <button type="button" className="btn btn-outline btn-small" disabled={busy} onClick={() => resend(p)}>{t("managed.resend")}</button>
+                      <button type="button" className="btn btn-ghost btn-small" disabled={busy} onClick={() => cancel(p)}>{t("managed.cancel")}</button>
+                    </span>
+                  )}
                   {/* L'operatore toglie solo i partecipanti: lo dice il BE */}
-                  {data.can_edit && p.can_remove !== false && (
+                  {data.can_edit && p.can_remove !== false && !(p.pending && data.managed) && (
                     <button type="button" className="btn btn-ghost btn-small" disabled={busy} onClick={() => remove(p)}>
                       {t("participants.remove")}
                     </button>
@@ -166,6 +191,10 @@ export default function ParticipantsList({ kind, id, bare = false, inviteOrgId =
             </p>
           )}
           {error && <div className="callout error small" role="alert" style={{ marginTop: 8 }}>{error}</div>}
+          {notice && <div className="callout neutral small" role="status" style={{ marginTop: 8 }}>{notice}</div>}
+          {kind === "event" && data.managed && (
+            <ManagedAccounts eventId={id} managed={data.managed} pendingCount={data.items.filter((p) => p.pending).length} onChanged={load} />
+          )}
         </>
       )}
     </>

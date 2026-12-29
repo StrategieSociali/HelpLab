@@ -54,6 +54,15 @@
     "saving": "Salvataggio…",
     "cancel": "Annulla",
     "saveError": "Errore nel salvataggio.",
-    "createdAt": "Registrato il"
+    "createdAt": "Registrato il",
+    "domain": {
+      "label": "Dominio delle email",
+      "waiting": "Da confermare",
+      "verified": "Confermato",
+      "confirm": "Conferma",
+      "reject": "Rifiuta",
+      "confirmConfirm": "Confermare {{domain}} per «{{name}}»? L'organizzazione potrà creare account con queste email. Controlla prima che il dominio sia davvero suo.",
+      "rejectConfirm": "Rifiutare {{domain}}? Il dominio viene tolto e il referente potrà indicarne un altro. Non riceve un avviso: scrivigli tu."
+    }
   }
 }

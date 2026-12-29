@@ -3,7 +3,9 @@
   "title": "Registrati",
   "nickname": {
     "label": "Nickname",
-    "placeholder": "Scegli un nickname pubblico"
+    "placeholder": "Scegli un nickname pubblico",
+    "hint": "Ti proponiamo un nome di fantasia: puoi tenerlo, chiederne un altro o scriverne uno tuo.",
+    "another": "Un altro nome"
   },
   "email": {
     "label": "Email",
@@ -27,7 +29,8 @@
     "network": "Non riesco a contattare il server. Controlla la connessione e riprova: i dati che hai inserito non sono il problema.",
     "rate_limit": "Troppi tentativi in poco tempo. Aspetta un minuto e riprova.",
     "server": "Problema temporaneo del server. Riprova tra poco: non è colpa dei dati che hai inserito.",
-    "generic": "Registrazione non riuscita. Controlla i dati e riprova."
+    "generic": "Registrazione non riuscita. Controlla i dati e riprova.",
+    "forgotLink": "Password dimenticata?"
   },
   "consent": {
     "before": "Ho letto la",

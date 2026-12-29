@@ -119,7 +119,7 @@ export default function ChallengeContributions() {
                       <div style={{ marginTop: 12 }}>
                         <label className="small" style={{ display: "block" }}>
                           {t("contributions.note")}
-                          <textarea className="control" rows={2} maxLength={255} style={{ width: "100%", marginTop: 4 }} value={notes[s.id] ?? ""} onChange={(e) => setNotes((n) => ({ ...n, [s.id]: e.target.value }))} />
+                          <textarea className="control control-multiline" rows={2} maxLength={255} style={{ width: "100%", marginTop: 4 }} value={notes[s.id] ?? ""} onChange={(e) => setNotes((n) => ({ ...n, [s.id]: e.target.value }))} />
                         </label>
                         <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
                           <button type="button" className="btn btn-primary btn-small" disabled={deciding !== null} onClick={() => decide(s, "approved")}>{t("contributions.approve")}</button>

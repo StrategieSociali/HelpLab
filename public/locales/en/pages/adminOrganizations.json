@@ -54,6 +54,15 @@
     "saving": "Saving…",
     "cancel": "Cancel",
     "saveError": "Error saving.",
-    "createdAt": "Registered on"
+    "createdAt": "Registered on",
+    "domain": {
+      "label": "Email domain",
+      "waiting": "To be confirmed",
+      "verified": "Confirmed",
+      "confirm": "Confirm",
+      "reject": "Reject",
+      "confirmConfirm": "Confirm {{domain}} for “{{name}}”? The organization will be able to create accounts with these emails. First check that the domain really belongs to it.",
+      "rejectConfirm": "Reject {{domain}}? The domain is removed and the coordinator can enter another one. They are not notified: write to them."
+    }
   }
 }

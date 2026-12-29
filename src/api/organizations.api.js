@@ -223,7 +223,9 @@ export async function confirmPrivacyContact(token) {
 // Una sfida chiusa dentro un evento usa l'elenco dell'evento.
 
 /** @param {"event"|"challenge"} kind
- *  @returns {{ items: {user_id,name,role,counts,added_at}[], candidates: {user_id,name,role}[], can_edit: boolean }} */
+ *  @returns {{ items: {user_id,name,role,counts,added_at}[], candidates: {user_id,name,role}[], can_edit: boolean }}
+ *  Eventi, per chi può cambiare l'elenco: gli account gestiti portano `managed`, `email` e
+ *  `pending`; `managed: { domain, verified }` in cima solo a chi può crearne (8b, passo 6a). */
 export async function getParticipants(kind, id) {
   const res = await api.get(API_PATHS.participants(kind, id));
   return res.data;
@@ -236,5 +238,39 @@ export async function addParticipant(kind, id, userId) {
 
 export async function removeParticipant(kind, id, userId) {
   const res = await api.delete(API_PATHS.participant(kind, id, userId));
+  return res.data;
+}
+
+// ---------------------------------------------------------------------------
+// Account gestiti dall'organizzazione (8b, passo 6a; docs/contesto/porte-chiuse-8b.md)
+// ---------------------------------------------------------------------------
+
+/** Referente: dominio delle email, o null per toglierlo. Vale dopo la conferma dell'admin. */
+export async function setAccountDomain(orgId, domain) {
+  const res = await api.put(API_PATHS.accountDomain(orgId), { domain });
+  return res.data;
+}
+
+/** Admin: @param {"confirm"|"reject"} action, sul dominio che ha letto. */
+export async function adminAnswerAccountDomain(orgId, action, domain) {
+  const res = await api.patch(API_PATHS.adminAccountDomain(orgId), { action, domain });
+  return res.data;
+}
+
+/** { items: { email, result }[], created } */
+export async function createManagedAccounts(eventId, emails) {
+  const res = await api.post(API_PATHS.managedAccounts(eventId), { emails });
+  return res.data;
+}
+
+/** Senza `userIds`: a tutti quelli in attesa. { sent, too_soon } */
+export async function resendManagedInvites(eventId, userIds) {
+  const res = await api.post(API_PATHS.managedAccountsResend(eventId), userIds ? { user_ids: userIds } : {});
+  return res.data;
+}
+
+/** Elimina un account mai attivato. */
+export async function cancelManagedAccount(eventId, userId) {
+  const res = await api.delete(API_PATHS.managedAccount(eventId, userId));
   return res.data;
 }

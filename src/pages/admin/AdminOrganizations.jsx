@@ -21,7 +21,7 @@ import {
   adminGetRoleRequests,
   adminRejectRoleRequest,
 } from "@/api/roleRequests.api";
-import { adminGetOrganizations, adminUpdateOrganization } from "@/api/organizations.api";
+import { adminAnswerAccountDomain, adminGetOrganizations, adminUpdateOrganization } from "@/api/organizations.api";
 
 const PAGE_SIZE = 20;
 // l'etichetta di stato non va a capo: andando a capo diventava un cerchio
@@ -229,6 +229,21 @@ function OrganizationRow({ org, t, onSaved }) {
     }
   };
 
+  // 8b, passo 6a: il dominio delle email lo scrive il referente, qui si conferma
+  const answerDomain = async (action) => {
+    if (!window.confirm(t(`organizations.domain.${action}Confirm`, { domain: org.account_domain, name: org.name }))) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await adminAnswerAccountDomain(org.id, action, org.account_domain);
+      onSaved();
+    } catch (err) {
+      setError(beError(err) || t("organizations.saveError"));
+    } finally {
+      setSaving(false);
+    }
+  };
+
   // lo sponsor collegato resta nella tendina anche se la ricerca non lo trova
   const options = sponsors.some((s) => String(s.id) === String(org.sponsor_id)) || !org.sponsor_id
     ? sponsors
@@ -260,6 +275,21 @@ function OrganizationRow({ org, t, onSaved }) {
       <div className="small" style={{ marginTop: 4 }}>
         <strong>{t("organizations.sponsor")}:</strong> {org.sponsor_name || <span className="muted">{t("organizations.noSponsor")}</span>}
       </div>
+      {org.account_domain && (
+        <div className="small" style={{ marginTop: 4, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <span><strong>{t("organizations.domain.label")}:</strong> {org.account_domain}</span>
+          <span className={`chip ${org.account_domain_verified ? "chip-success" : "chip-warning"}`} style={{ whiteSpace: "nowrap" }}>
+            {t(org.account_domain_verified ? "organizations.domain.verified" : "organizations.domain.waiting")}
+          </span>
+          {!org.account_domain_verified && (
+            <>
+              <button className="btn btn-primary btn-small" disabled={saving} onClick={() => answerDomain("confirm")}>{t("organizations.domain.confirm")}</button>
+              <button className="btn btn-outline btn-small" disabled={saving} onClick={() => answerDomain("reject")}>{t("organizations.domain.reject")}</button>
+            </>
+          )}
+        </div>
+      )}
+      {!editing && error && <div className="callout error small" style={{ marginTop: 8 }}>{error}</div>}
 
       {editing && (
         <div className="registration-form" style={{ marginTop: 12 }}>

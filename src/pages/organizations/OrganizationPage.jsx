@@ -31,6 +31,7 @@
  */
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import AccountDomainCard from "@/components/organizations/AccountDomainCard";
 import ParticipantsList from "@/components/organizations/ParticipantsList";
 import { useTranslation } from "react-i18next";
 import { routes } from "@/routes";
@@ -454,6 +455,9 @@ export default function OrganizationPage() {
             </form>
           )}
         </div>
+
+        {/* ---------------- Dominio degli account gestiti (8b, passo 6a) ---------------- */}
+        {isReferent && <AccountDomainCard org={org} onSaved={(saved) => setOrg((o) => ({ ...o, ...saved }))} />}
 
         {/* ---------------- Sfide dell'ente ---------------- */}
         <div className="card" style={{ padding: 16, marginTop: 24 }}>

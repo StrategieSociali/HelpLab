@@ -5,16 +5,20 @@
  * Attualmente supporta:
  * - Registrazione con presa visione della Privacy Policy e dichiarazione dei 18 anni
  *   (21/12/2026: niente «acconsento al trattamento», la base è il contratto)
+ * - Nome di fantasia già scritto nel nickname (8b, passo 6a): si tiene, si cambia o se ne
+ *   chiede un altro. Se la proposta non arriva, il campo resta vuoto come prima.
  *
  * Classi CSS usate da styles.css:
  *   .registration-form, .form-group, .submit-button,
  *   .checkbox-single, .form-message--error, .btn, .btn-outline
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
+import { suggestNickname } from "@/api/password.api";
+import { routes } from "@/routes";
 
 // Versione della privacy policy accettata alla registrazione (formato YYYY-MM).
 // AGGIORNARE a ogni revisione sostanziale della policy (coerente con Privacy.jsx).
@@ -38,7 +42,25 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const [errorCode, setErrorCode] = useState(null);
 
+  // La proposta non deve mai scrivere sopra a ciò che la persona ha già scritto
+  const touched = useRef(false);
+  useEffect(() => {
+    let alive = true;
+    suggestNickname()
+      .then((n) => { if (alive && n && !touched.current) setForm((f) => ({ ...f, nickname: n })); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const another = async () => {
+    try {
+      const n = await suggestNickname();
+      if (n) setForm((f) => ({ ...f, nickname: n }));
+    } catch { /* resta il nome che c'è */ }
+  };
+
   const onChange = (e) => {
+    if (e.target.name === "nickname") touched.current = true;
     const { name, type, value, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   };
@@ -113,6 +135,9 @@ export default function Register() {
             {t(`errors.${errorCode}`, {
               defaultValue: t("errors.generic"),
             })}
+            {errorCode === "conflict_email" && (
+              <>{" "}<Link to={routes.auth.forgotPassword} style={{ color: "inherit", textDecoration: "underline", fontWeight: 600 }}>{t("errors.forgotLink")}</Link></>
+            )}
           </div>
         )}
 
@@ -136,7 +161,15 @@ export default function Register() {
               value={form.nickname}
               onChange={onChange}
               required
+              autoComplete="off"
+              aria-describedby="nickname_hint"
             />
+            <small id="nickname_hint" className="muted">{t("nickname.hint")}</small>
+            <div>
+              <button type="button" className="btn btn-outline btn-small" style={{ marginTop: 8 }} onClick={another} disabled={busy}>
+                {t("nickname.another")}
+              </button>
+            </div>
           </div>
 
           <div className="form-group">

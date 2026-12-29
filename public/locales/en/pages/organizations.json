@@ -277,5 +277,51 @@
       "approved": "Approved",
       "rejected": "Rejected"
     }
+  },
+  "managed": {
+    "title": "Create accounts",
+    "intro": "For people who are not on HelpLab yet. Paste their emails, one per line: they must end with @{{domain}}. Each person receives an invitation, then chooses a password and the name others will see. Until then the account is off.",
+    "noDomain": "To create accounts with your organization's emails, their domain (the part after the @) is needed first: a coordinator sets it on the organization page.",
+    "waiting": "The domain {{domain}} is waiting for HelpLab's confirmation: after that you can create accounts from here.",
+    "label": "Emails of the accounts to create",
+    "placeholder": "first.last@{{domain}}",
+    "create_one": "Create {{count}} account",
+    "create_other": "Create {{count}} accounts",
+    "creating": "Creating…",
+    "tooMany": "No more than {{max}} emails at a time.",
+    "pending": "Invitation pending",
+    "resend": "Resend invitation",
+    "resendAll_one": "Resend the invitation to those who haven't opened it yet ({{count}})",
+    "resendAll_other": "Resend the invitation to those who haven't opened it yet ({{count}})",
+    "resentTo": "Invitation sent again to {{email}}. The previous one no longer works.",
+    "resent_one": "{{count}} invitation sent again.",
+    "resent_other": "{{count}} invitations sent again.",
+    "tooSoon_one": "{{count}} invitation was sent less than five minutes ago: please wait a moment.",
+    "tooSoon_other": "{{count}} invitations were sent less than five minutes ago: please wait a moment.",
+    "cancel": "Cancel",
+    "cancelConfirm": "Cancel the invitation to {{email}}? The account is deleted. If the email was right, you can create it again.",
+    "results": {
+      "created": "account created, invitation on its way",
+      "added": "already had an account from your organization: added to the list",
+      "already_in": "already on the list",
+      "normal_account": "already has a HelpLab account of their own: invite them from the organization page, as a participant",
+      "left": "has left the organization: write to HelpLab",
+      "wrong_domain": "does not end with @{{domain}}",
+      "invalid": "is not a valid email",
+      "error": "did not work: please try again"
+    }
+  },
+  "domain": {
+    "title": "Accounts for people in your organization",
+    "intro": "Optional. If participants have an email from your organization, like the students of a school, you can create their accounts from the list of a closed-door event. Enter the part of the emails after the @: HelpLab checks and confirms it.",
+    "label": "Email domain",
+    "placeholder": "school.org",
+    "save": "Save",
+    "remove": "Remove",
+    "state": {
+      "none": "Not set",
+      "waiting": "Waiting for confirmation",
+      "verified": "Confirmed"
+    }
   }
 }

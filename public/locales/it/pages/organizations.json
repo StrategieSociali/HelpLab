@@ -277,5 +277,55 @@
       "approved": "Approvato",
       "rejected": "Rifiutato"
     }
+  },
+  "managed": {
+    "title": "Crea gli account",
+    "intro": "Per persone che non sono ancora su HelpLab. Incolla le loro email, una per riga: devono finire con @{{domain}}. Ognuna riceve un invito, sceglie la password e il nome con cui gli altri la vedranno. Fino a quel momento l'account è spento.",
+    "noDomain": "Per creare account con le email dell'organizzazione serve prima il loro dominio (la parte dopo la chiocciola): lo indica un referente nella pagina dell'organizzazione.",
+    "waiting": "Il dominio {{domain}} aspetta la conferma di HelpLab: dopo potrai creare gli account da qui.",
+    "label": "Email degli account da creare",
+    "placeholder": "nome.cognome@{{domain}}",
+    "create_one": "Crea {{count}} account",
+    "create_other": "Crea {{count}} account",
+    "create_many": "Crea {{count}} account",
+    "creating": "Creazione…",
+    "tooMany": "Al massimo {{max}} email per volta.",
+    "pending": "Invito in attesa",
+    "resend": "Rimanda l'invito",
+    "resendAll_one": "Rimanda l'invito a chi non l'ha ancora aperto ({{count}})",
+    "resendAll_other": "Rimanda l'invito a chi non l'ha ancora aperto ({{count}})",
+    "resendAll_many": "Rimanda l'invito a chi non l'ha ancora aperto ({{count}})",
+    "resentTo": "Invito rimandato a {{email}}. Quello di prima non vale più.",
+    "resent_one": "{{count}} invito rimandato.",
+    "resent_other": "{{count}} inviti rimandati.",
+    "resent_many": "{{count}} inviti rimandati.",
+    "tooSoon_one": "{{count}} invito è di meno di cinque minuti fa: aspetta un momento.",
+    "tooSoon_other": "{{count}} inviti sono di meno di cinque minuti fa: aspetta un momento.",
+    "tooSoon_many": "{{count}} inviti sono di meno di cinque minuti fa: aspetta un momento.",
+    "cancel": "Annulla",
+    "cancelConfirm": "Annullare l'invito a {{email}}? L'account si elimina. Se l'email era giusta, potrai crearlo di nuovo.",
+    "results": {
+      "created": "account creato, invito in partenza",
+      "added": "aveva già un account dell'organizzazione: aggiunto all'elenco",
+      "already_in": "è già nell'elenco",
+      "normal_account": "ha già un account HelpLab suo: invitalo dalla pagina dell'organizzazione, come partecipante",
+      "left": "è uscito dall'organizzazione: scrivi a HelpLab",
+      "wrong_domain": "non finisce con @{{domain}}",
+      "invalid": "non è un'email valida",
+      "error": "non è riuscito: riprova"
+    }
+  },
+  "domain": {
+    "title": "Account per le persone dell'organizzazione",
+    "intro": "Facoltativo. Se le persone che partecipano hanno un'email dell'organizzazione, come gli studenti di una scuola, puoi creare tu i loro account dall'elenco di un evento a porte chiuse. Indica la parte delle email dopo la chiocciola: HelpLab la verifica e la conferma.",
+    "label": "Dominio delle email",
+    "placeholder": "scuola.it",
+    "save": "Salva",
+    "remove": "Togli",
+    "state": {
+      "none": "Non indicato",
+      "waiting": "In attesa di conferma",
+      "verified": "Confermato"
+    }
   }
 }

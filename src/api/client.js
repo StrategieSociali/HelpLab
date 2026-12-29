@@ -122,6 +122,9 @@ export const API_PATHS = {
   // 8b, passo 1: recupero della password
   passwordForgot: `/v1/auth/password/forgot`,
   passwordReset:  `/v1/auth/password/reset`,
+  // 8b, passo 6a: legge il codice senza usarlo; nome di fantasia libero
+  passwordCheck:  `/v1/auth/password/check`,
+  nicknameSuggest: `/v1/auth/nickname/suggest`,
   
   // sponsorship — sponsor
   sponsorshipRequests:            ()   => `/v1/sponsorship-requests`,
@@ -178,6 +181,12 @@ export const API_PATHS = {
   // 8b, passo 2b: elenchi dei partecipanti di eventi e sfide a porte chiuse
   participants:              (kind, id)     => `/v1/${kind === "event" ? "events" : "challenges"}/${id}/participants`,
   participant:               (kind, id, userId) => `/v1/${kind === "event" ? "events" : "challenges"}/${id}/participants/${userId}`,
+  // 8b, passo 6a: account gestiti dall'organizzazione
+  accountDomain:             (id)           => `/v1/organizations/${id}/account-domain`,
+  adminAccountDomain:        (id)           => `/v1/admin/organizations/${id}/account-domain`,
+  managedAccounts:           (eventId)      => `/v1/events/${eventId}/managed-accounts`,
+  managedAccountsResend:     (eventId)      => `/v1/events/${eventId}/managed-accounts/resend`,
+  managedAccount:            (eventId, userId) => `/v1/events/${eventId}/managed-accounts/${userId}`,
   // 8a, passo 3: sfide dell'ente
   organizationChallenges:    (id)           => `/v1/organizations/${id}/challenges`,
   challengeTexts:            (id)           => `/v1/challenges/${id}/texts`,

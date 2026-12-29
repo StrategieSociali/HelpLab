@@ -1115,6 +1115,16 @@ label:has(input[type="checkbox"]) > span {
   padding: 0 10px; 
 }
 
+/* Caselle a più righe: .control nasce per i campi a una riga (alta 36px, a pillola) e
+   schiaccia una textarea a due righe, qualunque sia `rows`. */
+.control.control-multiline {
+  display: block;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
 .control-pill {
   border-radius: var(--radius-pill);
   padding-left: 14px;
