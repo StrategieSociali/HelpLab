@@ -53,8 +53,9 @@
     "counter": "{{uploaded}} foto caricata su {{total}} totali.",
     "counterMissing": "Ne mancano ancora {{missing}}.",
     "errors": {
-      "format": "Formato non supportato. Usa JPG, PNG o WEBP.",
-      "size": "Il file è troppo grande. Massimo 10 MB per foto.",
+      "format": "Il browser non riesce ad aprire questa foto. Usa JPG, PNG o WEBP.",
+      "size": "Il file è troppo grande. Massimo 25 MB per foto.",
+      "tooMany": "Hai caricato molte foto senza inviarle. Invia il contributo o riprova domani.",
       "upload": "Errore durante il caricamento. Riprova."
     },
     "cameraBtn": "📷 Scatta foto",

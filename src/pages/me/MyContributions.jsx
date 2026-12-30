@@ -20,6 +20,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import TextBlock from "@/components/UI/TextBlock";
 import { api, API_PATHS } from "@/api/client";
+import { photoSrc } from "@/api/photos.api";
 import "../../styles/dynamic-pages.css";
 
 /* ======================
@@ -112,15 +113,10 @@ function EvidenceItem({ url, index }) {
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="muted small"
-        style={{
-          wordBreak: "break-all",
-          display: "block",
-          lineHeight: 1.3,
-        }}
-        title={url}
+        className="link-accent small"
+        style={{ display: "block", lineHeight: 1.3 }}
       >
-        {url.length > 60 ? url.slice(0, 57) + "…" : url}
+        {`Apri la foto ${index + 1}`}
       </a>
     </div>
   );
@@ -136,7 +132,7 @@ function EvidenceList({ payload }) {
   if (!Array.isArray(evidences) || evidences.length === 0) return null;
 
   // Filtra stringhe vuote
-  const validEvidences = evidences.filter((e) => typeof e === "string" && e.trim());
+  const validEvidences = evidences.filter((e) => typeof e === "string" && e.trim()).map(photoSrc);
   if (validEvidences.length === 0) return null;
 
   return (

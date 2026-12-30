@@ -6,7 +6,7 @@
  * Scopo:
  * - Consentire al volontario di raccontare cosa ha fatto
  * - Collegare la submission a un task specifico della challenge
- * - Raccogliere evidenze tramite upload foto (Cloudinary) e campi dinamici
+ * - Raccogliere evidenze tramite upload foto e campi dinamici
  * - Preparare i dati per la validazione del giudice
  *
  * Flusso:
@@ -14,12 +14,8 @@
  * 2. Il volontario sceglie a quale task si riferisce il contributo
  * 3. Il form si adatta dinamicamente ai campi dello schema del task scelto
  * 4. Se il task richiede "vehicle_id", carica il dropdown da /co2-factors/mobility
- * 5. Le foto vengono caricate direttamente su Cloudinary (unsigned preset)
+ * 5. Le foto si rimpiccioliscono nel browser e si caricano sul nostro server (photos.api.js)
  * 6. Invia → il giudice approverà o rifiuterà
- *
- * Dipendenze esterne:
- * - Cloudinary (upload diretto, unsigned): cloud_name e upload_preset da env
- *   VITE_CLOUDINARY_CLOUD_NAME e VITE_CLOUDINARY_UPLOAD_PRESET
  *
  * Aggiornato per Sprint 1 — supporto payload_schema dinamico e upload foto.
  */
@@ -31,39 +27,14 @@ import { useAuth } from "@/context/AuthContext";
 import { api } from "@/api/client";
 import { routes } from "@/routes";
 import { getConsentRequests } from "@/api/events.api";
+import { photoSrc, uploadPhoto } from "@/api/photos.api";
 import ManagedAccountNote from "@/components/organizations/ManagedAccountNote";
 import ConsentRequestsModal from "@/components/events/ConsentRequestsModal";
 import "../../styles/dynamic-pages.css";
 
-// ─── Costanti Cloudinary ──────────────────────────────────────────────────────
-const CLOUDINARY_CLOUD_NAME =
-  import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "dmxlulwdv";
-const CLOUDINARY_UPLOAD_PRESET =
-  import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "HelpLab";
-const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`;
-
-// ─── Utility: upload singolo file su Cloudinary ───────────────────────────────
-async function uploadToCloudinary(file) {
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-  const response = await fetch(CLOUDINARY_UPLOAD_URL, {
-    method: "POST",
-    body: formData,
-  });
-
-  if (!response.ok) {
-    throw new Error("upload_failed");
-  }
-
-  const data = await response.json();
-  return data.secure_url;
-}
-
 // ─── Componente: campo upload foto ────────────────────────────────────────────
 /**
- * Gestisce l'upload di una singola foto verso Cloudinary.
+ * Gestisce l'upload di una singola foto.
  * Mostra anteprima, stato di caricamento e possibilità di rimozione.
  *
  * UX note: usiamo input file nascosto con bottone custom per compatibilità
@@ -84,7 +55,7 @@ function PhotoUploadField({ index, url, onUploaded, onRemove, t }) {
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 25 * 1024 * 1024) {
       setUploadError(t("photo.errors.size"));
       return;
     }
@@ -93,10 +64,12 @@ function PhotoUploadField({ index, url, onUploaded, onRemove, t }) {
     setUploadError("");
 
     try {
-      const uploadedUrl = await uploadToCloudinary(file);
+      const uploadedUrl = await uploadPhoto(file);
       onUploaded(index, uploadedUrl);
     } catch (err) {
-      setUploadError(t("photo.errors.upload"));
+      if (err?.message === "unreadable_image") setUploadError(t("photo.errors.format"));
+      else if (err?.response?.data?.code === "too_many_photos") setUploadError(t("photo.errors.tooMany"));
+      else setUploadError(t("photo.errors.upload"));
     } finally {
       setUploading(false);
     }
@@ -107,7 +80,7 @@ function PhotoUploadField({ index, url, onUploaded, onRemove, t }) {
       {url ? (
         <div className="photo-preview-row">
           <img
-            src={url}
+            src={photoSrc(url)}
             alt={t("photo.altText", { index: index + 1 })}
             className="photo-thumb"
           />

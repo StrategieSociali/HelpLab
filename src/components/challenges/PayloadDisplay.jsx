@@ -11,6 +11,7 @@
  *   comuniById  {Map|null} codice ISTAT → nome del comune
  */
 import React from "react";
+import { photoSrc } from "@/api/photos.api";
 
 const vehicleLabels = {
   car_petrol_old: "Auto Benzina (Pre-Euro 5)",
@@ -29,7 +30,7 @@ export default function PayloadDisplay({ payload, comuniById }) {
     ? (comuniById?.get(comune_origine) || comune_origine)
     : null;
   const hasData = comune_origine || km_percorsi != null || vehicle_id || kg_rifiuti != null || num_alberi != null || n_capi != null || volunteer_hours != null || people_reached != null;
-  const photos  = Array.isArray(evidences) ? evidences.filter(Boolean) : [];
+  const photos  = Array.isArray(evidences) ? evidences.filter(Boolean).map(photoSrc) : [];
 
   return (
     <div

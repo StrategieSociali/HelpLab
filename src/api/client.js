@@ -3,7 +3,7 @@
 import axios from "axios";
 
 
-const API_BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
+export const API_BASE = (import.meta.env.VITE_API_URL || "").trim().replace(/\/+$/, "");
 
 export const api = axios.create({
   baseURL: API_BASE,
@@ -96,6 +96,11 @@ export const API_PATHS = {
   
   // user-centric
   userSubmissions: (q = "") => `/v1/user/submissions${q}`,
+
+  // foto dei contributi sul nostro server (8b, passo 8a)
+  photos: () => `/v1/photos`,
+  adminPhotosStuck:   () => `/v1/admin/photos/stuck`,
+  adminPhotosCleanup: () => `/v1/admin/photos/cleanup`,
 
   // admin – proposals (v1)
   adminProposals: (q = "") => `/v1/admin/proposals${q}`,

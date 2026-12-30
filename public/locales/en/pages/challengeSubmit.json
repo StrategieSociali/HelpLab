@@ -52,8 +52,9 @@
     "counter": "{{uploaded}} photo uploaded out of {{total}} total.",
     "counterMissing": "{{missing}} more needed.",
     "errors": {
-      "format": "Unsupported format. Use JPG, PNG or WEBP.",
-      "size": "File is too large. Maximum 10 MB per photo.",
+      "format": "Your browser can't open this photo. Use JPG, PNG or WEBP.",
+      "size": "The file is too large. Maximum 25 MB per photo.",
+      "tooMany": "You have uploaded many photos without submitting them. Submit your contribution or try again tomorrow.",
       "upload": "Upload failed. Please try again."
     },
     "cameraBtn": "📷 Take a photo",

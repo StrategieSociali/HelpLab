@@ -6,8 +6,8 @@
  * nell'area personale; la richiesta ha un mese di tempo, art. 12 par. 3 GDPR).
  * Qui l'admin:
  *  1. cerca la persona (email, nickname o id) e vede l'anteprima: cosa si cancella,
- *     cosa resta col nome di ripiego, i blocchi, le foto da togliere a mano da
- *     Cloudinary e i controlli su Mautic e sui moduli del sito;
+ *     cosa resta col nome di ripiego, i blocchi, le foto vecchie da togliere a mano da
+ *     Cloudinary (quelle sul nostro server si cancellano da sole) e i controlli su Mautic e sui moduli del sito;
  *  2. conferma riscrivendo il nickname;
  *  3. in un secondo momento, ritrova la prova a partire dall'email.
  *
@@ -19,9 +19,11 @@
  * ENDPOINT: GET  /api/v1/admin/account-deletion/:chiave
  *           POST /api/v1/admin/account-deletion/:id      { confirm }
  *           POST /api/v1/admin/account-deletion-proofs   { email }
+ *           GET  /api/v1/admin/photos/stuck, POST /api/v1/admin/photos/cleanup
  */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { getAccountDeletionPreview, deleteAccount, findDeletionProofs } from "@/api/events.api";
+import { getStuckPhotos, retryPhotoCleanup } from "@/api/photos.api";
 
 function quando(d) {
   return d ? new Date(d).toLocaleString("it-IT", { dateStyle: "medium", timeStyle: "short" }) : "—";
@@ -42,6 +44,7 @@ function testoBlocco(b) {
 
 const VOCI_CANCELLATE = [
   ["submissions_texts_and_photos", "contributi da cui escono descrizione, testi liberi e foto"],
+  ["photos", "foto sul nostro server"],
   ["consents_to_revoke", "consensi attivi da revocare"],
   ["organizations_notified", "organizzazioni da avvisare (avevano scaricato i contatti)"],
   ["memberships_to_close", "appartenenze o inviti a organizzazioni da chiudere"],
@@ -107,6 +110,24 @@ export default function AdminAccountDeletion() {
     }
   }
 
+  // Foto che il server non riesce a cancellare (8b, passo 8a): si vedono solo se ce ne sono
+  const [ferme, setFerme] = useState(null);
+  const [errFerme, setErrFerme] = useState("");
+  useEffect(() => {
+    getStuckPhotos().then(setFerme).catch(() => setErrFerme("Non riesco a sapere se ci sono foto ancora da cancellare."));
+  }, [esito]);
+
+  async function riprovaFoto() {
+    setBusy(true); setErrFerme("");
+    try {
+      setFerme(await retryPhotoCleanup());
+    } catch {
+      setErrFerme("Tentativo non riuscito. Riprova.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const nickname = dati ? (dati.user.nickname || dati.user.username) : "";
   const bloccato = dati && dati.blocks.length > 0;
 
@@ -134,6 +155,17 @@ export default function AdminAccountDeletion() {
 
         {err && <div className="card-info error" role="alert">{err}</div>}
 
+        {errFerme && <div className="card-info error" role="alert">{errFerme}</div>}
+        {ferme?.count > 0 && (
+          <div className="card-info error" role="alert">
+            <p style={{ marginTop: 0 }}>
+              {ferme.count === 1 ? "C'è 1 foto che il server non riesce" : `Ci sono ${ferme.count} foto che il server non riesce`} a cancellare
+              ({ferme.error}). Riprova da solo ogni ora.
+            </p>
+            <button className="btn btn-outline" type="button" onClick={riprovaFoto} disabled={busy}>Riprova adesso</button>
+          </div>
+        )}
+
         {esito && (
           <div className="card glass" role="status">
             <h2 className="dynamic-subtitle">Account svuotato</h2>
@@ -144,7 +176,7 @@ export default function AdminAccountDeletion() {
                 : " Nessun avviso alle organizzazioni da mandare."}
             </p>
             <p className="muted small" style={{ margin: 0 }}>
-              Ricorda i passi a mano della lista di controllo (foto su Cloudinary, Mautic, moduli del sito), se non li hai già fatti.
+              Ricorda i passi a mano della lista di controllo (foto vecchie su Cloudinary, Mautic, moduli del sito), se non li hai già fatti.
             </p>
           </div>
         )}
@@ -204,7 +236,7 @@ export default function AdminAccountDeletion() {
               <h2 className="dynamic-subtitle">Da fare a mano</h2>
               <ol>
                 <li>
-                  Foto su Cloudinary: {dati.manual.cloudinary_photos.length === 0 ? "nessuna." : `${dati.manual.cloudinary_photos.length}, da cancellare dalla libreria multimediale:`}
+                  Foto vecchie su Cloudinary: {dati.manual.cloudinary_photos.length === 0 ? "nessuna." : `${dati.manual.cloudinary_photos.length}, da cancellare dalla libreria multimediale:`}
                   {dati.manual.cloudinary_photos.length > 0 && (
                     <ul className="small" style={{ wordBreak: "break-all" }}>
                       {dati.manual.cloudinary_photos.map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer">{u}</a></li>)}
@@ -214,7 +246,7 @@ export default function AdminAccountDeletion() {
                 <li>Mautic: cerca l'email tra i contatti e cancellalo.</li>
                 <li>Moduli del sito (tabella form_submissions): cerca l'email e cancella le righe.</li>
               </ol>
-              <p className="muted small" style={{ margin: 0 }}>Copia l'elenco prima di confermare: dopo la cancellazione le foto non si ritrovano più da qui.</p>
+              <p className="muted small" style={{ margin: 0 }}>Copia l'elenco prima di confermare: dopo la cancellazione le foto su Cloudinary non si ritrovano più da qui.</p>
             </div>
 
             {!bloccato && dati.proof_secret_ok && (
