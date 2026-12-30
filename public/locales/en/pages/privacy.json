@@ -3,7 +3,7 @@
   "title": "Privacy Policy",
   "subtitle": "Information on the processing of personal data under Regulation (EU) 2016/679 (GDPR)",
   "updatedLabel": "Last updated:",
-  "updated": "December 2026",
+  "updated": "January 2027",
   "sections": [
     {
       "title": "1. Who handles your data",
@@ -23,7 +23,7 @@
           "h": "Your account"
         },
         {
-          "p": "Nickname, email and password (encrypted), a username derived from your email if you do not choose one, the date you signed up, the date of your last activity and the version of this policy you have read. We need them to let you use the platform: without a nickname and an email you cannot create an account. We do not ask for your real name: you can sign up with an invented nickname. Your identity is only needed for programmes that offer refunds, prizes or incentives, and for the roles of judge and sponsor."
+          "p": "Nickname, email and password (encrypted), a username, the same as or similar to your nickname (in accounts created before January 2027 it may contain the first part of your email), the date you signed up, the date of your last activity and the version of this policy you have read. We need them to let you use the platform: without a nickname and an email you cannot create an account. We do not ask for your real name: you can sign up with an invented nickname. Your identity is only needed for programmes that offer refunds, prizes or incentives, and for the roles of judge and sponsor."
         },
         {
           "p": "Legal basis: performance of a contract (Art. 6(1)(b))."
@@ -33,6 +33,9 @@
         },
         {
           "p": "What you declare in the form (for example the amount of waste collected, the means of transport used, the municipality you started from), the description of the activity and the photos, when the challenge asks for them. We use them to verify the contribution and to calculate its impact. We do not use facial recognition. If a photo contains sensitive data, the judge or the administrator has it deleted."
+        },
+        {
+          "p": "Photos are kept on our own server, in the European Union. Before sending them, your browser makes them smaller and removes hidden data, including the location. They can only be opened with an address that expires after a few hours, given to people who can see the contribution. A photo that is uploaded but never submitted is deleted within two days."
         },
         {
           "p": "Legal basis: performance of a contract for taking part; legitimate interest in reporting impact in a verifiable way (Art. 6(1)(f)); consent for photos (Art. 6(1)(a))."
@@ -89,6 +92,9 @@
       "blocks": [
         {
           "p": "Signing up to HelpLab is reserved for people who are at least **18 years old**. You declare this when you create your account: we do not ask for documents. If we find an account belonging to a younger person, we delete it."
+        },
+        {
+          "p": "Accounts created by an organisation, for example a school, are an exception: they may also belong to younger people, and the rules in section 5 apply."
         }
       ]
     },
@@ -110,23 +116,41 @@
       ]
     },
     {
-      "title": "5. How long we keep your data",
+      "title": "5. If an organisation created your account",
+      "blocks": [
+        {
+          "p": "A school or another organisation can create accounts for the people who take part in one of its closed projects. In this case the **controller** of your data is the organisation: it decides why and how the data is used, and gives you its own privacy notice. HelpLab processes the data on its behalf, as a **processor** (Art. 28)."
+        },
+        {
+          "ul": [
+            "**What data**: the email address given to us by the organisation, an invented name that you can change when you activate the account, the password (encrypted) and the contributions you send.",
+            "**Who sees it**: the people who manage the project within the organisation see your email next to the invented name. The other people in the project only see the invented name. People outside cannot see the project.",
+            "**Public report**: the organisation can publish a report with overall figures only, without names, photos or texts. A figure about fewer than 5 people is not shown: this further protects the privacy of groups in which someone could otherwise be recognised.",
+            "**End of the project**: when the organisation closes the project, we delete your account, your photos, your texts and the reviewers' notes. Only the figures remain, with nothing to show whose they are. If you take part in another of its projects that is still open, the account stays until that one is closed. Backups and the log of sent emails are deleted within the times given in section 6.",
+            "**Your rights**: write to the organisation. If you write to us, we pass the request on and help the organisation reply to you."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. How long we keep your data",
       "blocks": [
         {
           "ul": [
             "**Account**: for as long as you use it. After **24 months without activity** we delete your email, username, nickname and password. We write to you 30 days before: just log in to keep it.",
             "**Records of consents and downloads**: **5 years** from the end of the event, or from the withdrawal if later. They are used only to show that we have followed the rules and to protect everyone's rights.",
             "**After the account is deleted**: for 5 years we keep the date you signed up, your acceptance of this policy and an **encrypted fingerprint** of your email. The email cannot be read: the fingerprint is used only to find your records if you ask us for them. Then it is deleted too.",
-            "**Impact data**: it stays, because it is the basis of the published results, but without your email, nickname, photos and the texts you wrote.",
+            "**Impact data**: it stays, because it is the basis of the published results, but without your email, nickname, photos, the texts you wrote and the notes of those who reviewed your contributions.",
             "**Community and newsletter**: if for one year you do not open our emails or use their links, we delete all your data, with a notice 30 days before. If you unsubscribe, we stop writing to you and delete your data within 30 days.",
             "**Consultation requests**: if we have had no further contact for one year, we delete your data, with a notice 30 days in advance. You can ask us to delete them earlier, at any time.",
-            "**Backups**: what we delete also disappears from the backups within 7 days."
+            "**Backups**: what we delete also disappears from the backups within 30 days.",
+            "**Log of sent emails**: our email provider keeps the address, date and outcome of each email for 180 days, even if you delete your account in the meantime."
           ]
         }
       ]
     },
     {
-      "title": "6. Your rights",
+      "title": "7. Your rights",
       "blocks": [
         {
           "p": "You can ask to access your data, correct it, delete it, restrict its use, object to its processing, receive it in a reusable format and withdraw a consent. Withdrawal does not make unlawful what was done before."
@@ -135,12 +159,12 @@
           "p": "Write to privacy@strategiesociali.it from the address you signed up with: we reply within one month. You can also lodge a complaint with the Italian Data Protection Authority (www.garanteprivacy.it)."
         },
         {
-          "p": "If you ask for deletion, we also notify the organisations that had downloaded your contact details. Only the records described in section 5 remain."
+          "p": "If you ask for deletion, we also notify the organisations that had downloaded your contact details. Only the records described in section 6 remain."
         }
       ]
     },
     {
-      "title": "7. Who works for us",
+      "title": "8. Who works for us",
       "blocks": [
         {
           "p": "These providers process data on our behalf, under the data processing agreements included in their contracts (Art. 28):"
@@ -148,7 +172,7 @@
         {
           "ul": [
             "**Hostinger**: server, database and sending of emails;",
-            "**Cloudinary**: photos and images."
+            "**Cloudinary**: logos and presentation images. When a page shows one, Cloudinary receives your IP address and browser type."
           ]
         },
         {
@@ -157,7 +181,7 @@
       ]
     },
     {
-      "title": "8. Data outside the European Union",
+      "title": "9. Data outside the European Union",
       "blocks": [
         {
           "p": "Cloudinary states that it processes data in the European Union, the United States, the United Kingdom, Singapore and Israel. Transfers take place under the safeguards of Articles 44-49 of the Regulation: adequacy decisions of the European Commission or standard contractual clauses. The same safeguards apply to Hostinger, if data leaves the Union. To find out more: cloudinary.com/privacy and hostinger.com/legal/dpa."
@@ -165,7 +189,7 @@
       ]
     },
     {
-      "title": "9. Cookies and browser storage",
+      "title": "10. Cookies and browser storage",
       "blocks": [
         {
           "p": "We do not use advertising or profiling cookies. To keep you logged in we save an access code in your browser's storage; the language you choose and the drafts of your challenges are saved in the same way. They are removed by clearing the site data."
@@ -176,7 +200,7 @@
       ]
     },
     {
-      "title": "10. If this policy changes",
+      "title": "11. If this policy changes",
       "blocks": [
         {
           "p": "The date is at the top of the page. If something important changes, we notify you by email or on the platform."

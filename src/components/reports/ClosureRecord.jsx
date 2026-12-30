@@ -81,7 +81,7 @@ export default function ClosureRecord({ record: r, closure }) {
 
       <footer className={styles.notes}>
         <p>
-          Le copie di sicurezza del server conservano i dati ancora per qualche settimana, poi si cancellano da sole.
+          I dati cancellati spariscono anche dalle copie di sicurezza del server entro 30 giorni. Il fornitore di posta conserva per 180 giorni il registro delle email inviate, con indirizzo, data ed esito.
         </p>
       </footer>
     </article>

@@ -3,7 +3,7 @@
   "title": "Privacy Policy",
   "subtitle": "Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR)",
   "updatedLabel": "Ultimo aggiornamento:",
-  "updated": "Dicembre 2026",
+  "updated": "Gennaio 2027",
   "sections": [
     {
       "title": "1. Chi tratta i tuoi dati",
@@ -23,7 +23,7 @@
           "h": "Il tuo account"
         },
         {
-          "p": "Nickname, email e password (cifrata), un nome utente ricavato dall'email se non ne scegli uno, la data di iscrizione, quella dell'ultima attività e la versione di questa informativa che hai letto. Servono a farti usare la piattaforma: senza nickname ed email non si può creare l'account. Non chiediamo il nome vero: puoi iscriverti con un nickname di fantasia. L'identità serve solo per i programmi con rimborsi, premi o incentivi, e per i ruoli di giudice e sponsor."
+          "p": "Nickname, email e password (cifrata), un nome utente, uguale o simile al nickname (negli account creati prima di gennaio 2027 può contenere la parte iniziale dell'email), la data di iscrizione, quella dell'ultima attività e la versione di questa informativa che hai letto. Servono a farti usare la piattaforma: senza nickname ed email non si può creare l'account. Non chiediamo il nome vero: puoi iscriverti con un nickname di fantasia. L'identità serve solo per i programmi con rimborsi, premi o incentivi, e per i ruoli di giudice e sponsor."
         },
         {
           "p": "Base giuridica: esecuzione del contratto (art. 6, par. 1, lett. b)."
@@ -33,6 +33,9 @@
         },
         {
           "p": "Ciò che dichiari nel modulo (per esempio quantità di rifiuti raccolti, mezzo usato, comune di partenza), la descrizione dell'attività e le foto, quando la sfida le chiede. Servono a verificare il contributo e a calcolare l'impatto. Non facciamo riconoscimento facciale. Se in una foto ci sono dati sensibili, il giudice o l'amministratore la fanno cancellare."
+        },
+        {
+          "p": "Le foto stanno sul nostro server, nell'Unione Europea. Prima dell'invio il tuo browser le rimpicciolisce e toglie i dati nascosti, compresa la posizione. Si aprono solo con un indirizzo che scade dopo poche ore, dato a chi può vedere il contributo. Una foto caricata e mai inviata si cancella entro due giorni."
         },
         {
           "p": "Base giuridica: esecuzione del contratto per la partecipazione; legittimo interesse a rendicontare l'impatto in modo verificabile (art. 6, par. 1, lett. f); consenso per le foto (lett. a)."
@@ -89,6 +92,9 @@
       "blocks": [
         {
           "p": "L'iscrizione a HelpLab è riservata a chi ha almeno **18 anni**. Lo dichiari quando crei l'account: non chiediamo documenti. Se scopriamo un account di una persona più giovane, lo cancelliamo."
+        },
+        {
+          "p": "Fanno eccezione gli account creati da un'organizzazione, per esempio una scuola: possono essere anche di persone più giovani, e valgono le regole del punto 5."
         }
       ]
     },
@@ -105,28 +111,46 @@
           "p": "Registriamo ogni scaricamento: chi, quando, quali persone."
         },
         {
-          "p": "Puoi **revocare** quando vuoi dalla pagina dell'evento. Se l'organizzazione aveva già scaricato i tuoi contatti, lo avvisiamo perché li cancelli e ti scriviamo a chi rivolgerti per averne conferma."
+          "p": "Puoi **revocare** quando vuoi dalla pagina dell'evento. Se l'organizzazione aveva già scaricato i tuoi contatti, la avvisiamo perché li cancelli e ti scriviamo a chi rivolgerti per averne conferma."
         }
       ]
     },
     {
-      "title": "5. Per quanto tempo li teniamo",
+      "title": "5. Se l'account te l'ha creato un'organizzazione",
+      "blocks": [
+        {
+          "p": "Una scuola o un'altra organizzazione può creare gli account per chi partecipa a un suo progetto a porte chiuse. In questo caso il **titolare** dei tuoi dati è l'organizzazione: decide lei perché e come si usano, e ti dà la sua informativa. HelpLab li tratta per suo conto, come **responsabile del trattamento** (art. 28)."
+        },
+        {
+          "ul": [
+            "**Quali dati**: l'email che ci dà l'organizzazione, un nome di fantasia che puoi cambiare quando attivi l'account, la password (cifrata) e i contributi che invii.",
+            "**Chi li vede**: chi gestisce il progetto nell'organizzazione vede la tua email accanto al nome di fantasia. Le altre persone del progetto vedono solo il nome di fantasia. Chi sta fuori non vede il progetto.",
+            "**Report pubblico**: l'organizzazione può pubblicare un report con i soli numeri d'insieme, senza nomi, foto né testi. Un dato che riguarda meno di 5 persone non compare: ciò tutela ulteriormente la privacy dei gruppi altrimenti a rischio di riconoscibilità.",
+            "**Fine del progetto**: quando l'organizzazione chiude il progetto cancelliamo il tuo account, le foto, i testi e le note di chi ha valutato. Restano solo i numeri, senza niente che dica di chi sono. Se partecipi a un altro suo progetto ancora aperto, l'account resta fino alla chiusura di quello. Le copie di sicurezza e il registro delle email inviate si cancellano nei tempi del punto 6.",
+            "**I tuoi diritti**: scrivi all'organizzazione. Se scrivi a noi, le passiamo la richiesta e la aiutiamo a risponderti."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Per quanto tempo li teniamo",
       "blocks": [
         {
           "ul": [
             "**Account**: finché lo usi. Dopo **24 mesi senza attività** cancelliamo email, nome utente, nickname e password. Ti scriviamo 30 giorni prima: basta accedere per tenerlo.",
             "**Prove dei consensi e degli scaricamenti**: **5 anni** dalla fine dell'evento, o dalla revoca se successiva. Servono solo a dimostrare che abbiamo rispettato le regole e a tutelare i diritti di tutti.",
             "**Dopo la cancellazione dell'account**: per 5 anni conserviamo la data di iscrizione, l'accettazione dell'informativa e un'**impronta cifrata** della tua email. L'email non si può leggere: serve solo a ritrovare le tue prove se ce le chiedi. Poi si cancella anche questa.",
-            "**Dati d'impatto**: restano, perché sono la base dei risultati pubblicati, ma senza email, nickname, foto e testi scritti da te.",
+            "**Dati d'impatto**: restano, perché sono la base dei risultati pubblicati, ma senza email, nickname, foto, testi scritti da te e note di chi ha valutato i tuoi contributi.",
             "**Community e newsletter**: se per un anno non apri le email e non usi i collegamenti, cancelliamo tutti i tuoi dati, con un avviso 30 giorni prima. Se ti cancelli tu, non ti scriviamo più ed eliminiamo i tuoi dati entro 30 giorni.",
             "**Richieste di consulenza**: se per un anno non ci sentiamo più, cancelliamo i tuoi dati, con un avviso 30 giorni prima. Puoi chiederne la cancellazione prima, in ogni momento.",
-            "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 7 giorni."
+            "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 30 giorni.",
+            "**Registro delle email inviate**: il nostro fornitore di posta conserva indirizzo, data ed esito di ogni invio per 180 giorni, anche se nel frattempo cancelli l'account."
           ]
         }
       ]
     },
     {
-      "title": "6. I tuoi diritti",
+      "title": "7. I tuoi diritti",
       "blocks": [
         {
           "p": "Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne l'uso, opporti al trattamento, riceverli in un formato riutilizzabile e revocare un consenso. La revoca non rende illecito ciò che è stato fatto prima."
@@ -135,12 +159,12 @@
           "p": "Scrivi a privacy@strategiesociali.it dall'indirizzo con cui sei iscritto: rispondiamo entro un mese. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it)."
         },
         {
-          "p": "Se chiedi la cancellazione, avvisiamo anche le organizzazioni che avevano scaricato i tuoi contatti. Restano solo le prove descritte al punto 5."
+          "p": "Se chiedi la cancellazione, avvisiamo anche le organizzazioni che avevano scaricato i tuoi contatti. Restano solo le prove descritte al punto 6."
         }
       ]
     },
     {
-      "title": "7. Chi lavora per noi",
+      "title": "8. Chi lavora per noi",
       "blocks": [
         {
           "p": "Questi fornitori trattano i dati per nostro conto, con gli accordi sul trattamento dei dati previsti dai loro contratti (art. 28):"
@@ -148,7 +172,7 @@
         {
           "ul": [
             "**Hostinger**: server, database e invio delle email;",
-            "**Cloudinary**: foto e immagini."
+            "**Cloudinary**: loghi e immagini di presentazione. Quando una pagina ne mostra una, Cloudinary riceve il tuo indirizzo IP e il tipo di browser."
           ]
         },
         {
@@ -157,7 +181,7 @@
       ]
     },
     {
-      "title": "8. Dati fuori dall'Unione Europea",
+      "title": "9. Dati fuori dall'Unione Europea",
       "blocks": [
         {
           "p": "Cloudinary dichiara di trattare i dati nell'Unione Europea, negli Stati Uniti, nel Regno Unito, a Singapore e in Israele. Il trasferimento avviene con le garanzie degli articoli 44-49 del Regolamento: decisioni di adeguatezza della Commissione europea o clausole contrattuali standard. Le stesse garanzie valgono per Hostinger, se i dati escono dall'Unione. Per saperne di più: cloudinary.com/privacy e hostinger.com/legal/dpa."
@@ -165,7 +189,7 @@
       ]
     },
     {
-      "title": "9. Cookie e memoria del browser",
+      "title": "10. Cookie e memoria del browser",
       "blocks": [
         {
           "p": "Non usiamo cookie pubblicitari o di profilazione. Per tenerti collegato salviamo un codice di accesso nella memoria del browser; la lingua scelta e le bozze delle sfide restano salvate allo stesso modo. Si cancellano svuotando i dati del sito."
@@ -176,7 +200,7 @@
       ]
     },
     {
-      "title": "10. Se questa informativa cambia",
+      "title": "11. Se questa informativa cambia",
       "blocks": [
         {
           "p": "La data è in cima alla pagina. Se cambia qualcosa di importante ti avvisiamo via email o sulla piattaforma."
