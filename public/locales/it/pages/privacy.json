@@ -3,7 +3,7 @@
   "title": "Privacy Policy",
   "subtitle": "Informativa sul trattamento dei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR)",
   "updatedLabel": "Ultimo aggiornamento:",
-  "updated": "Dicembre 2026",
+  "updated": "Gennaio 2027",
   "sections": [
     {
       "title": "1. Chi tratta i tuoi dati",
@@ -23,7 +23,7 @@
           "h": "Il tuo account"
         },
         {
-          "p": "Nickname, email e password (cifrata), un nome utente ricavato dall'email se non ne scegli uno, la data di iscrizione, quella dell'ultima attività e la versione di questa informativa che hai letto. Servono a farti usare la piattaforma: senza nickname ed email non si può creare l'account. Non chiediamo il nome vero: puoi iscriverti con un nickname di fantasia. L'identità serve solo per i programmi con rimborsi, premi o incentivi, e per i ruoli di giudice e sponsor."
+          "p": "Nickname, email e password (cifrata), un nome utente, uguale o simile al nickname (negli account creati prima di gennaio 2027 può contenere la parte iniziale dell'email), la data di iscrizione, quella dell'ultima attività e la versione di questa informativa che hai letto. Servono a farti usare la piattaforma: senza nickname ed email non si può creare l'account. Non chiediamo il nome vero: puoi iscriverti con un nickname di fantasia. L'identità serve solo per i programmi con rimborsi, premi o incentivi, e per i ruoli di giudice e sponsor."
         },
         {
           "p": "Base giuridica: esecuzione del contratto (art. 6, par. 1, lett. b)."
@@ -110,7 +110,8 @@
             "**Dopo la cancellazione dell'account**: per 5 anni conserviamo la data di iscrizione, l'accettazione dell'informativa e un'**impronta cifrata** della tua email. L'email non si può leggere: serve solo a ritrovare le tue prove se ce le chiedi. Poi si cancella anche questa.",
             "**Dati d'impatto**: restano, perché sono la base dei risultati pubblicati, ma senza email, nickname, foto e testi scritti da te.",
             "**Community e newsletter**: se per un anno non apri le email e non usi i collegamenti, cancelliamo tutti i tuoi dati, con un avviso 30 giorni prima. Se ti cancelli tu, non ti scriviamo più ed eliminiamo i tuoi dati entro 30 giorni.",
-            "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 7 giorni."
+            "**Copie di sicurezza**: ciò che cancelliamo sparisce anche dai backup entro 30 giorni.",
+            "**Registro delle email inviate**: il nostro fornitore di posta conserva indirizzo, data ed esito di ogni invio per 180 giorni, anche se nel frattempo cancelli l'account."
           ]
         }
       ]

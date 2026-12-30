@@ -18,7 +18,7 @@ import { useTranslation } from "react-i18next";
 
 // Versione della privacy policy accettata alla registrazione (formato YYYY-MM).
 // AGGIORNARE a ogni revisione sostanziale della policy (coerente con Privacy.jsx).
-const PRIVACY_POLICY_VERSION = "2026-12";
+const PRIVACY_POLICY_VERSION = "2027-01";
 
 export default function Register() {
   const { t } = useTranslation("pages/register", {

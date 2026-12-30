@@ -3,7 +3,7 @@
   "title": "Privacy Policy",
   "subtitle": "Information on the processing of personal data under Regulation (EU) 2016/679 (GDPR)",
   "updatedLabel": "Last updated:",
-  "updated": "December 2026",
+  "updated": "January 2027",
   "sections": [
     {
       "title": "1. Who handles your data",
@@ -23,7 +23,7 @@
           "h": "Your account"
         },
         {
-          "p": "Nickname, email and password (encrypted), a username derived from your email if you do not choose one, the date you signed up, the date of your last activity and the version of this policy you have read. We need them to let you use the platform: without a nickname and an email you cannot create an account. We do not ask for your real name: you can sign up with an invented nickname. Your identity is only needed for programmes that offer refunds, prizes or incentives, and for the roles of judge and sponsor."
+          "p": "Nickname, email and password (encrypted), a username, the same as or similar to your nickname (in accounts created before January 2027 it may contain the first part of your email), the date you signed up, the date of your last activity and the version of this policy you have read. We need them to let you use the platform: without a nickname and an email you cannot create an account. We do not ask for your real name: you can sign up with an invented nickname. Your identity is only needed for programmes that offer refunds, prizes or incentives, and for the roles of judge and sponsor."
         },
         {
           "p": "Legal basis: performance of a contract (Art. 6(1)(b))."
@@ -110,7 +110,8 @@
             "**After the account is deleted**: for 5 years we keep the date you signed up, your acceptance of this policy and an **encrypted fingerprint** of your email. The email cannot be read: the fingerprint is used only to find your records if you ask us for them. Then it is deleted too.",
             "**Impact data**: it stays, because it is the basis of the published results, but without your email, nickname, photos and the texts you wrote.",
             "**Community and newsletter**: if for one year you do not open our emails or use their links, we delete all your data, with a notice 30 days before. If you unsubscribe, we stop writing to you and delete your data within 30 days.",
-            "**Backups**: what we delete also disappears from the backups within 7 days."
+            "**Backups**: what we delete also disappears from the backups within 30 days.",
+            "**Log of sent emails**: our email provider keeps the address, date and outcome of each email for 180 days, even if you delete your account in the meantime."
           ]
         }
       ]
