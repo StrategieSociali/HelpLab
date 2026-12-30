@@ -52,6 +52,7 @@ const VOCI_CANCELLATE = [
   ["role_request_texts", "richieste di ruolo (motivazione e nome azienda)"],
   ["sponsor_rating_texts", "commenti alle valutazioni degli sponsor"],
   ["judge_notes", "note scritte come giudice"],
+  ["notes_on_submissions", "note dei giudici sui suoi contributi"],
   ["unapproved_proposal_texts", "proposte di sfida non approvate (testi)"],
   ["sponsor_profile", "profilo sponsor senza contributi"],
 ];
@@ -170,7 +171,9 @@ export default function AdminAccountDeletion() {
           <div className="card glass" role="status">
             <h2 className="dynamic-subtitle">Account svuotato</h2>
             <p>
-              Prova n. {esito.deletion_id} salvata.
+              {esito.deletion_id === null
+                ? "Account creato da un'organizzazione: non resta nessuna prova."
+                : `Prova n. ${esito.deletion_id} salvata.`}
               {esito.notices_queued > 0
                 ? ` ${esito.notices_queued} avvisi della revoca in partenza: l'esito si vede in «Consensi di una persona».`
                 : " Nessun avviso alle organizzazioni da mandare."}
@@ -228,7 +231,9 @@ export default function AdminAccountDeletion() {
               <ul>
                 <li>{dati.will_keep.submissions} contributi, con i numeri e i dati del calcolo (comune di partenza e mezzo)</li>
                 <li>{dati.will_keep.points_transactions} movimenti di punti e {dati.will_keep.impact_transactions} righe d'impatto: totali degli eventi e classifiche non cambiano</li>
-                <li>la traccia di consensi, scaricamenti e avvisi, per 5 anni</li>
+                {dati.user.managed
+                  ? <li>nessuna prova: l'account è stato creato da un'organizzazione, e se ne vanno anche date, consenso e appartenenze</li>
+                  : <li>la traccia di consensi, scaricamenti e avvisi, per 5 anni</li>}
               </ul>
             </div>
 

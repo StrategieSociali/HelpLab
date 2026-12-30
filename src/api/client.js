@@ -158,6 +158,8 @@ export const API_PATHS = {
   adminEvents:     (q = "") => `/v1/admin/events${q}`,
   // 8b, passo 7b: report pubblico anonimizzato
   eventPublicReport: (id) => `/v1/events/${id}/public-report`,
+  // 8b, passo 8b: chiusura del progetto
+  eventClosure:    (id) => `/v1/events/${id}/closure`,
   publicReport:    (code) => `/v1/public-reports/${code}`,
   eventConsent:    (id) => `/v1/events/${id}/consent`,
   eventChallenges: (id) => `/v1/events/${id}/challenges`,

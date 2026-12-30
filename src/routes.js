@@ -80,6 +80,8 @@ export const routes = {
     report:    (id = ':id') => `/dashboard/eventi/${id}/report`,
     // 8b, passo 7b: anteprima, pubblicazione e ritiro del report pubblico (referenti e admin)
     publicReport: (id = ':id') => `/dashboard/eventi/${id}/report-pubblico`,
+    // 8b, passo 8b: chiusura del progetto e verbale (referenti e admin)
+    closure:   (id = ':id') => `/dashboard/eventi/${id}/chiusura`,
     // 8a, passo 9: regole d'uso e scaricamento dei contatti (referenti e admin)
     contacts:  (id = ':id') => `/dashboard/eventi/${id}/contatti`,
   },

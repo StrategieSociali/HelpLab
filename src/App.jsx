@@ -78,6 +78,7 @@ import Privacy from './pages/Privacy';
 // ── REPORT ──────────────────────────────────────────
 import EventReport from "./pages/admin/EventReport";
 import EventPublicReport from "./pages/events/EventPublicReport";
+import EventClosure from "./pages/events/EventClosure";
 import PublicReportPage from "./pages/reports/PublicReportPage";
 
 // L'indirizzo vecchio del report (solo admin) rimanda a quello comune (8a, passo 6).
@@ -452,6 +453,15 @@ export default function App() {
                 element={
                   <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
                     <EventPublicReport />
+                  </ProtectedRoute>
+                }
+              />
+              {/* Chiusura del progetto (8b, passo 8b): chi la conferma lo decide il BE */}
+              <Route
+                path={routes.events.closure()}
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'judge', 'admin', 'sponsor']}>
+                    <EventClosure />
                   </ProtectedRoute>
                 }
               />

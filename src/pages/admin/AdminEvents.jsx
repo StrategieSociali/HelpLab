@@ -340,6 +340,16 @@ export default function AdminEvents() {
                       Report pubblico
                     </button>
                   )}
+                  {/* 8b, passo 8b: la conferma è del referente, qui si vede e si sollecita */}
+                  {ev.closure && (
+                    <button
+                      className={`btn btn-small ${ev.closure === "todo" ? "btn-outline" : "btn-ghost"}`}
+                      onClick={() => navigate(routes.events.closure(ev.id))}
+                      title={ev.closure === "todo" ? "Progetto concluso con account ancora da cancellare: lo chiude un referente" : "Progetto chiuso: chi, quando e quanti"}
+                    >
+                      {ev.closure === "todo" ? "Account da cancellare" : "Verbale di cancellazione"}
+                    </button>
+                  )}
                   {(ev.status === "draft" || ev.status === "rejected") && (
                     <span
                       className="muted small"

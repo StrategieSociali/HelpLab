@@ -276,6 +276,17 @@ export default function MyEvents() {
                   </button>
                 )}
 
+                {/* 8b, passo 8b: account da cancellare a fine progetto, poi il verbale */}
+                {ev.closure &&
+                  (user?.role === "admin" || referentOf.has(String(ev.organization_id ?? ev.organization?.id ?? ""))) && (
+                  <button
+                    className={ev.closure === "todo" ? "btn btn-outline" : "btn btn-ghost"}
+                    onClick={() => navigate(routes.events.closure(ev.id))}
+                  >
+                    {ev.closure === "todo" ? "Account da cancellare" : "Verbale di cancellazione"}
+                  </button>
+                )}
+
                 {/* 8b, passo 2a: l'evento a porte chiuse lo pubblica il referente */}
                 {canPublish(ev) && (
                   <button
