@@ -129,8 +129,9 @@ export default function EventClosure() {
               <h3 style={{ marginTop: 0 }}>Conferma</h3>
               <label htmlFor="conferma_chiusura">Per confermare scrivi il nome dell&rsquo;evento: <strong>{nome}</strong></label>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end", marginTop: 8 }}>
-                <input id="conferma_chiusura" className="input" style={{ flex: "1 1 260px" }} value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)} autoComplete="off" disabled={busy} />
+                <div className="form-group" style={{ flex: "1 1 260px", margin: 0 }}>
+                  <input id="conferma_chiusura" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" disabled={busy} />
+                </div>
                 <button type="submit" className="btn btn-primary" disabled={busy || confirm.trim() !== nome.trim()}>
                   {busy ? "Cancellazione in corso…" : "Chiudi il progetto e cancella gli account"}
                 </button>

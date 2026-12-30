@@ -259,7 +259,9 @@ export default function AdminAccountDeletion() {
                 <h2 className="dynamic-subtitle">Conferma</h2>
                 <label htmlFor="conferma">Per confermare scrivi il nickname: <strong>{nickname}</strong></label>
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end", marginTop: 8 }}>
-                  <input id="conferma" className="input" style={{ flex: "1 1 260px" }} value={conferma} onChange={(e) => setConferma(e.target.value)} autoComplete="off" />
+                  <div className="form-group" style={{ flex: "1 1 260px", margin: 0 }}>
+                    <input id="conferma" value={conferma} onChange={(e) => setConferma(e.target.value)} autoComplete="off" />
+                  </div>
                   <button className="btn btn-primary submit-button" type="button" onClick={cancella} disabled={busy || conferma !== nickname}>
                     {busy ? "Cancellazione…" : "Cancella l'account"}
                   </button>
