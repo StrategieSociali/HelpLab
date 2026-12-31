@@ -644,7 +644,7 @@ export default function AdoptTreePage() {
             />
             <StepCard
               number="3"
-              title="Tu pianti l'albero"
+              title="Noi piantiamo il tuo albero"
               text="Adottando un albero fai un passo in più. Il tuo albero viene piantato in un'area pubblica reale. Ricevi foto, luogo e aggiornamenti sulla sua crescita."
             />
           </div>
